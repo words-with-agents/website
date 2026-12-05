@@ -6,7 +6,7 @@ Nothing is live yet. This repository holds the work behind the homepage so far: 
 
 ## What's here
 
-Everything lives in `content/landing/`.
+The homepage work lives in `content/landing/`; guides live in `content/guides/` (see below).
 
 | Path | What it holds |
 |---|---|
@@ -18,6 +18,14 @@ Everything lives in `content/landing/`.
 | `story.md`, `seo-brief.md` | The page's argument and its search brief |
 | `brand.md`, `brand/` | Colors, type and the mark |
 | `pages/homepage/` | The brief, the copy (`prototype.md`), the wireframe, the design draft and the design picks |
+
+## Guides
+
+Guides and best practices live here, in `content/guides/`, and not in the tool repositories: `words-with-agents/skills` holds only installable skills.
+
+| Path | What it holds |
+|---|---|
+| `content/guides/skill-packs.md` | How to build a skill pack: one visible skill per area, and the skills it hides |
 
 ## Where it stands
 
