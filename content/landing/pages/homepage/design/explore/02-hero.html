@@ -1,0 +1,488 @@
+<!--
+  EXPLORATION TEMPLATE, lp-explore-design
+
+  Copy this file to content/landing/pages/<name>/design/explore/<nn>-<section>.html.
+  The first style block is the frame around the variants. Do not change it.
+  The second style block holds the brand and the variants:
+    1. the :root block of the CSS starter in content/landing/brand.md
+    2. the Base block of design.html, if the page has one
+    3. the CSS of each variant, scoped as .lp .va-, .lp .vb- and .lp .vc-
+  Put the Google Fonts link of the brand in the head. An @import after other CSS does not load.
+  Each .preview has the class lp, so the brand and the Base block apply inside it and not on the frame.
+  {{ CONTEXT }} is a data URI of the last 400px of design.html at 1440px wide, so each variant shows
+  first section of the page it. In round hero, remove the three .preview-context images.
+
+  Title:     Hero: three ways to draw it       for example "Problem: three ways to draw it"
+  Section:   1 Nav and 2 Hero, layout centered     for example "4. Problem, layout cards"
+  Date:      5 December 2026
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hero: three ways to draw it</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ch-brand: #3b3a52;
+      --ch-brand-soft: #ecebf2;
+      --ch-pick: #3a7771;
+      --ch-risk: #b8341f;
+      --ch-ink: #1a1a24;
+      --ch-ink-soft: #4a4a5a;
+      --ch-ink-mute: #7a7a8a;
+      --ch-line: #e6e4dc;
+      --ch-line-soft: #efeee7;
+      --ch-paper: #ffffff;
+      --ch-bg: #f7f6f1;
+      --ch-shadow: 0 4px 24px -8px rgba(20, 16, 70, 0.08), 0 2px 4px rgba(20, 16, 70, 0.03);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--ch-bg);
+      color: var(--ch-ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .doc { max-width: 1440px; margin: 0 auto; padding: 64px 40px 140px; }
+
+    .doc-header { border-bottom: 1px solid var(--ch-line); padding-bottom: 36px; margin-bottom: 72px; }
+    .doc-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ch-brand); background: var(--ch-brand-soft);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .doc-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 52px; line-height: 1.05; font-weight: 500; letter-spacing: -0.02em;
+      margin: 0 0 14px; color: var(--ch-ink);
+    }
+    .doc-subtitle { font-size: 18px; color: var(--ch-ink-soft); max-width: 760px; margin: 0 0 28px; line-height: 1.45; }
+    .doc-meta { display: flex; flex-wrap: wrap; gap: 24px; font-size: 13px; color: var(--ch-ink-mute); }
+    .doc-meta b { color: var(--ch-ink-soft); font-weight: 600; margin-right: 6px; }
+
+    .variant { margin-bottom: 96px; }
+    .variant-head { display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: start; margin-bottom: 24px; }
+    .variant-letter {
+      width: 48px; height: 48px; border-radius: 999px;
+      background: var(--ch-ink); color: #fff;
+      font-family: 'Fraunces', Georgia, serif; font-size: 22px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .variant-name { margin: 4px 0 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.015em; color: var(--ch-ink); }
+    .variant-tradeoff { font-size: 15px; color: var(--ch-ink-soft); margin: 0; max-width: 820px; }
+    .variant-tradeoff b { color: var(--ch-brand); font-weight: 600; }
+
+    .preview-frame {
+      background: var(--ch-paper); border: 1px solid var(--ch-line); border-radius: 16px;
+      box-shadow: var(--ch-shadow); overflow: hidden; position: relative;
+    }
+    .preview-context { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--ch-line); }
+    .preview-frame-bar {
+      background: #faf9f5; border-bottom: 1px solid var(--ch-line-soft);
+      padding: 13px 16px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ch-ink-mute); font-weight: 600;
+    }
+
+    .variant-analysis { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+    .analysis-block { padding: 16px 18px; border: 1px solid var(--ch-line); border-radius: 10px; background: var(--ch-paper); }
+    .analysis-block h4 {
+      margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ch-brand);
+    }
+    .analysis-block.is-risk h4 { color: var(--ch-risk); }
+    .analysis-block.is-pick h4 { color: var(--ch-pick); }
+    .analysis-block p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ch-ink-soft); }
+
+    .decision { margin-top: 110px; padding: 40px 44px; background: var(--ch-ink); color: #fff; border-radius: 20px; }
+    .decision h3 { font-family: 'Fraunces', Georgia, serif; font-size: 28px; font-weight: 500; margin: 0 0 8px; }
+    .decision-rec { color: rgba(255, 255, 255, 0.85); font-size: 16px; margin: 0 0 28px; max-width: 820px; }
+    .decision-rec b { color: #fff; }
+    .decision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .decision-cell b {
+      display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6); margin-bottom: 6px; font-weight: 600;
+    }
+    .decision-cell span { font-size: 15px; color: rgba(255, 255, 255, 0.85); line-height: 1.45; }
+
+    @media (max-width: 900px) {
+      .doc { padding: 36px 16px 80px; }
+      .doc-title { font-size: 34px; }
+      .variant-head { grid-template-columns: 44px 1fr; gap: 12px; }
+      .variant-analysis { grid-template-columns: 1fr; }
+    }
+  </style>
+  <style>
+    :root {
+  --wwa-bg: oklch(0.988 0.001 106);
+  --wwa-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .28 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --wwa-surface: oklch(1 0 0);
+  --wwa-sunk: oklch(0.964 0.003 106);
+  --wwa-ink: oklch(0.226 0.004 107);
+  --wwa-muted: oklch(0.526 0.008 107);
+  --wwa-line: oklch(0.918 0.005 107);
+  --wwa-accent: oklch(0.48 0.19 262);
+  --wwa-on-accent: var(--wwa-bg);
+
+  --wwa-dark: oklch(0.182 0.002 107);
+  --wwa-dark-surface: oklch(0.217 0.002 107);
+  --wwa-dark-sunk: oklch(0.251 0.004 107);
+  --wwa-dark-ink: oklch(0.943 0.003 106);
+  --wwa-dark-muted: oklch(0.714 0.009 107);
+  --wwa-dark-line: oklch(0.292 0.004 107);
+  --wwa-dark-accent: oklch(0.75 0.12 262);
+
+  --wwa-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --wwa-mono: "Geist Mono", ui-monospace, monospace;
+
+  --wwa-radius-sm: 4px;
+  --wwa-radius-md: 8px;
+  --wwa-radius-lg: 12px;
+
+  --wwa-space-xs: 4px;
+  --wwa-space-sm: 8px;
+  --wwa-space-md: 16px;
+  --wwa-space-lg: 24px;
+  --wwa-space-xl: 48px;
+  --wwa-space-section: 96px;
+}
+
+    /* Base: design.html does not exist yet (first round). Shared by the three variants, from brand/hero.html. */
+
+    /* Shared: the page, nav and buttons (from brand/hero.html, scoped to .lp) */
+    .lp { background: var(--wwa-bg) var(--wwa-paper); color: var(--wwa-ink); font: 400 16px/1.5 var(--wwa-sans); -webkit-font-smoothing: antialiased; overflow: hidden; }
+    .lp h1 { margin: 0; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; line-height: 1.05; color: var(--wwa-ink); }
+    .lp a { color: var(--wwa-accent); }
+    .lp :focus-visible { outline: 2px solid var(--wwa-accent); outline-offset: 2px; }
+    .lp .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .lp .site-head { border-bottom: 1px solid var(--wwa-line); }
+    .lp .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 24px; }
+    .lp .lockup { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; color: var(--wwa-ink); text-decoration: none; }
+    .lp .lockup svg { width: 20px; height: 20px; display: block; }
+    .lp .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
+    .lp .nav-links a { color: var(--wwa-muted); text-decoration: none; }
+    .lp .nav-links a:hover { color: var(--wwa-ink); }
+    .lp .btn { display: inline-block; padding: 12px 20px; border-radius: var(--wwa-radius-md); font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; border: 1px solid transparent; }
+    .lp .btn-main { background: var(--wwa-accent); color: var(--wwa-on-accent); }
+    .lp .btn-main:hover { background: oklch(0.42 0.19 262); }
+    .lp .btn-secondary { background: var(--wwa-bg); color: var(--wwa-ink); border-color: var(--wwa-line); }
+    .lp .btn-secondary:hover { background: var(--wwa-sunk); }
+    .lp .lede { font-size: 19px; line-height: 1.5; color: var(--wwa-muted); }
+    .lp .ok { color: var(--wwa-accent); font-weight: 600; }
+    .lp del { color: var(--wwa-muted); text-decoration-thickness: 1px; }
+
+    /* A: brand/hero.html as approved */
+    .lp .va-hero { padding: var(--wwa-space-section) 0; text-align: center; }
+    .lp .va-text { max-width: 860px; margin: 0 auto; }
+    .lp .va-hero h1 { font-size: clamp(36px, 5vw, 60px); }
+    .lp .va-hero .lede { margin: 24px auto 0; max-width: 640px; }
+    .lp .va-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+    .lp .va-visual { position: relative; max-width: 640px; margin: 56px auto 0; background: var(--wwa-surface); border: 1px solid var(--wwa-line); border-radius: var(--wwa-radius-lg); padding: 48px 24px 24px; text-align: left; font: 400 14px/1.7 var(--wwa-mono); }
+    .lp .va-visual .file { color: var(--wwa-muted); }
+    .lp .va-visual hr { border: 0; border-top: 1px solid var(--wwa-line); margin: 16px 0; }
+    .lp .va-badge { position: absolute; top: 16px; left: 16px; padding: 2px 8px; background: var(--wwa-sunk); color: var(--wwa-muted); border-radius: var(--wwa-radius-sm); font: 500 12px/1.5 var(--wwa-mono); }
+
+    /* B: left-aligned headline, the file and the check side by side, full width */
+    .lp .vb-hero { padding: 112px 0 var(--wwa-space-section); }
+    .lp .vb-top { display: grid; grid-template-columns: 7fr 5fr; gap: var(--wwa-space-xl); align-items: end; }
+    .lp .vb-top h1 { font-size: clamp(40px, 5vw, 60px); max-width: 680px; }
+    .lp .vb-side .lede { margin: 0; max-width: 420px; }
+    .lp .vb-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: var(--wwa-space-lg); }
+    .lp .vb-visual { margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; background: var(--wwa-surface); border: 1px solid var(--wwa-line); border-radius: var(--wwa-radius-lg); overflow: hidden; font: 400 14px/1.7 var(--wwa-mono); text-align: left; }
+    .lp .vb-pane + .vb-pane { border-left: 1px solid var(--wwa-line); }
+    .lp .vb-tab { padding: 10px 24px; background: var(--wwa-sunk); border-bottom: 1px solid var(--wwa-line); color: var(--wwa-ink); font: 500 14px/1.5 var(--wwa-mono); }
+    .lp .vb-code { padding: 20px 24px 24px; }
+    .lp .vb-line { display: grid; grid-template-columns: 32px 1fr; min-height: 1.7em; }
+    .lp .vb-line .ln { color: var(--wwa-muted); font-variant-numeric: tabular-nums; }
+    .lp .vb-term > div { white-space: pre-wrap; }
+    .lp .vb-term .muted { color: var(--wwa-muted); }
+    .lp .vb-after { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--wwa-line); }
+
+    /* C: split, the rule turning into a check as three files in a sunk well */
+    .lp .vc-hero { padding: 80px 0 var(--wwa-space-section); }
+    .lp .vc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .lp .vc-text h1 { font-size: clamp(38px, 4.6vw, 60px); }
+    .lp .vc-text .lede { margin: var(--wwa-space-lg) 0 0; max-width: 480px; }
+    .lp .vc-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .lp .vc-well { background: var(--wwa-sunk); border: 1px solid var(--wwa-line); border-radius: var(--wwa-radius-lg); padding: 32px; display: flex; flex-direction: column; gap: var(--wwa-space-md); }
+    .lp .vc-card { background: var(--wwa-surface); border: 1px solid var(--wwa-line); border-radius: var(--wwa-radius-md); font: 400 13px/1.7 var(--wwa-mono); width: calc(100% - 48px); }
+    .lp .vc-step-2 { margin-left: 24px; }
+    .lp .vc-step-3 { margin-left: 48px; }
+    .lp .vc-file { padding: 8px 16px; border-bottom: 1px solid var(--wwa-line); color: var(--wwa-muted); }
+    .lp .vc-body { padding: 12px 16px 14px; }
+    .lp .vc-body > div { white-space: pre-wrap; }
+
+    @media (max-width: 880px) {
+      .lp .nav-links { display: none; }
+      .lp .nav { padding: 12px 16px; }
+      .lp .container { padding: 0 16px; }
+      .lp .va-hero { padding: 64px 0; }
+      .lp .vb-hero { padding: 64px 0; }
+      .lp .vb-top { grid-template-columns: 1fr; gap: var(--wwa-space-lg); }
+      .lp .vb-visual { grid-template-columns: 1fr; margin-top: var(--wwa-space-xl); font-size: 13px; }
+      .lp .vb-pane + .vb-pane { border-left: 0; border-top: 1px solid var(--wwa-line); }
+      .lp .vb-code { padding: 16px; }
+      .lp .vb-tab { padding: 10px 16px; }
+      .lp .vc-hero { padding: 64px 0; }
+      .lp .vc-grid { grid-template-columns: 1fr; gap: var(--wwa-space-xl); }
+      .lp .vc-well { padding: 16px; }
+      .lp .vc-step-2, .lp .vc-step-3 { margin-left: 0; }
+      .lp .vc-card { width: 100%; }
+      .lp .vc-card { font-size: 13px; }
+    }
+    @media (max-width: 420px) {
+      .lp .site-head .btn-main { padding: 10px 12px; }
+      .lp .nav { gap: 12px; }
+    }
+    .lp .lockup, .lp .btn { white-space: nowrap; }
+    .lp .vb-term .vb-rule { padding-left: 9ch; }
+    @media (max-width: 880px) {
+      .lp .site-head .btn-main { padding: 10px 12px; }
+      .lp .nav { gap: 12px; }
+      .lp .vb-term .vb-rule { padding-left: 2ch; }
+    }
+
+  </style>
+</head>
+<body>
+  <main class="doc">
+
+    <header class="doc-header">
+      <div class="doc-eyebrow">Step 10 · Hi-fi design</div>
+      <h1 class="doc-title">Hero: three ways to draw it</h1>
+      <p class="doc-subtitle">Round 1 of the homepage: Nav and Hero, on the paper texture. A is the hero you approved in brand/hero.html. B and C are new layouts with the same TypeScript stand-in. The headline is the locked line of prototype.md and may still change.</p>
+      <div class="doc-meta">
+        <div><b>Section</b>1 Nav and 2 Hero, layout centered</div>
+        <div><b>Brand</b>content/landing/brand.md</div>
+        <div><b>Date</b>5 December 2026</div>
+      </div>
+    </header>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">A</div>
+        <div>
+          <h2 class="variant-name">The approved hero, centered</h2>
+          <p class="variant-tradeoff"><b>Best for</b> a calm first screen that reads top to bottom: headline, buttons, then one small example. <b>· Weak at</b> feeling new; a centered headline over a small card is the look you called "2018".</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Variant A · desktop, first section of the page</div>
+        <div class="preview lp">
+          <header class="site-head">
+            <div class="container nav">
+              <a class="lockup" href="#">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="4" y="0" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="0" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="14" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="4" y="14" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="4" y="4" width="8" height="8" rx="0.5" fill="var(--wwa-accent)"/>
+                </svg>
+                Words With Agents
+              </a>
+              <nav class="nav-links"><a href="#">Principles</a><a href="#">Tools</a><a href="#">Who we are</a></nav>
+              <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+            </div>
+          </header>
+          <section class="va-hero">
+            <div class="container">
+              <div class="va-text">
+                <h1>Open-source tools so your coding agent needs fewer rules.</h1>
+                <p class="lede">Words With Agents is a GitHub org that moves repeating fixes from rules files into shared tools.</p>
+                <div class="va-cta">
+                  <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+                  <a class="btn btn-secondary" href="https://github.com/words-with-agents">Read the manifesto</a>
+                </div>
+              </div>
+              <div class="va-visual" role="img" aria-label="A TypeScript rule leaves AGENTS.md and becomes a lint check" data-stand-in="A general TypeScript rule (no any) struck from AGENTS.md and the ESLint no-explicit-any check that replaces it">
+                <span class="va-badge">stand-in</span>
+                <div class="file">AGENTS.md</div>
+                <div><del>- Never use any in TypeScript.</del></div>
+                <hr>
+                <div class="file">$ npx eslint src</div>
+                <div>src/api.ts 12:18 error Unexpected any. Specify a different type</div>
+                <div><span class="ok">&#10003;</span> after the fix: 0 problems</div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>What works</h4><p>It is the hero you already approved, so nothing is a surprise. The example is short and the only blue in it is the check mark.</p></div>
+        <div class="analysis-block is-risk"><h4>What risks</h4><p>The example card is small and sits far below the buttons, so on a laptop it reads as an afterthought. Centered text over one card is the most common SaaS hero.</p></div>
+        <div class="analysis-block is-pick"><h4>Pick this if</h4><p>you want the hero you approved, with the paper texture, and no new layout</p></div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">B</div>
+        <div>
+          <h2 class="variant-name">Headline on the left, the file and the check side by side</h2>
+          <p class="variant-tradeoff"><b>Best for</b> showing the whole idea at once: the rule you delete on the left, the check that replaces it on the right. <b>· Weak at</b> a busy example; it shows more lines of code than A.</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Variant B · desktop, first section of the page</div>
+        <div class="preview lp">
+          <header class="site-head">
+            <div class="container nav">
+              <a class="lockup" href="#">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="4" y="0" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="0" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="14" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="4" y="14" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="4" y="4" width="8" height="8" rx="0.5" fill="var(--wwa-accent)"/>
+                </svg>
+                Words With Agents
+              </a>
+              <nav class="nav-links"><a href="#">Principles</a><a href="#">Tools</a><a href="#">Who we are</a></nav>
+              <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+            </div>
+          </header>
+          <section class="vb-hero">
+            <div class="container">
+              <div class="vb-top">
+                <h1>Open-source tools so your coding agent needs fewer rules.</h1>
+                <div class="vb-side">
+                  <p class="lede">Words With Agents is a GitHub org that moves repeating fixes from rules files into shared tools.</p>
+                  <div class="vb-cta">
+                    <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+                  <a class="btn btn-secondary" href="https://github.com/words-with-agents">Read the manifesto</a>
+                  </div>
+                </div>
+              </div>
+              <div class="vb-visual" role="img" aria-label="A TypeScript rule struck from AGENTS.md, next to the ESLint check that now catches it" data-stand-in="A general TypeScript rule (no any) struck from AGENTS.md and the ESLint no-explicit-any check that replaces it">
+                <div class="vb-pane">
+                  <div class="vb-tab">AGENTS.md</div>
+                  <div class="vb-code">
+                    <div class="vb-line"><span class="ln">1</span><span># Project rules</span></div>
+                    <div class="vb-line"><span class="ln">2</span><span></span></div>
+                    <div class="vb-line"><span class="ln">3</span><span>- Use pnpm, not npm.</span></div>
+                    <div class="vb-line"><span class="ln">4</span><span>- Run the tests before you commit.</span></div>
+                    <div class="vb-line is-gone"><span class="ln">5</span><del>- Never use any in TypeScript.</del></div>
+                    <div class="vb-line"><span class="ln">6</span><span>- Write commit messages in English.</span></div>
+                  </div>
+                </div>
+                <div class="vb-pane">
+                  <div class="vb-tab">$ npx eslint src</div>
+                  <div class="vb-code vb-term">
+                    <div>src/api.ts</div>
+                    <div>  12:18  error  Unexpected any. Specify a different type</div>
+                    <div class="muted vb-rule">@typescript-eslint/no-explicit-any</div>
+                    <div> </div>
+                    <div>1 problem (1 error, 0 warnings)</div>
+                    <div class="vb-after"><span class="ok">&#10003;</span> after the fix: 0 problems</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>What works</h4><p>The headline sits left like the first page of a document, and the subhead and buttons sit at its bottom right, so the first screen reads as one block, not a stack. The wide example reads like an editor: line 5 is struck in AGENTS.md, and the ESLint output next to it catches the same mistake.</p></div>
+        <div class="analysis-block is-risk"><h4>What risks</h4><p>The example looks real, so visitors may read it as one of our tools; the stand-in must become real output in step 11. The made-up rules on lines 3, 4 and 6 need to stay plain.</p></div>
+        <div class="analysis-block is-pick"><h4>Pick this if</h4><p>you want the hero to stop looking like a template, and the next section (Problem) to start with a different shape</p></div>
+      </div>
+    </section>
+
+    <section class="variant">
+      <div class="variant-head">
+        <div class="variant-letter">C</div>
+        <div>
+          <h2 class="variant-name">Split, the rule turning into a check</h2>
+          <p class="variant-tradeoff"><b>Best for</b> telling the change as a short story: the rule is struck, an ESLint rule is added, the check passes. <b>· Weak at</b> the headline gets half the width, and Problem below is also two columns with a file on the right.</p>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-frame-bar">Variant C · desktop, first section of the page</div>
+        <div class="preview lp">
+          <header class="site-head">
+            <div class="container nav">
+              <a class="lockup" href="#">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <rect x="4" y="0" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="0" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="14" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="4" y="14" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
+                  <rect x="4" y="4" width="8" height="8" rx="0.5" fill="var(--wwa-accent)"/>
+                </svg>
+                Words With Agents
+              </a>
+              <nav class="nav-links"><a href="#">Principles</a><a href="#">Tools</a><a href="#">Who we are</a></nav>
+              <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+            </div>
+          </header>
+          <section class="vc-hero">
+            <div class="container vc-grid">
+              <div class="vc-text">
+                <h1>Open-source tools so your coding agent needs fewer rules.</h1>
+                <p class="lede">Words With Agents is a GitHub org that moves repeating fixes from rules files into shared tools.</p>
+                <div class="vc-cta">
+                  <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+                  <a class="btn btn-secondary" href="https://github.com/words-with-agents">Read the manifesto</a>
+                </div>
+              </div>
+              <div class="vc-well" role="img" aria-label="A TypeScript rule leaves AGENTS.md, becomes an ESLint rule, and the check passes after the fix" data-stand-in="A general TypeScript rule (no any) struck from AGENTS.md and the ESLint no-explicit-any check that replaces it">
+                <div class="vc-card">
+                  <div class="vc-file">AGENTS.md</div>
+                  <div class="vc-body">
+                    <div>- Use pnpm, not npm.</div>
+                    <div><del>- Never use any in TypeScript.</del></div>
+                  </div>
+                </div>
+                <div class="vc-card vc-step-2">
+                  <div class="vc-file">eslint.config.js</div>
+                  <div class="vc-body">
+                    <div>rules: {</div>
+                    <div>  '@typescript-eslint/no-explicit-any': 'error',</div>
+                    <div>}</div>
+                  </div>
+                </div>
+                <div class="vc-card vc-step-3">
+                  <div class="vc-file">$ npx eslint src</div>
+                  <div class="vc-body">
+                    <div>src/api.ts 12:18 error Unexpected any.</div>
+                    <div><span class="ok">&#10003;</span> after the fix: 0 problems</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+      <div class="variant-analysis">
+        <div class="analysis-block"><h4>What works</h4><p>Text on the left and the example on the right fit on one laptop screen with the buttons. The three files step to the right, so the eye reads them as before, change and after, without arrows or numbers.</p></div>
+        <div class="analysis-block is-risk"><h4>What risks</h4><p>The Problem section after it is the same shape (text left, files right), so the page would open with two splits in a row. The sunk well is the brand's band color, so it can read as a second block competing with the button.</p></div>
+        <div class="analysis-block is-pick"><h4>Pick this if</h4><p>you want the full change (rule, config, output) in the first screen, and you are fine changing the layout of Problem</p></div>
+      </div>
+    </section>
+
+    <section class="decision">
+      <h3>Which one?</h3>
+      <p class="decision-rec"><b>The designer recommends B:</b> it drops the centered-card look you called 2018, keeps the paper and the plain brand, and its wide example leads into Problem (two columns on a sunk band) with a different shape, while C would put two splits in a row.</p>
+      <div class="decision-grid">
+        <div class="decision-cell"><b>Pick this if</b><span>you want the hero you approved, with the paper texture, and no new layout → A</span></div>
+        <div class="decision-cell"><b>Pick this if</b><span>you want the hero to stop looking like a template, and the next section (Problem) to start with a different shape → B</span></div>
+        <div class="decision-cell"><b>Pick this if</b><span>you want the full change (rule, config, output) in the first screen, and you are fine changing the layout of Problem → C</span></div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

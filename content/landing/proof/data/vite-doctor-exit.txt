@@ -1,0 +1,1 @@
+exit code with --max-warnings 0: 1

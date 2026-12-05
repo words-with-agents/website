@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLAUDE.md ignored? Move fixes to tools | Words With Agents</title>
+  <meta name="description" content="CLAUDE.md ignored again? Words With Agents is an open-source GitHub org that moves repeating rules out of AGENTS.md into shared tools and project checks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+/* ===== Brand: the :root block of the CSS starter in content/landing/brand.md ===== */
+:root {
+  --wwa-bg: oklch(0.988 0.001 106);
+  --wwa-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .28 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --wwa-surface: oklch(1 0 0);
+  --wwa-sunk: oklch(0.964 0.003 106);
+  --wwa-ink: oklch(0.226 0.004 107);
+  --wwa-muted: oklch(0.526 0.008 107);
+  --wwa-line: oklch(0.918 0.005 107);
+  --wwa-accent: oklch(0.48 0.19 262);
+  --wwa-on-accent: var(--wwa-bg);
+
+  --wwa-dark: oklch(0.182 0.002 107);
+  --wwa-dark-surface: oklch(0.217 0.002 107);
+  --wwa-dark-sunk: oklch(0.251 0.004 107);
+  --wwa-dark-ink: oklch(0.943 0.003 106);
+  --wwa-dark-muted: oklch(0.714 0.009 107);
+  --wwa-dark-line: oklch(0.292 0.004 107);
+  --wwa-dark-accent: oklch(0.75 0.12 262);
+
+  --wwa-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --wwa-mono: "Geist Mono", ui-monospace, monospace;
+
+  --wwa-radius-sm: 4px;
+  --wwa-radius-md: 8px;
+  --wwa-radius-lg: 12px;
+
+  --wwa-space-xs: 4px;
+  --wwa-space-sm: 8px;
+  --wwa-space-md: 16px;
+  --wwa-space-lg: 24px;
+  --wwa-space-xl: 48px;
+  --wwa-space-section: 96px;
+}
+
+/* ===== Base: what all sections share. Each selector starts with .lp ===== */
+
+/* The page: the paper texture sits on body only. Do not reset it with a later background shorthand. */
+*, *::before, *::after { box-sizing: border-box; }
+body.lp {
+  margin: 0;
+  background: var(--wwa-bg) var(--wwa-paper);
+  color: var(--wwa-ink);
+  font: 400 16px/1.5 var(--wwa-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.lp h1, .lp h2, .lp h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; color: var(--wwa-ink); }
+.lp h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.05; }
+.lp h2 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; }
+.lp h3 { font-size: 20px; line-height: 1.3; }
+.lp p { margin: 0; }
+.lp code, .lp .mono { font-family: var(--wwa-mono); font-variant-numeric: tabular-nums; }
+.lp a { color: var(--wwa-accent); }
+.lp :focus-visible { outline: 2px solid var(--wwa-accent); outline-offset: 2px; }
+
+/* Width of the content and the space between sections */
+.lp .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.lp main > section { padding: var(--wwa-space-section) 0; }
+
+/* Section header: headline and subhead, left-aligned as in the hero */
+.lp .section-head { max-width: 860px; }
+.lp .lede { font-size: 19px; line-height: 1.5; color: var(--wwa-muted); max-width: 640px; }
+.lp .section-head .lede { margin-top: var(--wwa-space-lg); }
+
+/* Buttons: the main button, the secondary link */
+.lp .btn { display: inline-block; padding: 12px 20px; border-radius: var(--wwa-radius-md); font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.lp .btn-main { background-color: var(--wwa-accent); color: var(--wwa-on-accent); }
+.lp .btn-main:hover { background-color: oklch(0.42 0.19 262); }
+.lp .btn-secondary { background-color: var(--wwa-bg); color: var(--wwa-ink); border-color: var(--wwa-line); }
+.lp .btn-secondary:hover { background-color: var(--wwa-sunk); }
+.lp .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: var(--wwa-space-lg); }
+
+/* Card and badge */
+.lp .card { background-color: var(--wwa-surface); border: 1px solid var(--wwa-line); border-radius: var(--wwa-radius-lg); padding: var(--wwa-space-lg); }
+.lp .badge { display: inline-block; padding: 2px 8px; background-color: var(--wwa-sunk); color: var(--wwa-ink); border-radius: var(--wwa-radius-sm); font: 500 14px/1.5 var(--wwa-mono); }
+
+/* Frame of a visual: surface, 1px line border, 12px radius, no shadow. Code inside is Geist Mono. */
+.lp .frame { background-color: var(--wwa-surface); border: 1px solid var(--wwa-line); border-radius: var(--wwa-radius-lg); overflow: hidden; font: 400 14px/1.7 var(--wwa-mono); }
+.lp .frame-tab { padding: 10px 24px; background-color: var(--wwa-sunk); border-bottom: 1px solid var(--wwa-line); color: var(--wwa-ink); font: 500 14px/1.5 var(--wwa-mono); }
+.lp .frame-body { padding: 20px 24px 24px; }
+.lp .ok { color: var(--wwa-accent); font-weight: 600; }
+.lp del { color: var(--wwa-muted); text-decoration-thickness: 1px; }
+
+@media (max-width: 880px) {
+  .lp .container { padding: 0 16px; }
+  .lp main > section { padding: 64px 0; }
+  .lp .frame { font-size: 13px; }
+  .lp .frame-tab { padding: 10px 16px; }
+  .lp .frame-body { padding: 16px; }
+}
+
+/* ===== nav ===== */
+.lp #nav { border-bottom: 1px solid var(--wwa-line); }
+.lp .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 24px; }
+.lp .lockup { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; color: var(--wwa-ink); text-decoration: none; white-space: nowrap; }
+.lp .lockup svg { width: 20px; height: 20px; display: block; }
+.lp .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
+.lp .nav-links a { color: var(--wwa-muted); text-decoration: none; }
+.lp .nav-links a:hover { color: var(--wwa-ink); }
+
+@media (max-width: 880px) {
+  .lp .nav-links { display: none; }
+  .lp .nav { padding: 12px 16px; gap: 12px; }
+  .lp #nav .btn-main { padding: 12px 12px; }
+}
+
+/* ===== hero ===== */
+.lp main > section#hero { padding: 112px 0 var(--wwa-space-section); }
+.lp .hero-top { display: grid; grid-template-columns: 7fr 5fr; gap: var(--wwa-space-xl); align-items: end; }
+.lp .hero-top h1 { max-width: 680px; }
+.lp .hero-side .lede { max-width: 420px; }
+.lp .hero-visual { margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; text-align: left; }
+.lp .hero-pane + .hero-pane { border-left: 1px solid var(--wwa-line); }
+.lp .hero-line { display: grid; grid-template-columns: 32px 1fr; min-height: 1.7em; }
+.lp .hero-line .ln { color: var(--wwa-muted); font-variant-numeric: tabular-nums; }
+.lp .hero-term > div { white-space: pre-wrap; }
+.lp .hero-term .muted { color: var(--wwa-muted); }
+.lp .hero-term .hero-rule { padding-left: 9ch; }
+.lp .hero-after { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--wwa-line); }
+
+@media (max-width: 880px) {
+  .lp main > section#hero { padding: 64px 0; }
+  .lp .hero-top { grid-template-columns: 1fr; gap: var(--wwa-space-lg); }
+  .lp .hero-visual { grid-template-columns: 1fr; margin-top: var(--wwa-space-xl); }
+  .lp .hero-pane + .hero-pane { border-left: 0; border-top: 1px solid var(--wwa-line); }
+  .lp .hero-term .hero-rule { padding-left: 2ch; }
+}
+
+/* One block for each section, in page order, with its own media queries. */
+  </style>
+</head>
+<body class="lp">
+  <header id="nav">
+    <div class="container nav">
+      <a class="lockup" href="#">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="4" y="0" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
+          <rect x="0" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
+          <rect x="14" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
+          <rect x="4" y="14" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
+          <rect x="4" y="4" width="8" height="8" rx="0.5" fill="var(--wwa-accent)"/>
+        </svg>
+        Words With Agents
+      </a>
+      <nav class="nav-links" aria-label="Main"><a href="#principles">Principles</a><a href="#features">Tools</a><a href="#who-builds-this">Who we are</a></nav>
+      <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+    </div>
+  </header>
+  <main>
+    <section id="hero" data-flow="center" data-bg="background">
+      <div class="container">
+        <div class="hero-top">
+          <h1>Open-source tools so your coding agent needs fewer rules.</h1>
+          <div class="hero-side">
+            <p class="lede">Words With Agents is a GitHub org that moves repeating fixes from rules files into shared tools.</p>
+            <div class="cta-row">
+              <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+              <!-- TODO: replace with the manifesto URL once the site domain is chosen -->
+              <a class="btn btn-secondary" href="https://github.com/words-with-agents">Read the manifesto</a>
+            </div>
+          </div>
+        </div>
+        <div class="frame hero-visual" role="img" aria-label="A TypeScript rule struck from AGENTS.md, next to the ESLint check that now catches it" data-stand-in="A general TypeScript rule (“Never use any”) struck from AGENTS.md, and the ESLint check that replaces it">
+          <div class="hero-pane">
+            <div class="frame-tab">AGENTS.md</div>
+            <div class="frame-body">
+              <div class="hero-line"><span class="ln">1</span><span># Project rules</span></div>
+              <div class="hero-line"><span class="ln">2</span><span></span></div>
+              <div class="hero-line"><span class="ln">3</span><span>- Use pnpm, not npm.</span></div>
+              <div class="hero-line"><span class="ln">4</span><span>- Run the tests before you commit.</span></div>
+              <div class="hero-line"><span class="ln">5</span><del>- Never use any in TypeScript.</del></div>
+              <div class="hero-line"><span class="ln">6</span><span>- Write commit messages in English.</span></div>
+            </div>
+          </div>
+          <div class="hero-pane">
+            <div class="frame-tab">$ npx eslint src</div>
+            <div class="frame-body hero-term">
+              <div>src/api.ts</div>
+              <div>  12:18  error  Unexpected any. Specify a different type</div>
+              <div class="muted hero-rule">@typescript-eslint/no-explicit-any</div>
+              <div> </div>
+              <div>1 problem (1 error, 0 warnings)</div>
+              <div class="hero-after"><span class="ok">&#10003;</span> after the fix: 0 problems</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

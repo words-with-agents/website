@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" role="img" aria-label="Words With Agents">
+  <title>Words With Agents · levels</title>
+  <style>
+    .ink { fill: #1c1c1a; }
+    .accent { fill: #1853c6; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #ececea; }
+      .accent { fill: #84aefa; }
+    }
+  </style>
+  <rect class="ink" x="4" y="0" width="8" height="2" rx="0.5"/>
+  <rect class="ink" x="0" y="4" width="2" height="8" rx="0.5"/>
+  <rect class="ink" x="14" y="4" width="2" height="8" rx="0.5"/>
+  <rect class="ink" x="4" y="14" width="8" height="2" rx="0.5"/>
+  <rect class="accent" x="4" y="4" width="8" height="8" rx="0.5"/>
+</svg>

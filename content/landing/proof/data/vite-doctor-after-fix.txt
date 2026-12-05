@@ -1,0 +1,17 @@
+Detected: Nuxt 4.7.1 + Vue 3.5.47
+Project: /tmp/wwa-proof/vd
+Runtime: project -> nuxt nuxt@4.7.1
+Runtime: nuxt -> nitro nitropack@2.14.0
+Runtime: nitro -> h3 h3@1.15.11
+Runtime: project -> vue vue@3.5.47
+Nuxt compatibility: 4 (default)
+Evidence used: manifest missing, route graph missing, build manifest missing, 0 prerender routes, 0 server routes
+Confidence mix: 0 proven, 0 probable, 0 source-only
+
+Summary
+  0 blockers, 0 errors, 0 warnings, 0 info
+  0 safe fixes available
+
+Graph
+  2 files, 1 imports, 1 exports, 2 roots, 0 cycles
+exit code: 0

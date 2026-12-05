@@ -1,0 +1,24 @@
+# website
+
+The website of [Words With Agents](https://github.com/words-with-agents), coming to [wordswithagents.com](https://wordswithagents.com).
+
+Nothing is live yet. This repository holds the work behind the homepage so far: who it's for, what it says, and the drafts of its design.
+
+## What's here
+
+Everything lives in `content/landing/`.
+
+| Path | What it holds |
+|---|---|
+| `product.md`, `features.md` | What Words With Agents is and the tools it builds |
+| `manifesto-v24.md` | A snapshot of the manifesto |
+| `research/` | Who the page is for, with quotes from public posts and usage data |
+| `competitors.md`, `research/data/competitors-*.md` | How similar tools present themselves |
+| `proof/` | Real runs of vite-doctor and glosslint: outputs, fixtures and screenshots |
+| `story.md`, `seo-brief.md` | The page's argument and its search brief |
+| `brand.md`, `brand/` | Colors, type and the mark |
+| `pages/homepage/` | The brief, the copy (`prototype.md`), the wireframe, the design draft and the design picks |
+
+## Where it stands
+
+The homepage has its copy, wireframe and brand. The design is in progress: the nav and hero are picked, and the other sections are next.
