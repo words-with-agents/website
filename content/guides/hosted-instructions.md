@@ -124,7 +124,7 @@ The same URL serves both, so detect the reader to choose a format, never to deci
 
 ## Progressive disclosure
 
-The entry page is a router: what to do first, and where to go next. Everything else lives one link away.
+The entry page is a router: what to do first, and where to go next. Everything else lives one link away. The [progressive disclosure guide](./progressive-disclosure.md) covers the pattern beyond hosted pages.
 
 - **Keep the entry page short** and the commands in it few. Sentry splits its instructions into 10 to 20 KB pages and fetches each with `curl -sL`.
 - **Map tasks to pages in a table,** so the agent fetches only the one it needs. Sentry's index does this.
