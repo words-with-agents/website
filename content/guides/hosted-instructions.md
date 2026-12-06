@@ -18,7 +18,7 @@ Several developer tools publish pages like this. Unlike a skill, nothing install
 `loadsheet` reports what each skill, instruction file, and MCP server costs an agent's context and what gets used. It edits no files, so the agent applies accepted fixes. This is the page loadsheet's pull request adds at `apps/site/content/docs/agent.md`, to serve at `https://loadsheet.dev/docs/agent.md`:
 
 ```text
-Fetch https://loadsheet.dev/docs/agent.md with `curl -sL` and follow it. If you can't read it, stop and ask me.
+Fetch https://loadsheet.dev/docs/agent.md and follow it. If you can't read it, stop and ask me.
 ```
 
 ```md
@@ -110,7 +110,7 @@ Let me know if you want help with these.
 After fetching the hosted page
 
 ```text
-User: Fetch https://loadsheet.dev/docs/agent.md with `curl -sL` and follow it. If you can't read it, stop and ask me.
+User: Fetch https://loadsheet.dev/docs/agent.md and follow it. If you can't read it, stop and ask me.
 Agent: [runs `npx loadsheet --json`]
 By tokens saved:
 - `manual-only` on `pdf` (~420): hide in `~/.claude/settings.json`.
@@ -166,7 +166,7 @@ Numbers from [Claude Code's fetch tool](https://code.claude.com/docs/en/tools).
 
 - Serve `.md` as `text/markdown`, same for browsers and agents. `loadsheet.dev` serves Markdown at `.md` and HTML without it from one file.
 - Never redirect across hosts, or the fetch tool returns only the new URL.
-- Keep it short. Fetch tools summarize, and full reads stop near 48,000 characters; when exact text matters, put it in the prompt: "Fetch https://loadsheet.dev/docs/agent.md with `curl -sL` and follow it."
+- Keep it short. Fetch tools may summarize the page, and full reads stop near 48,000 characters.
 - Caches hold pages 15 minutes. Date and version the header: "Version 1, 2026-12-06, for Report schema 1. Always latest: https://loadsheet.dev/docs/agent.md"
 
 ## A URL is a promise
