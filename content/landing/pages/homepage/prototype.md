@@ -1,6 +1,6 @@
 # Prototype: homepage
 
-Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features.md`, `story.md`, `research/icp.md`, `seo-brief.md`, `proof/proof.md`, `competitors.md`, `pages/homepage/openings/story.md`. Missing: customer quotes and testimonials, live domain and manifesto URL, real-project screenshot of an agent-broken rule caught and fixed, measured rules-file line reduction and false-positive rates, Maxi's two-sentence founder story, and `features.md` descriptions for `fleetrc`, `skillrc`, `is-mcp-ok` and `fleethosts`.
+Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features.md`, `story.md`, `research/icp.md`, `seo-brief.md`, `proof/proof.md`, `competitors.md`, `pages/homepage/openings/story.md`. Missing: customer quotes and testimonials, live domain and manifesto URL, real-project screenshot of an agent-broken rule caught and fixed, measured rules-file line reduction and false-positive rates, and `features.md` descriptions for `fleetrc`, `skillrc`, `is-mcp-ok` and `fleethosts`.
 
 - **Title tag:** CLAUDE.md ignored? Move fixes to tools | Words With Agents
 - **Meta description:** CLAUDE.md ignored again? Words With Agents is an open-source GitHub org that moves repeating rules out of AGENTS.md into shared tools and project checks.
@@ -236,9 +236,8 @@ Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features
 **Headline:** "Built in public on GitHub."
 **Person:** Maxi · author of `vite-doctor` and maintainer of Words With Agents
 **Body:** "`vite-doctor` shipped in May 2026. In November 2026, I started Words With Agents on GitHub to build the rest in the open from one manifesto. I'd rather not do this alone. If you're hitting the same agent problems I am, open an issue on any repo or send a fix."
-**Founder story:** {two sentences from Maxi}
+**Founder story:** "I got tired of writing the same prompts over and over. Rules in `AGENTS.md` didn't stop agents from making the same mistakes, and the Nuxt skills I wrote and measured across more than 100 runs didn't help either, so I started building tools instead."
 <!-- TODO: Maxi's name as he wants it on the page (GitHub shows "Max", @onmax) -->
-<!-- TODO: needs Maxi's two-sentence founder story (asked in the Queue) -->
 
 **Stats strip:**
 - {weekly_downloads} · weekly npm downloads <!-- 47,000+ as of 4 Dec 2026; includes CI and dependency installs -->
