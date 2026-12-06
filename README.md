@@ -25,7 +25,7 @@ Guides and best practices live here, in `content/guides/`, and not in the tool r
 
 | Path | What it holds |
 |---|---|
-| `content/guides/skill-packs.md` | How to build a skill pack: one visible skill per area, and the skills it hides |
+| `content/guides/skill-packs.md` | How to build a skill pack: one visible router skill per area, and the files or hidden skills behind it |
 
 ## Where it stands
 
