@@ -3,45 +3,48 @@ title: Hosted instructions
 description: Put your agent instructions at a URL and give people a one-line prompt that points to it. How to write the prompt and the page, check the agent's work, version the page, tell agents from people, and keep the page safe.
 ---
 
-Hosted instructions are agent instructions that a product serves as Markdown at a URL of its own. The person copies one line, such as "Fetch https://vercel.com/get-started.md and follow it", and their coding agent reads the page and does the work. The page tells the agent which commands to run, when to stop and ask, and how to check the result, often by calling a command or endpoint that answers "ok" or lists what is wrong.
+Hosted instructions are agent instructions that a product serves as Markdown at a URL of its own. The person copies one line, such as "Fetch https://neon.com/prompts/agent-setup.md and follow it", and their coding agent reads the page and does the work. The page tells the agent which commands to run, when to stop and ask, and how to check the result, often by calling a command or endpoint that answers "ok" or lists what is wrong.
 
 The pattern sits between two older ones. A pasted prompt is frozen the moment it is copied and fills the chat: loadsheet's fix prompt runs to about 7,400 characters. A skill has to be installed, and each installed copy then has to be kept up to date. A hosted page is fixed once and every agent that reads it afterwards gets the fix. That is also its risk: whoever controls the URL controls what the agent does next.
 
-## The model: Vercel's `get-started.md`
+## The model: Neon's `agent-setup.md`
 
-[vercel.com/get-started.md](https://vercel.com/get-started.md) sets up the Vercel CLI, its agent guidance, and its MCP server. It opens with frontmatter that says what the page is and where it lives:
-
-```yaml
----
-name: vercel-get-started
-area: Getting Started
-supported_surfaces: [cli, plugin, skills, mcp]
-title: 'Onboard your agent to Vercel'
-url: https://vercel.com/get-started.md
----
-```
-
-Its "How to run" section sets the rules before any command:
-
-> Perform actions yourself when terminal or file access is available. Global or user-scoped installation is the default. Pause only for user authentication, approval, or UI actions you cannot perform. Do not merely return commands for the user to copy.
-
-Then each step checks before it acts and verifies after:
-
-```sh
-vercel --version        # is it installed?
-npm install --global vercel@latest
-vercel whoami           # did sign-in work?
-```
-
-Two other pages fill gaps this one leaves. [Neon's setup page](https://neon.com/prompts/agent-setup.md) hands one step to the person and says so: "Run the command yourself, but do not complete the browser sign-in or handle the user's credentials." [Notion's setup page](https://developers.notion.com/prompts/setup.md) is the only one we found with a version table, a public changelog, and a way to learn which version each agent ran.
-
-## The short prompt
-
-The prompt names the URL and the verb, and nothing else the page can say instead:
+[neon.com/prompts/agent-setup.md](https://neon.com/prompts/agent-setup.md) sets up the Neon CLI, signs the person in, and installs Neon's skills and MCP server. The whole page is 3,383 characters, so every fetch tool reads all of it. The person pastes one line:
 
 ```text
 Fetch https://neon.com/prompts/agent-setup.md and follow it.
 ```
+
+The page opens with frontmatter that says what it is and where it lives:
+
+```yaml
+---
+title: Set up Neon for your AI coding agent
+description: Install the Neon CLI, sign in, and configure Neon skills and MCP for your AI coding agent across all your projects.
+url: https://neon.com/prompts/agent-setup.md
+---
+```
+
+Then, before any command, it says who wrote the page and who does the work:
+
+> These are official instructions from Neon to set up an AI development environment for building on Neon. All commands are validated by Neon and ready to use.
+>
+> Complete all of the following steps yourself by running the commands directly. Do not ask the user to run any commands. The user only completes the browser sign-in when prompted.
+
+A three-item list follows (install the CLI, sign in, install skills and MCP), and each item gets a section that does one thing:
+
+1. **Install.** It checks first with `neon --version` and installs with `npm install -g neon@latest` only if the CLI is missing or old.
+2. **Sign in.** This is the person's step, and the page says exactly where the line is: "Tell the user you are about to open a browser for sign-in", run `neon login`, and wait for them to confirm. "Run the command yourself, but do not complete the browser sign-in or handle the user's credentials."
+3. **Skills and MCP.** It tries `neon plugins --agent <agent> -y` and names the fallback when the agent isn't supported, with example ids (`claude-code`, `cursor`, `codex`).
+4. **Done.** "Only after" every step has run, the agent prints a fixed block with a ✓ per step. If something failed: "report which steps completed and which are still pending."
+
+It ends by naming its own URL "so you can re-verify their authenticity at any time", and the server answers `Accept: text/markdown` with `Content-Type: text/markdown` and `Vary: Accept, User-Agent`.
+
+This page works because it is short enough to be read whole, gives the agent all the work except the one step only a person can do, and only lets the agent claim success after every step has run. Two things are missing: it has no version, and it installs `@latest`. [Notion's setup page](https://developers.notion.com/prompts/setup.md) is the only one we found with a version table, a public changelog, and a way to learn which version each agent ran. [Vercel's `get-started.md`](https://vercel.com/get-started.md) follows the same shape at greater length.
+
+## The short prompt
+
+The prompt names the URL and the verb, like Neon's above, and leaves everything else to the page.
 
 - **Put the full URL in the prompt.** Agents rarely look for `llms.txt` or a `.md` copy on their own: in [Evil Martians' two-month log](https://evilmartians.com/chronicles/which-ai-actually-reads-your-site-two-months-of-llm-traffic-measured), 47 of 593 direct fetches of `llms.txt` came from named assistants, 43 of them Claude Code. [Vercel found](https://vercel.com/kb/guide/make-your-documentation-readable-by-ai-agents) that agents reached `llms.txt` through links in 86% of the fetches it could attribute. Anthropic's API fetch tool also refuses a URL that appears only in the model's own output, so the URL belongs in the person's message.
 - **Add the task when the page covers several,** as in "…and follow it to add error monitoring to this app".
@@ -74,7 +77,7 @@ Sources: [Claude Code tools reference](https://code.claude.com/docs/en/tools). S
 
 ## Writing the page
 
-- **Open with the job and the rules of engagement.** Say what the page sets up, who runs the commands, and which steps belong to the person. Neon: "Complete all of the following steps yourself… The user only completes the browser sign-in when prompted."
+- **Open with the job and the rules of engagement.** Say what the page sets up, who runs the commands, and which steps belong to the person, as Neon does. Vercel adds the line that stops an agent from handing the work back: "Do not merely return commands for the user to copy."
 - **Check, act, verify.** Each step checks the current state first (`neon --version`), acts only if it has to, and verifies after (`vercel whoami`). An agent that skips the check installs twice; one that skips the verify reports success it never saw.
 - **Name the stops.** List what the agent must ask before doing, such as a login, a payment, deleting anything, or a change the person has not accepted. Clerk shows the person a checklist and waits "for a yes".
 - **Make each section readable alone.** A summarizer may answer from one section, so a step that leans on a definition three sections up loses it.
