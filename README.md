@@ -26,6 +26,7 @@ Guides and best practices live here, in `content/guides/`, and not in the tool r
 | Path | What it holds |
 |---|---|
 | `content/guides/skill-packs.md` | How to build a skill pack: one visible skill per area, and the skills it hides |
+| `content/guides/hosted-instructions.md` | How to host agent instructions at a URL behind a one-line prompt: the page, its checks, versioning and safety |
 
 ## Where it stands
 
