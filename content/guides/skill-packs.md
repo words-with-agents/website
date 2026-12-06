@@ -8,7 +8,21 @@ A skill pack is one visible router skill per area plus the knowledge behind it. 
 ## The rules
 
 1. **One visible router per area.** Name it after the work, such as `ui` or `seo`, not `ask-x` or `using-x`. Put the area's triggers in its description, because the agent never sees the hidden files.
-2. **Store your own docs as plain files, and adopted skills as hidden folders.** Put reference docs, tables, checklists, or steps you write inside the router folder, such as `references/`. Plain files need no hiding flags and work in every harness. Keep adopted third-party skills as sibling folders hidden on every harness you use so you can diff them against upstream.
+2. **Put your own docs inside the router folder, and keep adopted skills in their own hidden folders beside it.** A pack holds two kinds of content, and each needs a different place:
+
+   ```text
+   skills/
+   ├── ui/                          router, the only visible skill
+   │   ├── SKILL.md
+   │   └── references/
+   │       └── onmax-me-design.md   our own doc, a plain file
+   └── emil-typography/            adopted skill, hidden
+       ├── SKILL.md
+       └── SOURCE.md
+   ```
+
+   - **Your own doc is a plain file under `references/`.** It has no `SKILL.md`, so no harness lists it as a skill and there is nothing to hide. The same file works in every harness, and the router reads it by path.
+   - **An adopted skill keeps its own folder, hidden.** It is a full skill, so every harness lists it next to the router unless you hide it, and the agent could pick it directly and skip the router. Keeping the folder whole, instead of pasting its text into `references/`, lets you diff it against upstream and pull in updates. Rule 6 covers `SOURCE.md`.
 3. **Route from evidence, not guesses.** A workflow pack checks a step, file, and done-when table against files on disk, so the first unfinished step sets the phase. A reference or rule pack routes by phase of the work, then by topic such as type, color, or motion, with an overlaps table for pairs the agent confuses.
 4. **Let the request override state, and cap each pass.** "Make it work on phones" jumps to the mobile file even when an earlier step is unfinished, while "continue" runs the current phase. Load one file, or two in sequence at most, then stop. Loading four rule sets at once dilutes all of them.
 5. **Read targets by file path.** The router reads `references/<file>.md` or `../<skill>/SKILL.md` directly, and relative paths inside a file resolve from that file's folder. Replace any "run skill X" cross-reference with a file link, because the Skill tool cannot call hidden skills.
