@@ -1,9 +1,11 @@
 ---
 title: Skill packs
-description: Put one visible router skill in front of the files and hidden skills for an area, with rules, a UI example, hiding flags per harness, and a router test.
+description: Put one visible router skill in front of the files and hidden skills for an area, with rules, a UI example, hiding flags per harness, context limits, and a router test.
 ---
 
-A skill pack puts one visible router skill in front of the reference files and hidden skills for an area. Every visible skill sits in the prompt on every session, so overlapping skills in one area bloat the listing and compete with each other. The router keeps one entry in the listing and points the agent to the right file by path.
+Nobody memorizes every skill in a pack. Once an area has 10 or 20 skills, neither you nor your agent can keep in mind which one does what, so you need one entry point. A skill pack puts one visible router skill in front of the reference files and hidden skills for that area. You say what you want, and the router picks the file. A lawyer with a contracts pack can ask for a vendor contract review without remembering which file holds the indemnity checklist.
+
+Visible skills also carry a prompt cost. Every visible skill's description sits in the agent's prompt on every session, and similar descriptions compete with each other. One router keeps a single entry in the listing and points the agent to the right file by path.
 
 ## The rules
 
@@ -63,6 +65,17 @@ Plain files inside the router folder need no flags. Sibling skill folders do, be
 | Antigravity | `disable-model-invocation: true` in `SKILL.md` | Used by bundled skills, though undocumented. Verify before relying on it. |
 
 Set both the `SKILL.md` flags and `agents/openai.yaml` on every hidden skill, since each harness ignores unknown fields. See the [Claude Code](https://code.claude.com/docs/en/skills) and [Codex](https://learn.chatgpt.com/docs/build-skills) docs for details.
+
+## Limits
+
+These numbers are as of December 2026. The exact budgets will change, while the principle stays.
+
+- **[Agent Skills spec](https://agentskills.io/specification).** `name` allows up to 64 characters and `description` up to 1,024. Startup loads every skill's name and description, about 100 tokens each. The body loads only when the agent uses the skill.
+- **[Claude Code](https://code.claude.com/docs/en/skills).** The skill listing gets 1% of the model's context window, which `skillListingBudgetFraction` can raise. When it overflows, every skill name stays, while Claude Code drops descriptions starting with the skills you use least. Each description plus `when_to_use` cuts off at 1,536 characters.
+- **[Codex](https://learn.chatgpt.com/docs/build-skills).** The listing uses at most 2% of the context window, or 8,000 characters when the window is unknown, and `skills.max_context_tokens` can raise it up to 10,000 tokens. Over budget, Codex shortens descriptions first and may leave whole skills out of the initial list with a warning. In [a real report](https://github.com/openai/codex/issues/24299), 119 skills at about 232 characters each left 103 descriptions truncated.
+- **Tools in general.** [Anthropic's tool search docs](https://code.claude.com/docs/en/agent-sdk/tool-search) say selection accuracy degrades when more than 30 to 50 tools load at once.
+- **Our measurement.** In a December 2026 Claude Code test of a `ui` router in front of 19 hidden skills, across 10 should-fire and 3 should-not prompts, a flat list of all skills reached the right one 10/10. The router reached 9/10 with 0/3 false fires when its description listed every child, 8/10 with the children's trigger words, and 5/10 with a one-line description. In Codex, the router fired and opened the right child.
+- **What that means.** A router does not beat a flat list on accuracy when the list fits. It wins once the list no longer fits, or once you cannot keep the skills in mind, and only when its description carries the children's triggers.
 
 ## Test the router
 
