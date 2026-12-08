@@ -3,9 +3,9 @@ title: Skill packs
 description: Put one visible router skill in front of the files and hidden skills for an area, with rules, a UI example, hiding flags per harness, context limits, and a router test.
 ---
 
-Nobody memorizes every skill in a pack. Once an area has 10 or 20 skills, neither you nor your agent can keep in mind which one does what, so you need one entry point. A skill pack puts one visible router skill in front of the reference files and hidden skills for that area. You say what you want, and the router picks the file. A lawyer with a contracts pack can ask for a vendor contract review without remembering which file holds the indemnity checklist.
+Nobody memorizes every skill in a pack. Once a pack has 10 or 20 skills, you cannot keep in mind which one does what. One way to handle this is a single entry point. A skill pack puts one router skill in front of its reference files and other skills. You say what you want, and the router picks the file.
 
-Visible skills also carry a prompt cost. Every visible skill's description sits in the agent's prompt on every session, and similar descriptions compete with each other. One router keeps a single entry in the listing and points the agent to the right file by path.
+Skills have a second problem, which is cost. Every skill's description sits in the agent's prompt in every session, and similar descriptions compete. One router keeps a single entry in the listing and points the agent to the right file by path. Only the router's short description is always loaded. The router's body holds a line for each skill and its triggers, and it loads only when you use the pack. That lets a pack afford more detail per skill without costing anything in sessions that do not need it.
 
 ## The rules
 
