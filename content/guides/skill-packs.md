@@ -3,9 +3,11 @@ title: Skill packs
 description: Put one visible router skill in front of the files and hidden skills for an area, with rules, a UI example, hiding flags per harness, context limits, and a router test.
 ---
 
-Nobody memorizes every skill in a pack. Once a pack has 10 or 20 skills, you cannot keep in mind which one does what. One way to handle this is a single entry point. A skill pack puts one router skill in front of its reference files and other skills. You say what you want, and the router picks the file.
+Nobody memorizes every skill in a pack. Once a pack has 10 or 20 skills, you cannot keep in mind which one does what.
 
-Skills have a second problem, which is cost. Every skill's description sits in the agent's prompt in every session, and similar descriptions compete. One router keeps a single entry in the listing and points the agent to the right file by path. Only the router's short description is always loaded. The router's body holds a line for each skill and its triggers, and it loads only when you use the pack. That lets a pack afford more detail per skill without costing anything in sessions that do not need it.
+The second problem is cost. Every skill's description sits in the agent's prompt in every session, and similar descriptions compete.
+
+One way to solve both problems is to have just one router. A router is a single skill whose only job is to send the agent to the right skill or file in the pack. You say what you want, and the router picks the file. Only the router's short description is always in the prompt. Its body holds a line for each skill and its triggers, and it loads only when you use the pack. That lets you describe each skill in more detail without costing anything in sessions that do not need it. This guide shows how to build and test a router.
 
 ## The rules
 
