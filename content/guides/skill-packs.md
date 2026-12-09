@@ -7,11 +7,11 @@ Nobody memorizes every skill in a pack. Once a pack has 10 or 20 skills, you can
 
 The second problem is cost. Every skill's description sits in the agent's prompt in every session, and similar descriptions compete.
 
-One way to solve both problems is a single router skill whose only job is to send the agent to the right skill or file in the pack. Only its short description is always in the prompt. The rest loads only when you use the pack, so each skill can have more detail at no cost to other sessions. This guide shows how to build and test a router.
+One way to solve both problems is a single router skill whose only job is to send the agent to the right skill or file in the pack. Only its short description is always in the prompt. The router's body lists the skills, and the agent reads it only when the pack is in use. You can describe each skill in detail there without paying for it in sessions that never touch the pack. This guide shows how to build and test a router.
 
 ## The rules
 
-1. **One visible router per area.** Name it after the area, such as `ui` or `seo`, not `ask-x` or `using-x`. Do not leave a second visible skill competing for the same triggers. Put all of the area's triggers in its description. It is the only text the agent sees for the area, so it decides whether the agent ever reaches the files behind it.
+1. **One visible router per area.** Name it after the area, such as `ui` or `seo`, not `ask-x` or `using-x`. Do not leave a second visible skill competing for its triggers. Its description must carry every trigger in the pack, because it is the only text the agent sees for the area.
 2. **Keep one level of pointers.** Have the router link straight to every file the agent should read, and stop there. Each extra hop lowers the chance the agent follows it, so a hidden skill that points to its own reference files is two levels deep and the agent rarely reaches the second. Write firm triggers on each pointer line, such as "ALWAYS read `references/typography.md` before you set type."
 3. **Route from state or topic.** Workflow packs check files on disk to find the first unfinished step. Reference packs route by phase and topic, with an overlaps table for pairs the agent confuses.
 4. **Load one file, two at most.** Let a specific request jump straight to its file, then stop after one or two files. Loading several rule sets at once dilutes all of them.
