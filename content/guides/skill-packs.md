@@ -7,7 +7,7 @@ Nobody memorizes every skill in a pack. Once a pack has 10 or 20 skills, you can
 
 The second problem is cost. Every skill's description sits in the agent's prompt in every session, and similar descriptions compete.
 
-One way to solve both problems is to have just one router. A router is a single skill whose only job is to send the agent to the right skill or file in the pack. You say what you want, and the router picks the file. Only the router's short description is always in the prompt. Its body holds a line for each skill and its triggers, and it loads only when you use the pack. That lets you describe each skill in more detail without costing anything in sessions that do not need it. This guide shows how to build and test a router.
+One way to solve both problems is a single router skill whose only job is to send the agent to the right skill or file in the pack. Only its short description is always in the prompt. The rest loads only when you use the pack, so each skill can have more detail at no cost to other sessions. This guide shows how to build and test a router.
 
 ## The rules
 
