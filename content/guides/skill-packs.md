@@ -11,31 +11,16 @@ The second problem is cost. Every skill's description sits in the agent's prompt
 
 One way to solve both problems is a single router skill whose only job is to send the agent to the right skill or file in the pack. Only its short description is always in the prompt. The router's body lists the skills, and the agent reads it only when the pack is in use. You can describe each skill in detail there without paying for it in sessions that never touch the pack. This guide shows how to build and test a router.
 
-With 20 separate UI skills, all 20 descriptions sit in the prompt in every session. With a `ui` pack, only the router description stays there, and the body and linked files load only when a UI request comes in.
-
-```mermaid
-flowchart TB
-  subgraph flat["Without a pack: 20 visible UI skills"]
-    direction TB
-    F0["In the prompt in every session:<br/>20 descriptions, about 100 tokens each<br/>ui-typography, ui-color, ui-motion, 17 more"]
-  end
-  subgraph pack["With a pack: one visible router"]
-    direction TB
-    P1["In the prompt in every session:<br/>the ui description"]
-    P2["Loaded when a UI request comes in:<br/>the ui/SKILL.md body"]
-    P3["Loaded only when picked:<br/>the files it points to"]
-    P1 -.->|a UI request| P2 --> P3
-  end
-```
+![Without a pack, 20 descriptions fill the prompt in every session. With a pack, only the router description does, and the rest loads on a UI request.](./skill-packs/context.svg)
 
 ## The rules
 
-1. **One visible router per area.** Name it after the area, such as `ui` or `seo`, not `ask-x` or `using-x`. Do not leave a second visible skill competing for its triggers. Its description must carry every trigger in the pack, because it is the only text the agent sees for the area.
-2. **Keep one level of pointers.** Have the router link straight to every file the agent should read, and stop there. Each extra hop lowers the chance the agent follows it, so a hidden skill that points to its own reference files is two levels deep and the agent rarely reaches the second. Write firm triggers on each pointer line, such as "ALWAYS read `references/typography.md` before you set type."
-3. **Route by step or by topic.** There are two kinds of skill pack. A workflow pack walks through steps in order. Its router checks what is already done, such as files on disk, and sends the agent to the first unfinished step. A reference pack has no phases or order. The agent looks up the topic it needs, and an overlaps table separates pairs of skills the agent confuses. One pack can have both.
-4. **Load as much as the request needs.** What the agent loads depends on how specific the request is. A specific request goes straight to its file and skips the rest. A vague one, such as "Improve this UI, something feels off", loads several references.
-5. **Read targets by file path.** Point to `references/<file>.md` or `../<skill>/SKILL.md` directly, since relative paths resolve from the file that contains them. Replace any "run skill X" instruction with a file path because the Skill tool cannot call hidden skills.
-6. **List every file and test the router.** Any file missing from the router is unreachable, and a missed trigger hides the whole area with no warning. Run the router test below before keeping the pack.
+1. **One visible router per area.** Name it after the area, such as `ui` or `seo`, and leave no second visible skill competing for its triggers. Put every trigger in the pack into its description.
+2. **Keep one level of pointers.** Link straight from the router to every file, one level only. Write a firm line for each link, such as "ALWAYS read `references/typography.md` before you set type."
+3. **Route by step or by topic.** A workflow pack sends the agent to the first unfinished step, and a reference pack routes by topic with no order. A pack can be both.
+4. **Load as much as the request needs.** A specific request loads its one file. A vague one, such as "Improve this UI, something feels off", loads several.
+5. **Read targets by file path.** Point to `references/<file>.md` or `../<skill>/SKILL.md` by path, because the Skill tool cannot call hidden skills.
+6. **List every file and test the router.** Include every file in the router so the agent can reach it. Run the router test below before keeping the pack.
 
 ## Example: a `ui` pack
 
@@ -60,17 +45,7 @@ Routing table in `ui/SKILL.md` to match what the user is doing and pick the file
 | Done | "does this look right", "review before I ship", "we launch Thursday" | Check |
 ```
 
-Following rule 4, a specific request goes from `ui/SKILL.md` straight to one file. A vague one goes to the Refine group and loads several files.
-
-```mermaid
-flowchart LR
-  S["Specific: 'Make the headings bigger'"] --> R1["ui/SKILL.md"] --> T1["references/typography.md"]
-  V["Vague: 'Improve this UI, something feels off'"] --> R2["ui/SKILL.md, Refine group"]
-  R2 --> A["references/typography.md"]
-  R2 --> B["references/color.md"]
-  R2 --> C["references/spacing.md"]
-  R2 --> D["../ui-motion/SKILL.md"]
-```
+![A specific request goes from the ui router to one file. A vague request goes to several files.](./skill-packs/routing.svg)
 
 Flags on a hidden sibling skill:
 
@@ -86,7 +61,7 @@ policy:
 
 ## How to hide a skill in each harness
 
-Plain files inside the router folder need no flags. Sibling skill folders do, because agentskills.io defines no hiding field and each harness uses its own.
+Plain files inside the router folder need no flags. Sibling skill folders do, because the [Agent Skills spec](https://agentskills.io/specification) defines no hiding field and each harness uses its own.
 
 | Harness | Flag or file | Effect |
 | --- | --- | --- |
