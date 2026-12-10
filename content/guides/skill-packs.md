@@ -3,7 +3,9 @@ title: Skill packs
 description: Put one visible router skill in front of the files and hidden skills for an area, with rules, a UI example, hiding flags per harness, context limits, and a router test.
 ---
 
-Nobody memorizes every skill in a pack. Once a pack has 10 or 20 skills, you cannot keep in mind which one does what.
+A skill pack is a set of skills for one area of work, such as UI, SEO, or a team's own process. You keep and use those skills together so the agent has everything that area needs.
+
+The first problem is memory. Nobody memorizes every skill in a pack. Once a pack has 10 or 20 skills, you cannot keep in mind which one does what.
 
 The second problem is cost. Every skill's description sits in the agent's prompt in every session, and similar descriptions compete.
 
