@@ -127,7 +127,7 @@ components:
 
 Source: `DESIGN.md` and `brand/marks.mjs` in the `wwa-brand` worktree (a draft, converted without an extraction; no live site exists yet), the Voice and Who they become of `content/landing/story.md`, and `content/landing/pages/homepage/prototype.md`. Confirmed on the hero of `content/landing/pages/homepage/wireframe.html`, rendered in `content/landing/brand/hero.html`.
 
-Decided by Maxi on 5 December 2026: one cobalt for the org and every library; libraries are told apart by their mark, not by color. The org mark was "levels"; on 10 December 2026 Maxi replaced it with the wheel (`brand/wwa-mark.svg`), drawn from the seal's Llull wheel, and picked it for the nav, the favicon, the avatar and social images.
+Decided by Maxi on 5 December 2026: one cobalt for the org and every library; libraries are told apart by their mark, not by color. The org mark was "levels"; on 10 December 2026 Maxi replaced it with the wheel (`brand/wwa-mark.svg`), drawn from the seal's Llull wheel, and picked it for the nav, the favicon and the avatar. The social card (`brand/wwa-social.png`) carries the seal.
 
 ## Overview
 
