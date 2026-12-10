@@ -3,7 +3,7 @@ title: Skill packs
 description: Put one visible router skill in front of the files and hidden skills for an area, with rules, a UI example, hiding flags per harness, context limits, and a router test.
 ---
 
-A skill pack is a set of skills for one area of work, such as UI, SEO, or a team's own process. You keep and use those skills together so the agent has everything that area needs.
+A skill pack is a set of skills for one area of work, such as UI, SEO, or a team's own process. You keep and use those skills together so the agent has everything that area needs. A pack can be a workflow, a reference, or both.
 
 The first problem is memory. Nobody memorizes every skill in a pack. Once a pack has 10 or 20 skills, you cannot keep in mind which one does what.
 
@@ -15,8 +15,8 @@ One way to solve both problems is a single router skill whose only job is to sen
 
 1. **One visible router per area.** Name it after the area, such as `ui` or `seo`, not `ask-x` or `using-x`. Do not leave a second visible skill competing for its triggers. Its description must carry every trigger in the pack, because it is the only text the agent sees for the area.
 2. **Keep one level of pointers.** Have the router link straight to every file the agent should read, and stop there. Each extra hop lowers the chance the agent follows it, so a hidden skill that points to its own reference files is two levels deep and the agent rarely reaches the second. Write firm triggers on each pointer line, such as "ALWAYS read `references/typography.md` before you set type."
-3. **Route from state or topic.** Workflow packs check files on disk to find the first unfinished step. Reference packs route by phase and topic, with an overlaps table for pairs the agent confuses.
-4. **Load one file, two at most.** Let a specific request jump straight to its file, then stop after one or two files. Loading several rule sets at once dilutes all of them.
+3. **Route by step or by topic.** There are two kinds of skill pack. A workflow pack walks through steps in order. Its router checks what is already done, such as files on disk, and sends the agent to the first unfinished step. A reference pack has no phases or order. The agent looks up the topic it needs, and an overlaps table separates pairs of skills the agent confuses. One pack can have both.
+4. **Load as much as the request needs.** What the agent loads depends on how specific the request is. A specific request goes straight to its file and skips the rest. A vague one, such as "Improve this UI, something feels off", loads several references.
 5. **Read targets by file path.** Point to `references/<file>.md` or `../<skill>/SKILL.md` directly, since relative paths resolve from the file that contains them. Replace any "run skill X" instruction with a file path because the Skill tool cannot call hidden skills.
 6. **List every file and test the router.** Any file missing from the router is unreachable, and a missed trigger hides the whole area with no warning. Run the router test below before keeping the pack.
 
@@ -33,10 +33,10 @@ description: "Use for UI work: screens, components, forms, typography, color, su
 ---
 ```
 
-Phase table in `ui/SKILL.md` to pick one file, or two at most:
+Routing table in `ui/SKILL.md` to match what the user is doing and pick the files to read:
 
 ```md
-| Phase | The user says | Group |
+| Situation | The user says | Group |
 | --- | --- | --- |
 | Foundation | "build this screen", "lay this out" | Start here |
 | Works, feels off | "make it feel finished", "this is janky", "broken on mobile" | Refine |
