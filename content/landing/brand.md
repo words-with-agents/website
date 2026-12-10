@@ -187,7 +187,8 @@ Marks are rectangles with a 0.5-unit corner radius, and dots. The page follows: 
 ### Landing page sections
 
 - **Nav:** the lockup (mark at 20px, then "Words With Agents" at 16px, Geist 600) on the left, three plain links in `muted`, `button-main` on the right. A 1px `line` bottom border on `background`.
-- **Hero:** centered. Display headline in `ink`, lede under it, then `button-main` beside `button-secondary`. Below, the visual: a `surface` card 640px wide with a `line` border, showing a rule struck out of AGENTS.md (a general TypeScript rule such as "no `any`", not a framework-specific one) and the check output that replaces it, in Geist Mono. The only accent is the check mark.
+- **Seal:** `brand/wwa-seal.svg`, picked by Maxi on 10 December 2026: a Llull wheel (MENS, REGVLAE, OPVS, INSTRVMENTA around the cobalt pivot) in a laurel, ringed by VERBA CVM AGENTIBVS and MMXXVI. It is an engraving, so the mark grammar's rules (blocks only, no circles, no strokes) don't apply to it. Use it whole, at 120px or larger; below that, use the levels mark.
+- **Hero:** centered. The seal above the headline, 200px (136px on phones). Display headline in `ink`, lede under it, then `button-main` beside `button-secondary`. Below, the visual: a `surface` card 640px wide with a `line` border, showing a rule struck out of AGENTS.md (a general TypeScript rule such as "no `any`", not a framework-specific one) and the check output that replaces it, in Geist Mono. The only accent is the check mark.
 - **Problem:** two columns on a `sunk` band. Headline and prose left; visual right, a rules file and a diff in Geist Mono on a `surface` card. Inline code in `sunk` chips.
 - **Solution:** centered statement in h2 weight, the lede below in `muted`, then a wide block drawing.
 - **Principles:** two columns. The six principles as a plain run of paragraphs, each with its bold lead-in in ink. A text link to the manifesto in `accent`, underlined.
