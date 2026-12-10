@@ -11,6 +11,23 @@ The second problem is cost. Every skill's description sits in the agent's prompt
 
 One way to solve both problems is a single router skill whose only job is to send the agent to the right skill or file in the pack. Only its short description is always in the prompt. The router's body lists the skills, and the agent reads it only when the pack is in use. You can describe each skill in detail there without paying for it in sessions that never touch the pack. This guide shows how to build and test a router.
 
+With 20 separate UI skills, all 20 descriptions sit in the prompt in every session. With a `ui` pack, only the router description stays there, and the body and linked files load only when a UI request comes in.
+
+```mermaid
+flowchart TB
+  subgraph flat["Without a pack: 20 visible UI skills"]
+    direction TB
+    F0["In the prompt in every session:<br/>20 descriptions, about 100 tokens each<br/>ui-typography, ui-color, ui-motion, 17 more"]
+  end
+  subgraph pack["With a pack: one visible router"]
+    direction TB
+    P1["In the prompt in every session:<br/>the ui description"]
+    P2["Loaded when a UI request comes in:<br/>the ui/SKILL.md body"]
+    P3["Loaded only when picked:<br/>the files it points to"]
+    P1 -.->|a UI request| P2 --> P3
+  end
+```
+
 ## The rules
 
 1. **One visible router per area.** Name it after the area, such as `ui` or `seo`, not `ask-x` or `using-x`. Do not leave a second visible skill competing for its triggers. Its description must carry every trigger in the pack, because it is the only text the agent sees for the area.
@@ -41,6 +58,18 @@ Routing table in `ui/SKILL.md` to match what the user is doing and pick the file
 | Foundation | "build this screen", "lay this out" | Start here |
 | Works, feels off | "make it feel finished", "this is janky", "broken on mobile" | Refine |
 | Done | "does this look right", "review before I ship", "we launch Thursday" | Check |
+```
+
+Following rule 4, a specific request goes from `ui/SKILL.md` straight to one file. A vague one goes to the Refine group and loads several files.
+
+```mermaid
+flowchart LR
+  S["Specific: 'Make the headings bigger'"] --> R1["ui/SKILL.md"] --> T1["references/typography.md"]
+  V["Vague: 'Improve this UI, something feels off'"] --> R2["ui/SKILL.md, Refine group"]
+  R2 --> A["references/typography.md"]
+  R2 --> B["references/color.md"]
+  R2 --> C["references/spacing.md"]
+  R2 --> D["../ui-motion/SKILL.md"]
 ```
 
 Flags on a hidden sibling skill:
