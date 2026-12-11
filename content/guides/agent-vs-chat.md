@@ -1,5 +1,6 @@
 ---
-title: "Agent vs. chat: what to hand off, and what not to"
+phase: I
+title: Agent vs. chat
 description: Separate narrow preparation an agent can run on its own from the judgment, sign-off, and external messages that stay with you.
 ---
 

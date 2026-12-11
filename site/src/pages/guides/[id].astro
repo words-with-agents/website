@@ -1,8 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content'
+import { type CollectionEntry, getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
 import Mark from '../../components/Mark.astro'
+import copy from '../../copy/home.json'
 import '../../styles/prose.css'
+
+interface Props {
+  guide: CollectionEntry<'guides'>
+}
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides')
@@ -10,6 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { guide } = Astro.props
+const { phase } = guide.data
 const { Content } = await render(guide)
 ---
 <Base title={`${guide.data.title} · Words With Agents`} description={guide.data.description}>
@@ -20,7 +26,9 @@ const { Content } = await render(guide)
     </a>
   </header>
   <main class="prose">
-    <p class="label guide-kicker">Guide</p>
+    <a class="guide-phase" href={`/index.html#phase-${phase}`}>
+      <span class="label">Phase {phase}</span> {copy.guides.phases[phase]}
+    </a>
     <h1>{guide.data.title}</h1>
     <p class="guide-lede">{guide.data.description}</p>
     <Content />

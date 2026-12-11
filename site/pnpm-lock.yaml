@@ -194,6 +194,10 @@ importers:
       astro:
         specifier: 6.3.8
         version: 6.3.8(rollup@4.70.2)
+    devDependencies:
+      '@astrojs/markdown-remark':
+        specifier: 7.1.2
+        version: 7.1.2
 
 packages:
 

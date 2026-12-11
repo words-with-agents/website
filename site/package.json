@@ -12,5 +12,8 @@
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "astro": "6.3.8"
+  },
+  "devDependencies": {
+    "@astrojs/markdown-remark": "7.1.2"
   }
 }

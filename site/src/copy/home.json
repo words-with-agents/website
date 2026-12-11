@@ -33,59 +33,17 @@
     ]
   },
   "guides": {
-    "h2": "Seven questions",
-    "intro": "Three starter guides are ready to read. The other four are still being written.",
-    "rows": [
-      {
-        "numeral": "I",
-        "question": "What to hand off, and what not to",
-        "status": "Starter guide",
-        "line": "Agent vs. chat: hand off narrow prep, keep judgment and sign-off.",
-        "slug": "agent-vs-chat"
-      },
-      {
-        "numeral": "II",
-        "question": "What it knows, and must never see",
-        "status": "In preparation",
-        "line": "",
-        "slug": null
-      },
-      {
-        "numeral": "III",
-        "question": "What it can touch and do",
-        "status": "In preparation",
-        "line": "",
-        "slug": null
-      },
-      {
-        "numeral": "IV",
-        "question": "How you know it is right",
-        "status": "Starter guide",
-        "line": "Checks over reminders: verify results outside the model against real files.",
-        "slug": "checks-over-reminders"
-      },
-      {
-        "numeral": "V",
-        "question": "How you review, steer, and recover",
-        "status": "Starter guide",
-        "line": "Review on the artifact: comment on the finished work, not in chat.",
-        "slug": "review-on-the-artifact"
-      },
-      {
-        "numeral": "VI",
-        "question": "How a team shares and owns it",
-        "status": "In preparation",
-        "line": "",
-        "slug": null
-      },
-      {
-        "numeral": "VII",
-        "question": "How it scales",
-        "status": "In preparation",
-        "line": "",
-        "slug": null
-      }
-    ]
+    "h2": "Guides by phase",
+    "intro": "The manual has seven phases. Start wherever you need help.",
+    "phases": {
+      "I": "What to hand off, and what not to",
+      "II": "What it knows, and must never see",
+      "III": "What it can touch and do",
+      "IV": "How you know it is right",
+      "V": "How you review, steer, and recover",
+      "VI": "How a team shares and owns it",
+      "VII": "How it scales"
+    }
   },
   "colophon": {
     "heading": "Who writes it",

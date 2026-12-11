@@ -1,10 +1,12 @@
-// Checks the built homepage in dist/ against the locked copy and the brief.
+// Checks the built homepage and guides in dist/ against the locked copy and the brief.
 // Usage: node scripts/check.mjs [distDir]   (exit 1 on any failure)
 import { createHash } from 'node:crypto'
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { homedir } from 'node:os'
+import { parseFrontmatter } from '@astrojs/markdown-remark'
+import copy from '../src/copy/home.json' with { type: 'json' }
 
 const root = resolve(import.meta.dirname, '..')
 const dist = resolve(process.argv[2] ?? join(root, 'dist'))
@@ -75,13 +77,36 @@ check(hrefs.length > 0 && badLinks.length === 0, 'every link resolves', badLinks
 const imgsNoAlt = [...body.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]).filter(t => !/\balt="/.test(t))
 check(imgsNoAlt.length === 0, 'every img has alt', String(imgsNoAlt.length))
 
+// Compare the built pages with the phase declared in each Markdown file.
+const { phases } = copy.guides
+const guideDir = join(root, '../content/guides')
+const guides = readdirSync(guideDir).filter(file => file.endsWith('.md')).map(file => {
+  const { frontmatter: { phase, title } } = parseFrontmatter(readFileSync(join(guideDir, file), 'utf8'))
+  const path = `guides/${file.slice(0, -3)}.html`
+  check(typeof phase === 'string' && Object.hasOwn(phases, phase), `${file} has a valid phase`, phase)
+  const page = existsSync(join(dist, path)) ? readFileSync(join(dist, path), 'utf8') : ''
+  const links = [...page.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
+  check(links.some(([, href, label]) => href === `../index.html#phase-${phase}`
+    && text(label).includes(`Phase ${phase}`) && text(label).includes(phases[phase])),
+  `${file} names and links back to its phase`)
+  return { phase, title, href: `./${path}` }
+})
+
+function readContents() {
+  return [...document.querySelectorAll('#guides ol > li')].map(row => ({
+    id: row.id,
+    heading: row.querySelector('h3')?.innerText,
+    links: [...row.querySelectorAll('a')].map(a => ({ href: a.getAttribute('href'), title: a.innerText })),
+  }))
+}
+
 // Rendered checks in headless Chromium
 const shellDir = join(homedir(), '.cache/ms-playwright')
 const shell = readdirSync(shellDir).filter(d => d.startsWith('chromium_headless_shell-')).sort().map(d => join(shellDir, d, 'chrome-headless-shell-linux64/chrome-headless-shell')).filter(existsSync).pop()
 if (!shell) {
   check(false, 'headless chromium found')
 } else {
-  const probe = `<script>addEventListener('load',()=>setTimeout(()=>{const d=document.documentElement,b=document.body;const seal=[...document.images].find(i=>/seal\\.svg/.test(i.currentSrc||i.src));const h1=document.querySelector('h1');const r={overflow:d.scrollWidth>innerWidth,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src),seal:!!seal&&seal.naturalWidth>0&&seal.getBoundingClientRect().top<innerHeight&&seal.getBoundingClientRect().width>=96,h1:!!h1&&h1.getBoundingClientRect().bottom<=innerHeight,geist:[...document.fonts].some(f=>/Geist/.test(f.family)&&f.status==='loaded'),h1px:h1?parseFloat(getComputedStyle(h1).fontSize):0};const o=document.createElement('output');o.id='__probe';o.textContent=JSON.stringify(r);b.append(o)},500))</script>`
+  const probe = `<script>addEventListener('load',()=>setTimeout(()=>{const d=document.documentElement,b=document.body;const seal=[...document.images].find(i=>/seal\\.svg/.test(i.currentSrc||i.src));const h1=document.querySelector('h1');const r={contents:(${readContents})(),overflow:d.scrollWidth>innerWidth,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src),seal:!!seal&&seal.naturalWidth>0&&seal.getBoundingClientRect().top<innerHeight&&seal.getBoundingClientRect().width>=96,h1:!!h1&&h1.getBoundingClientRect().bottom<=innerHeight,geist:[...document.fonts].some(f=>/Geist/.test(f.family)&&f.status==='loaded'),h1px:h1?parseFloat(getComputedStyle(h1).fontSize):0};const o=document.createElement('output');o.id='__probe';o.textContent=JSON.stringify(r);b.append(o)},500))</script>`
   writeFileSync(join(dist, '__probe.html'), html.replace(/<\/body>/i, `${probe}</body>`))
   const server = spawn('python3', ['-m', 'http.server', String(PORT), '-b', '127.0.0.1', '-d', dist], { stdio: 'ignore' })
   await new Promise(r => setTimeout(r, 700))
@@ -94,6 +119,13 @@ if (!shell) {
       const raw = dom.match(/<output id="__probe">([^<]*)<\/output>/)?.[1]
       if (!raw) { check(false, `${name}: page rendered`, 'no probe output'); continue }
       const r = JSON.parse(raw.replace(/&quot;/g, '"').replace(/&amp;/g, '&'))
+      const rows = r.contents
+      check(rows.length === 7 && Object.entries(phases).every(([phase, name], i) =>
+        rows[i]?.id === `phase-${phase}` && rows[i].heading?.includes(name)), `${name}: all seven phases in order`)
+      for (const guide of guides) {
+        const matches = rows.filter(row => row.links.some(link => link.href === guide.href && link.title === guide.title))
+        check(matches.length === 1 && matches[0].id === `phase-${guide.phase}`, `${name}: ${guide.title} in phase ${guide.phase}`)
+      }
       check(!r.overflow, `${name} ${w}px: no horizontal scroll`)
       check(r.broken.length === 0, `${name}: every image loads`, r.broken.join(', '))
       check(r.seal, `${name}: seal visible in the first screen`)

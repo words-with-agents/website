@@ -1,4 +1,5 @@
 ---
+phase: V
 title: Review on the artifact, not in the chat
 description: Inspect drafts, tables, charts, and images directly with pinned comments and visible sources, plus how builders anchor comments for a model.
 ---

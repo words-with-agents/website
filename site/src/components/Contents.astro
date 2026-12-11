@@ -1,28 +1,29 @@
 ---
+import { getCollection } from 'astro:content'
 import copy from '../copy/home.json'
+
+const guides = await getCollection('guides')
+guides.sort((a, b) => a.data.title.localeCompare(b.data.title, 'en'))
 ---
 <section id="guides" class="contents" aria-labelledby="guides-title">
   <div class="sheet">
     <h2 id="guides-title">{copy.guides.h2}</h2>
     <p class="contents-intro">{copy.guides.intro}</p>
     <ol class="toc">
-      {copy.guides.rows.map((row) => {
-        const body = (
-          <>
-            <span class="toc-numeral">{row.numeral}</span>
-            <span class="toc-entry">
-              <span class="toc-head">
-                <span class="toc-question">{row.question}</span>
-                <span class="toc-leader" aria-hidden="true"></span>
-                <span class="toc-status">{row.status}</span>
-              </span>
-              {row.line && <span class="toc-line">{row.line}</span>}
-            </span>
-          </>
+      {Object.entries(copy.guides.phases).map(([phase, name]) => {
+        const entries = guides.filter(guide => guide.data.phase === phase)
+        return (
+          <li id={`phase-${phase}`}>
+            <h3><span class="toc-numeral">{phase}</span> {name}</h3>
+            {entries.length > 0 && (
+              <ul>
+                {entries.map(guide => (
+                  <li><a href={`/guides/${guide.id}.html`}>{guide.data.title}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
         )
-        return row.slug
-          ? <li><a class="toc-row" href={`/guides/${row.slug}.html`}>{body}</a></li>
-          : <li class="toc-row is-pending">{body}</li>
       })}
     </ol>
   </div>
