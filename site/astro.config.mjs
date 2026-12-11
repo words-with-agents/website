@@ -1,8 +1,9 @@
-import { defineConfig } from 'astro/config'
+import { defineConfig, passthroughImageService } from 'astro/config'
 import { rehypeGuides } from './src/rehype-guides.mjs'
 
 export default defineConfig({
   output: 'static',
   build: { format: 'file' },
+  image: { service: passthroughImageService() },
   markdown: { rehypePlugins: [rehypeGuides] },
 })

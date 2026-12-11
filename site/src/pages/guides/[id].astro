@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import '../../styles/prose.css'
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides')
+  return guides.map((guide) => ({ params: { id: guide.id }, props: { guide } }))
+}
+
+const { guide } = Astro.props
+const { Content } = await render(guide)
+---
+<Base title={`${guide.data.title} · Words With Agents`} description={guide.data.description}>
+  <header class="guide-header">
+    <a href="/index.html" class="guide-home">
+      <img src="/favicon.svg" width="20" height="20" alt="" />
+      <span>Words With Agents</span>
+    </a>
+  </header>
+  <main class="prose">
+    <p class="label guide-kicker">Guide</p>
+    <h1>{guide.data.title}</h1>
+    <p class="guide-lede">{guide.data.description}</p>
+    <Content />
+  </main>
+</Base>
