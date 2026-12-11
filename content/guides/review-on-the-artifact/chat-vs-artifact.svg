@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" font-family="Geist, system-ui, -apple-system, Segoe UI, sans-serif">
+<title>In the chat, you describe where the problem is. On the artifact, you point at it: each comment is pinned to the exact bar or the exact words.</title>
+<rect width="820" height="340" rx="12" fill="#fbfbfa"/>
+<text x="24" y="40" font-size="13" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">IN THE CHAT</text>
+<text x="300" y="40" font-size="13" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">ON THE ARTIFACT</text>
+<line x1="276" y1="28" x2="276" y2="316" stroke="#e4e4e0"/>
+<rect x="24" y="60" width="228" height="128" rx="14" fill="#fff" stroke="#e4e4e0"/>
+<text x="40" y="86" font-size="13.5" fill="#1c1c1a">The third bar looks off,</text>
+<text x="40" y="107" font-size="13.5" fill="#1c1c1a">and the paragraph about</text>
+<text x="40" y="128" font-size="13.5" fill="#1c1c1a">pricing is too long. Also</text>
+<text x="40" y="149" font-size="13.5" fill="#1c1c1a">the second chart, no wait,</text>
+<text x="40" y="170" font-size="13.5" fill="#1c1c1a">the first one…</text>
+<rect x="64" y="204" width="188" height="56" rx="14" fill="#f3f3f1" stroke="#e4e4e0"/><text x="80" y="228" font-size="13.5" fill="#6b6b66">Which bar? Counting</text><text x="80" y="247" font-size="13.5" fill="#6b6b66">from the left?</text>
+<text x="24" y="300" font-size="12.5" fill="#6b6b66">You describe where. It guesses.</text>
+<rect x="300" y="56" width="300" height="252" rx="10" fill="#fff" stroke="#e4e4e0"/>
+<rect x="328" y="116" width="30" height="60" fill="#c9d6f2"/>
+<rect x="376" y="92" width="30" height="84" fill="#c9d6f2"/>
+<rect x="424" y="136" width="30" height="40" fill="#8fa9e0"/>
+<rect x="472" y="78" width="30" height="98" fill="#c9d6f2"/>
+<line x1="320" y1="176" x2="520" y2="176" stroke="#6b6b66"/>
+<rect x="417" y="128" width="38" height="52" rx="4" fill="none" stroke="#1853c6" stroke-width="2"/>
+<circle cx="455" cy="128" r="11" fill="#1853c6"/><text x="455" y="132" font-size="12" font-weight="600" fill="#fbfbfa" text-anchor="middle">1</text>
+<text x="320" y="212" font-size="13" fill="#1c1c1a">Pricing starts at 49 per seat, with</text>
+<rect x="318" y="219" width="232" height="21" fill="#dbe5f8"/>
+<text x="320" y="234" font-size="13" fill="#1c1c1a">discounts for teams above twenty</text>
+<text x="320" y="256" font-size="13" fill="#1c1c1a">seats and a free trial for students.</text>
+<circle cx="566" cy="223" r="11" fill="#1853c6"/><text x="566" y="227" font-size="12" font-weight="600" fill="#fbfbfa" text-anchor="middle">2</text>
+<rect x="620" y="92" width="176" height="62" rx="8" fill="#fff" stroke="#1853c6" stroke-opacity="0.45"/>
+<circle cx="638" cy="110" r="9" fill="#1853c6"/><text x="638" y="114" font-size="11" font-weight="600" fill="#fbfbfa" text-anchor="middle">1</text>
+<text x="654" y="115" font-size="13" fill="#1c1c1a">Should be 42,</text>
+<text x="654" y="135" font-size="13" fill="#1c1c1a">see the Q3 sheet.</text>
+<rect x="620" y="200" width="176" height="62" rx="8" fill="#fff" stroke="#1853c6" stroke-opacity="0.45"/>
+<circle cx="638" cy="218" r="9" fill="#1853c6"/><text x="638" y="222" font-size="11" font-weight="600" fill="#fbfbfa" text-anchor="middle">2</text>
+<text x="654" y="223" font-size="13" fill="#1c1c1a">Say which teams:</text>
+<text x="654" y="243" font-size="13" fill="#1c1c1a">20 seats or more?</text>
+<text x="300" y="330" font-size="12.5" fill="#6b6b66">You point at it. The comment carries the exact spot.</text>
+</svg>
