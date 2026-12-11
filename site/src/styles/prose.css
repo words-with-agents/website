@@ -10,7 +10,7 @@
   font-weight: 500;
   text-decoration: none;
 }
-.guide-home img { display: block; }
+.guide-home .mark { display: block; }
 
 .prose {
   max-width: 680px;

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
+import Mark from '../../components/Mark.astro'
 import '../../styles/prose.css'
 
 export async function getStaticPaths() {
@@ -14,7 +15,7 @@ const { Content } = await render(guide)
 <Base title={`${guide.data.title} · Words With Agents`} description={guide.data.description}>
   <header class="guide-header">
     <a href="/index.html" class="guide-home">
-      <img src="/favicon.svg" width="20" height="20" alt="" />
+      <Mark size={20} />
       <span>Words With Agents</span>
     </a>
   </header>
