@@ -3,7 +3,8 @@ import copy from '../copy/home.json'
 
 const [toolsBefore, toolsAfter] = copy.colophon.tools.split('GitHub')
 ---
-<section class="colophon" aria-label="Who writes it">
+<section class="colophon" aria-labelledby="colophon-title">
+  <h2 id="colophon-title" class="label colophon-title">{copy.colophon.heading}</h2>
   <p class="colophon-note">{copy.colophon.note}</p>
   <p class="colophon-signature"><a href="https://github.com/onmax">{copy.colophon.signature}</a></p>
   <p class="colophon-tools">{toolsBefore}<a href="https://github.com/words-with-agents">GitHub</a>{toolsAfter}</p>

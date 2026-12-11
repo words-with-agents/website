@@ -2,7 +2,7 @@
   --gutter: clamp(20px, 5vw, 48px);
   --wide: 1040px;
   --measure: 620px;
-  --space: clamp(80px, 10vw, 128px);
+  --space: clamp(56px, 6vw, 80px);
   --shadow-ink: 28 28 26;
 }
 
@@ -136,12 +136,12 @@
 .fig-ticks line { stroke: var(--ink); stroke-width: .75; }
 .fig-label, .fig-center {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .12em;
   text-transform: uppercase;
   fill: var(--ink);
 }
-.fig-center { fill: var(--muted); font-size: 9px; }
+.fig-center { fill: var(--muted); font-size: 11px; }
 .fig-dot { fill: var(--cobalt); }
 .fig figcaption {
   margin-top: 24px;
@@ -247,6 +247,11 @@ a.toc-row:focus-visible { outline-offset: 4px; }
   margin: 0 auto;
   padding: var(--space) var(--gutter);
   text-align: center;
+}
+.colophon-title {
+  margin: 0 0 28px;
+  font-weight: 400;
+  color: var(--muted);
 }
 .colophon-note {
   margin: 0;

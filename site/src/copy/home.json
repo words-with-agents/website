@@ -83,6 +83,7 @@
     ]
   },
   "colophon": {
+    "heading": "Who writes it",
     "note": "I started Words With Agents because I got tired of writing the same prompts again and again. Every time something broke, I added another line and hoped it would stick. Writing down what actually works turned out to be shorter.",
     "signature": "Maxi",
     "tools": "The tools mentioned in the guides are open source on GitHub."
