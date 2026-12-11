@@ -5,6 +5,9 @@ import copy from '../copy/home.json'
   <img class="seal" src="/seal.svg" width="200" height="200" alt="The Words With Agents seal: a Llull wheel of MENS, REGVLAE, OPVS and INSTRVMENTA in a laurel, ringed by VERBA CVM AGENTIBVS, MMXXVI" />
   <h1>{copy.hero.h1}</h1>
   <p class="hero-subhead">{copy.hero.subhead}</p>
-  <a class="button" href="#guides">{copy.hero.cta}</a>
+  <div class="hero-actions">
+    <a class="button" href="#guides">{copy.hero.cta}</a>
+    <a class="button button-quiet" href={copy.links.chat}>{copy.hero.chat}</a>
+  </div>
   <p class="hero-note">{copy.hero.note}</p>
 </section>

@@ -3,14 +3,19 @@
     "title": "Words With Agents: Plain guides for working with AI agents",
     "description": "An open manual of plain guides and open tools for working with AI agents in any field. Start with handoffs, checks, and review. Free, no account."
   },
+  "links": {
+    "chat": "https://chat.wordswithagents.com"
+  },
   "nav": {
     "guides": "Guides",
+    "chat": "Chat",
     "tools": "Open tools"
   },
   "hero": {
     "h1": "Working with agents is a craft.",
     "subhead": "An open manual of plain guides and open tools for anyone working with AI agents, in any field.",
     "cta": "Read the guides",
+    "chat": "Join the chat",
     "note": "Free to read. No account needed."
   },
   "problem": {
