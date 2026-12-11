@@ -1,0 +1,29 @@
+---
+import copy from '../copy/home.json'
+---
+<section id="guides" class="contents" aria-labelledby="guides-title">
+  <div class="sheet">
+    <h2 id="guides-title">{copy.guides.h2}</h2>
+    <p class="contents-intro">{copy.guides.intro}</p>
+    <ol class="toc">
+      {copy.guides.rows.map((row) => {
+        const body = (
+          <>
+            <span class="toc-numeral">{row.numeral}</span>
+            <span class="toc-entry">
+              <span class="toc-head">
+                <span class="toc-question">{row.question}</span>
+                <span class="toc-leader" aria-hidden="true"></span>
+                <span class="toc-status">{row.status}</span>
+              </span>
+              {row.line && <span class="toc-line">{row.line}</span>}
+            </span>
+          </>
+        )
+        return row.slug
+          ? <li><a class="toc-row" href={`/guides/${row.slug}.html`}>{body}</a></li>
+          : <li class="toc-row is-pending">{body}</li>
+      })}
+    </ol>
+  </div>
+</section>

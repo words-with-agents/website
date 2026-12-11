@@ -1,20 +1,28 @@
 ---
 import Base from '../layouts/Base.astro'
+import Nav from '../components/Nav.astro'
+import Hero from '../components/Hero.astro'
+import Divider from '../components/Divider.astro'
+import Thesis from '../components/Thesis.astro'
+import Contents from '../components/Contents.astro'
+import Colophon from '../components/Colophon.astro'
+import Footer from '../components/Footer.astro'
 import copy from '../copy/home.json'
+import '../styles/home.css'
 ---
 <Base title={copy.meta.title} description={copy.meta.description}>
-  <main>
-    <img src="/seal.svg" width="200" height="200" alt="The Words With Agents seal: a Llull wheel of MENS, REGVLAE, OPVS and INSTRVMENTA in a laurel, ringed by VERBA CVM AGENTIBVS, MMXXVI" />
-    <h1>{copy.hero.h1}</h1>
-    <p>{copy.hero.subhead}</p>
-    <p><a href="#guides">{copy.hero.cta}</a></p>
-    <section id="guides">
-      <h2>{copy.guides.h2}</h2>
-      <ol>
-        {copy.guides.rows.map((row) => (
-          <li>{row.numeral} {row.slug ? <a href={`/guides/${row.slug}.html`}>{row.question}</a> : row.question} {row.status}</li>
-        ))}
-      </ol>
-    </section>
-  </main>
+  <div id="top" class="page">
+    <Nav />
+    <main>
+      <Hero />
+      <Divider />
+      <Thesis />
+      <Divider />
+      <Contents />
+      <Divider />
+      <Colophon />
+    </main>
+    <Divider />
+    <Footer />
+  </div>
 </Base>

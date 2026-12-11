@@ -1,0 +1,14 @@
+---
+import Mark from './Mark.astro'
+import copy from '../copy/home.json'
+---
+<header class="nav">
+  <a class="brand" href="#top">
+    <Mark size={22} />
+    <span>Words With Agents</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#guides">{copy.nav.guides}</a>
+    <a href="https://github.com/words-with-agents">{copy.nav.tools}</a>
+  </nav>
+</header>
