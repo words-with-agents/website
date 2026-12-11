@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro'
+import copy from '../copy/home.json'
+---
+<Base title={copy.meta.title} description={copy.meta.description}>
+  <main>
+    <img src="/seal.svg" width="200" height="200" alt="The Words With Agents seal: a Llull wheel of MENS, REGVLAE, OPVS and INSTRVMENTA in a laurel, ringed by VERBA CVM AGENTIBVS, MMXXVI" />
+    <h1>{copy.hero.h1}</h1>
+    <p>{copy.hero.subhead}</p>
+    <p><a href="#guides">{copy.hero.cta}</a></p>
+    <section id="guides">
+      <h2>{copy.guides.h2}</h2>
+      <ol>
+        {copy.guides.rows.map((row) => (
+          <li>{row.numeral} {row.slug ? <a href={`/guides/${row.slug}.html`}>{row.question}</a> : row.question} {row.status}</li>
+        ))}
+      </ol>
+    </section>
+  </main>
+</Base>

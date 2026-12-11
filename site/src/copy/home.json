@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "Words With Agents: an open manual for working with AI agents",
+    "description": "Stub description: plain guides and open tools for anyone working with AI agents, in any field."
+  },
+  "nav": { "guides": "Guides", "tools": "Open tools" },
+  "hero": {
+    "h1": "Working with agents is a craft.",
+    "subhead": "An open manual of plain guides and open tools for anyone working with AI agents, in any field.",
+    "cta": "Read the guides",
+    "note": "Stub note"
+  },
+  "problem": { "h2": "Stub h2", "subhead": "Stub subhead", "line": "Stub line" },
+  "figure": { "caption": "Fig. I", "center": "the model", "labels": ["what you hand off", "how you check", "where you keep what worked"] },
+  "guides": {
+    "h2": "Stub h2",
+    "intro": "Stub intro",
+    "rows": [
+      { "numeral": "I", "question": "Stub question", "status": "Stub status", "line": "Stub line", "slug": "agent-vs-chat" },
+      { "numeral": "II", "question": "Stub question", "status": "In preparation", "line": "", "slug": null },
+      { "numeral": "III", "question": "Stub question", "status": "In preparation", "line": "", "slug": null },
+      { "numeral": "IV", "question": "Stub question", "status": "Stub status", "line": "Stub line", "slug": "checks-over-reminders" },
+      { "numeral": "V", "question": "Stub question", "status": "Stub status", "line": "Stub line", "slug": "review-on-the-artifact" },
+      { "numeral": "VI", "question": "Stub question", "status": "In preparation", "line": "", "slug": null },
+      { "numeral": "VII", "question": "Stub question", "status": "In preparation", "line": "", "slug": null }
+    ]
+  },
+  "colophon": { "note": "Stub note", "signature": "Maxi", "tools": "Stub tools line" },
+  "footer": { "line": "Stub footer line" }
+}
