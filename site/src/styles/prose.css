@@ -19,7 +19,7 @@
 }
 .guide-kicker { color: var(--muted); margin: 0 0 12px; }
 .prose h1 { font-size: clamp(32px, 4.5vw, 44px); }
-.guide-lede { color: var(--muted); font-size: 19px; margin: 16px 0 40px; }
+.prose .guide-lede { color: var(--muted); font-size: 19px; margin: 16px 0 40px; }
 .prose h2 { font-size: 28px; margin: 56px 0 16px; }
 .prose h3 { font-size: 20px; font-weight: 600; margin: 36px 0 8px; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.1em; }
