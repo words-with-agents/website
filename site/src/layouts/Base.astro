@@ -14,6 +14,36 @@ const { title, description } = Astro.props
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      const systemTheme = matchMedia('(prefers-color-scheme: dark)')
+      let theme = 'system'
+      function applyTheme() {
+        const dark = theme === 'system' ? systemTheme.matches : theme === 'dark'
+        document.documentElement.classList.toggle('dark', dark)
+      }
+      function restoreTheme() {
+        try { theme = localStorage.getItem('theme') || 'system' } catch {}
+        applyTheme()
+      }
+      restoreTheme()
+      systemTheme.addEventListener('change', applyTheme)
+      document.addEventListener('DOMContentLoaded', () => {
+        const picker = document.getElementById('theme')
+        picker.value = theme
+        window.addEventListener('pageshow', event => {
+          if (event.persisted) {
+            restoreTheme()
+            picker.value = theme
+          }
+        })
+        picker.addEventListener('change', () => {
+          theme = picker.value
+          applyTheme()
+          try { localStorage.setItem('theme', theme) } catch {}
+        })
+      })
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>

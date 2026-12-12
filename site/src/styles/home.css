@@ -41,6 +41,8 @@
 .blueprint figcaption { font-size: var(--note); font-style: italic; text-align: center; margin-top: 16px; }
 .colophon { grid-template-columns: 47.5% 43%; margin-top: 126px; }
 .colophon img { mix-blend-mode: multiply; }
+.dark .seal { filter: invert(1) sepia(.18) brightness(.88); mix-blend-mode: screen; }
+.dark .colophon img { filter: sepia(.16) brightness(.76); mix-blend-mode: normal; }
 .colophon .signature { font: italic 26px/1.1 var(--face); margin: 14px 0 29px; }
 .signature a { text-decoration: none; }
 .signature a:hover { text-decoration: underline; }

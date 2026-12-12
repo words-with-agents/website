@@ -101,6 +101,15 @@ const guides = readdirSync(guideDir).filter(file => file.endsWith('.md')).map(fi
 })
 
 function readPage() {
+  const picker = document.getElementById('theme')
+  const chooseTheme = theme => {
+    picker.value = theme
+    picker.dispatchEvent(new Event('change'))
+    return getComputedStyle(document.documentElement).colorScheme
+  }
+  const themes = ['dark', 'light', 'system'].map(chooseTheme)
+  const themeSwitches = themes[0] === 'dark' && themes[1] === 'light'
+    && themes[2] === (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   const scene = document.querySelector('.scene')
   if (scene) {
     const links = scene.querySelectorAll('a')
@@ -111,6 +120,7 @@ function readPage() {
     })
     const prose = document.querySelector('.prose')
     return {
+      themeSwitches,
       steps,
       overflow: document.documentElement.scrollWidth > innerWidth,
       textOnLeft: prose.getBoundingClientRect().right <= scene.getBoundingClientRect().left,
@@ -126,6 +136,7 @@ function readPage() {
   const seal = document.querySelector('.seal')
   const h1 = document.querySelector('h1')
   return {
+    themeSwitches,
     volumes: [...document.querySelectorAll('#guides ol > li')].map(row => ({
       id: row.id,
       phase: row.querySelector('.roman')?.innerText,
@@ -177,6 +188,7 @@ if (!shell) {
       const raw = dom.match(/<output id="__probe">([^<]*)<\/output>/)?.[1]
       if (!raw) { check(false, `${name}: page rendered`, 'no probe output'); continue }
       const r = JSON.parse(raw.replace(/&quot;/g, '"').replace(/&amp;/g, '&'))
+      check(r.themeSwitches, `${name}: switches between dark, light and the system preference`)
       if (dir.endsWith('.html')) {
         check(r.steps?.every(([step, current], i) => Number(step) === [0, 1, 2, 1, 0][i] && current === 'step'),
           `${name}: drawing follows the reader in both directions`)

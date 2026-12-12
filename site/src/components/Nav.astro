@@ -9,4 +9,15 @@ const library = Astro.url.pathname.replace(/\/$/, '') === '/guides'
   <a href="/guides/" aria-current={library ? 'page' : undefined}>{copy.nav.guides}</a>
   <a href={copy.links.chat}>{copy.nav.chat}</a>
   <a href="/guides/#tools">{copy.nav.tools}</a>
+  <label class="theme" title="Color theme">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor" />
+    </svg>
+    <select id="theme" aria-label="Color theme">
+      <option value="system">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
 </nav>
