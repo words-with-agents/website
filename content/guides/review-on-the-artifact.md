@@ -26,6 +26,8 @@ Use seven habits when you inspect an artifact.
 6. **Keep versions.** Compare version 3 with version 2 instead of rereading from page one. An HR lead reads the three changed lines and knows the rest stayed untouched.
 7. **A queue of decisions.** Let the agent collect only the calls needing your judgment into one short list beside the artifact, instead of 40 chat messages. A sales manager clears three pricing exceptions in two minutes.
 
+What should the agent remember from a pinned comment? [Seven ways to say a prompt](./seven-ways-to-say-a-prompt.md) shows how to tell a one-off edit from a rule for future drafts.
+
 Pair this habit with narrow handoffs from [Agent vs. chat: what to hand off, and what not to](./agent-vs-chat.md) and outside checks from [Checks over reminders](./checks-over-reminders.md), so mechanical mistakes fail before the artifact reaches you.
 
 ## Field notes
