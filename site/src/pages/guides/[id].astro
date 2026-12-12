@@ -1,6 +1,11 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content'
 import Base from '../../layouts/Base.astro'
+import GuideScene from '../../components/GuideScene.astro'
+import Cafe from '../../components/scenes/Cafe.astro'
+import Check from '../../components/scenes/Check.astro'
+import Handoff from '../../components/scenes/Handoff.astro'
+import Review from '../../components/scenes/Review.astro'
 import copy from '../../copy/home.json'
 import '../../styles/prose.css'
 
@@ -14,20 +19,23 @@ export async function getStaticPaths() {
 }
 
 const { guide } = Astro.props
-const { phase } = guide.data
+const { phase, title, description, scene } = guide.data
 const { Content } = await render(guide)
+const Drawing = scene && { Cafe, Check, Handoff, Review }[scene.drawing]
 ---
-<Base title={`${guide.data.title} | Words With Agents`} description={guide.data.description}>
-  <main>
+<Base title={`${title} | Words With Agents`} description={description}>
+  <main class="lesson">
+    <header>
+      <a class="phase" href={`/guides/#phase-${phase}`}>
+        <span>{phase}</span> {copy.guides.phases[phase]}
+      </a>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    {scene && Drawing && <GuideScene steps={scene.steps}><Drawing /></GuideScene>}
     <article class="prose">
-      <header>
-        <a class="phase" href={`/guides/#phase-${phase}`}>
-          <span>{phase}</span> {copy.guides.phases[phase]}
-        </a>
-        <h1>{guide.data.title}</h1>
-        <p>{guide.data.description}</p>
-      </header>
       <Content />
+      <a class="back" href="/guides/">All guides →</a>
     </article>
   </main>
 </Base>

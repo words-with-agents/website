@@ -1,12 +1,18 @@
 ---
 phase: V
 title: Seven ways to say a prompt
-description: Read a prompt or a review one sentence at a time. Decide what to change today, what to carry forward, and what still needs an answer.
+description: A comment can fix today’s draft and still teach an agent the wrong lesson.
+scene:
+  drawing: Cafe
+  steps:
+    - At one, the sign says open. The café is closed for lunch.
+    - Give this Tuesday two lines to show the break.
+    - Next Tuesday there’s no break. One line works again.
 ---
 
-"Give Tuesday two lines."
+“Give Tuesday two lines.”
 
-You leave that comment on a draft of the café's opening hours. The agent fixes Tuesday. Next week it gives every day two lines.
+You leave that comment on a draft of the café’s opening hours. The agent fixes Tuesday. Next week it gives every day two lines.
 
 What would you have liked it to remember?
 
@@ -32,19 +38,19 @@ Look up from the table for the last three. You need the people around it.
 
 Tomorrow, with the door fixed, would you move it again?
 
-## Three questions for an agent
+## Three questions for each sentence
 
 We borrowed these distinctions from Aristotle and Thomas Aquinas. The café, the choice of seven and the questions below are our way of applying them to work with agents.
 
-Read each sentence separately. The same sentence can answer more than one question.
+One sentence can answer all three questions.
 
 1. **What has to survive the edit?** Use essence and accident to separate the purpose from a detail you can change. People must be able to tell when they can come in. How many lines that takes depends on the sign.
 2. **What's possible and what's already true?** Potency and act give us a way to ask for evidence. A display that can show two lines might still be showing one. Look at the draft. A suggestion to try something leaves the decision open.
-3. **How far does the instruction reach?** A habit gives you a clue about someone's preference. Look for it in separate jobs. A rule needs someone with authority to state where it applies. An exception needs the rule, the particular case and the reason. If you're missing permission to depart from a rule, ask.
+3. **How far does the instruction reach?** A habit suggests a preference. A rule tells you where it applies. An exception says when you can set it aside and why. If you need permission, ask.
 
-## Back to Tuesday
+## How to write the review
 
-Imagine you run the café. You give the agent this prompt.
+Suppose you run the café. Here’s the brief you gave the agent.
 
 > Draft the door sign for Monday through Wednesday this week. We open from 08:00 to 18:00 each day, except for a break on Tuesday from 12:00 to 14:00. The display fits 16 characters per line. Keep the times in HH:MM format. Use one line per day so people can read the hours at a glance. Show me the draft before it goes up.
 
@@ -60,7 +66,7 @@ If you catch it in review, you can leave this comment on the line.
 2. **"One line hides the lunch break."** Here's the reason. Two time ranges alone take 22 characters. Squeezing the day onto one line cost us the very thing the sign was meant to tell us.
 3. **"We might buy a wider display next month."** That's a possibility. Keep working with the 16 characters we have.
 
-The revised draft should read like this.
+Now you can check the sign.
 
 ```text
 Mon 08:00–18:00

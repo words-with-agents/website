@@ -1,0 +1,76 @@
+---
+interface Props { steps: string[] }
+const { steps } = Astro.props
+---
+<figure class="scene" data-step="0">
+  <div class="stage">
+    <slot />
+    <div class="controls" hidden>
+      <button id="play">Pause</button>
+      <button id="replay">Replay</button>
+      <button id="labels" aria-pressed="false">Labels</button>
+    </div>
+  </div>
+  <figcaption>
+    <ol>{steps.map((step, i) => <li><button aria-current={i === 0 ? 'step' : undefined}>{step}</button></li>)}</ol>
+  </figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>('.scene').forEach((scene) => {
+    const steps = [...scene.querySelectorAll<HTMLButtonElement>('li button')]
+    const play = scene.querySelector<HTMLButtonElement>('#play')!
+    const labels = scene.querySelector<HTMLButtonElement>('#labels')!
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let paused = motion.matches
+    let visible = true
+    let timer: number
+
+    function select(index: number) {
+      scene.dataset.step = String(index)
+      steps.forEach((button, i) => {
+        if (i === index) button.setAttribute('aria-current', 'step')
+        else button.removeAttribute('aria-current')
+      })
+    }
+
+    function sync() {
+      clearInterval(timer)
+      play.textContent = paused ? 'Play' : 'Pause'
+      for (const animation of scene.getAnimations({ subtree: true })) {
+        if (animation.playState === 'finished') continue
+        if (visible && !paused) animation.play()
+        else animation.pause()
+      }
+      if (visible && !paused) {
+        timer = window.setInterval(() => select((Number(scene.dataset.step) + 1) % steps.length), 4500)
+      }
+    }
+
+    steps.forEach((button, index) => {
+      button.onclick = () => {
+        paused = true
+        select(index)
+        for (const animation of scene.getAnimations({ subtree: true })) animation.finish()
+        sync()
+      }
+    })
+    play.onclick = () => {
+      paused = !paused
+      sync()
+    }
+    scene.querySelector<HTMLButtonElement>('#replay')!.onclick = () => {
+      paused = false
+      select(0)
+      for (const animation of scene.getAnimations({ subtree: true })) animation.currentTime = 0
+      sync()
+    }
+    labels.onclick = () => labels.setAttribute('aria-pressed', String(scene.classList.toggle('labelled')))
+    motion.onchange = () => { paused = motion.matches; sync() }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    }).observe(scene)
+    scene.querySelector<HTMLElement>('.controls')!.hidden = false
+    sync()
+  })
+</script>

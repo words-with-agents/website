@@ -81,10 +81,17 @@ check(imgsNoAlt.length === 0, 'every img has alt', String(imgsNoAlt.length))
 const { phases } = copy.guides
 const guideDir = join(root, '../content/guides')
 const guides = readdirSync(guideDir).filter(file => file.endsWith('.md')).map(file => {
-  const { frontmatter: { phase, title } } = parseFrontmatter(readFileSync(join(guideDir, file), 'utf8'))
+  const { frontmatter: { phase, title, scene } } = parseFrontmatter(readFileSync(join(guideDir, file), 'utf8'))
   const path = `guides/${file.slice(0, -3)}.html`
   check(typeof phase === 'string' && Object.hasOwn(phases, phase), `${file} has a valid phase`, phase)
   const page = existsSync(join(dist, path)) ? readFileSync(join(dist, path), 'utf8') : ''
+  if (scene) {
+    const drawing = page.match(/<figure class="scene"[^>]*>([\s\S]*?)<\/figure>/)?.[1] ?? ''
+    check(drawing.includes('<svg') && ['play', 'replay', 'labels'].every(id => drawing.includes(`id="${id}"`)),
+      `${file} has an illustration and playback controls`)
+    const steps = [...drawing.matchAll(/<li><button[^>]*>(.*?)<\/button>/g)].map(m => text(m[1]))
+    check(steps.length === 3 && scene.steps.every((step, i) => step === steps[i]), `${file} shows all three steps in order`)
+  }
   const links = [...page.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
   check(links.some(([, href, label]) => href === `../guides/#phase-${phase}`
     && text(label) === `${phase} ${phases[phase]}`),

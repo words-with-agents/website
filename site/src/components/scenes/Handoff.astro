@@ -1,0 +1,32 @@
+<svg viewBox="0 0 480 340" aria-hidden="true">
+  <g class="ink">
+    <path d="M66 91H414M66 240H414" opacity=".55" />
+    {['Chat', 'Agent'].map((label, row) => (
+      <g transform={`translate(0 ${row * 149})`}>
+        <text x="240" y="46" stroke="none">{label}</text>
+        {[66,182,298,414].map((x, i) => (
+          <g transform={`translate(${x} 91)`}>
+            {i === 0 || !row || i === 3
+              ? <circle r="16" fill="#121417" />
+              : <rect x="-14" y="-14" width="28" height="28" rx="4" fill="#121417" />}
+          </g>
+        ))}
+      </g>
+    ))}
+    <path class="accent" d="M375 58V124M375 207V273" />
+  </g>
+  <g>{['Brief','Read','Draft','Send'].map((label, i) => <text x={66 + 116 * i} y="147">{label}</text>)}</g>
+  <circle class="dot chat" cx="66" cy="91" r="8" />
+  <circle class="dot agent" cx="66" cy="240" r="8" />
+  <text x="375" y="306">Your call</text>
+  <g class="hint"><text x="175" y="306">Agent’s steps</text></g>
+</svg>
+<style>
+  .chat, .agent { transition: transform 1.15s ease-in-out; }
+  :global([data-step="0"]) :is(.agent, .chat) { animation: arrive 1.25s ease-out; }
+  @keyframes arrive { from { transform: translateX(-52px); } }
+  :global([data-step="1"]) .chat { transform: translateX(116px); }
+  :global([data-step="1"]) .agent { transform: translateX(232px); }
+  :global([data-step="2"]) .chat { transform: translateX(232px); }
+  :global([data-step="2"]) .agent { transform: translateX(293px); }
+</style>

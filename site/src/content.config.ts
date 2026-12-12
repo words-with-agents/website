@@ -10,6 +10,10 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    scene: z.object({
+      drawing: z.enum(['Cafe', 'Check', 'Handoff', 'Review']),
+      steps: z.array(z.string()).length(3),
+    }).optional(),
     phase: z.enum(Object.keys(phases) as (keyof typeof phases)[]),
   }),
 })
