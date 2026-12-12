@@ -18,14 +18,9 @@
   <g class="hint"><text x="103" y="77">Q3 sheet</text><text x="103" y="103">East · 42</text></g>
 </svg>
 <style>
-  .pointer { transform: translate(336px, 137px); transition: transform .95s ease-in-out, opacity .3s ease; }
-  :global([data-step="0"]) .pointer { animation: search 3.8s ease-in-out; }
-  @keyframes search {
-    0%, 100% { transform: translate(336px, 137px); }
-    45% { transform: translate(340px, 158px); }
-  }
+  .pointer { transform: translate(336px, 137px); transition: transform .3s ease-in-out, opacity .2s ease; }
   :global([data-step="1"]) .pointer { transform: translate(285px, 121px); }
-  .target { transform-origin: 285px 265px; transition: transform .65s ease; }
+  .target { transform-origin: 285px 265px; transition: transform .3s ease-in-out; }
   :global([data-step="1"]) .target, :global([data-step="2"]) .target { stroke: #ff613d; }
   :global([data-step="2"]) .target { transform: scaleY(.875); }
   .new, :global([data-step="2"]) .pointer, :global([data-step="2"]) .old { opacity: 0; }

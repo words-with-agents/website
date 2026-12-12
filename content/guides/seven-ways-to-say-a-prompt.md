@@ -1,102 +1,59 @@
 ---
 phase: V
 title: Seven ways to say a prompt
-description: A comment can fix today’s draft and still teach an agent the wrong lesson.
+description: What should an agent remember when you ask it to fix a mistake?
 scene:
   drawing: Cafe
   steps:
-    - At one, the sign says open. The café is closed for lunch.
-    - Give this Tuesday two lines to show the break.
-    - Next Tuesday there’s no break. One line works again.
+    - id: start
+      label: Draft
+    - id: give-this-tuesday-two-lines
+      label: Correction
+    - id: next-tuesday
+      label: Next week
 ---
 
-“Give Tuesday two lines.”
+Picture someone tugging at the café door at one on Tuesday. It’s locked. They point to the sign. “But you’re open.”
 
-You leave that comment on a draft of the café’s opening hours. The agent fixes Tuesday. Next week it gives every day two lines.
+Here’s how that happens. You ask an agent for a sign.
 
-What would you have liked it to remember?
+> Draft the hours for Monday through Wednesday. We open from 08:00 to 18:00 each day. This Tuesday we close for lunch from 12:00 to 14:00. Use one line per day so people can read it at a glance. Each line fits 16 characters. Show me the draft first.
 
-## One table, seven ways
+The draft reads `Tue 08:00–18:00`. It fits. Would you put it up?
 
-Take the table by the window. There's a ring on it just the size of your cup.
+What makes the sign useful? You can tell when to come in. That’s its **essence**. How many lines it takes is an **accident**, a detail you can change and still have a perfectly good sign.
 
-**Essence.** What makes it a table? For our purposes, it's a raised surface you can set things on. "Oak" tells you what it's made of. Swap the oak for glass and you still have a table.
+## Give this Tuesday two lines
 
-**Accident.** There's the ring. You could sand it out and still have the same table. In this sense an accident is a feature the thing can lose. You might even have put the ring there on purpose.
+“Give Tuesday two lines” fixes the draft. It leaves the agent guessing what to do next week. Try this.
 
-**Potency.** Four of us are sitting here. There's a leaf tucked under the top. This table can seat six.
+> Give this Tuesday two lines to show the lunch break. Keep Monday and Wednesday on one line each.
 
-**Act.** You pull out the leaf and two friends join us for lunch. A capacity the table had all morning is now in use.
+The display could always show two lines. That’s **potency**. Now it does. That’s **act**. You can see the gap between noon and two.
 
-Look up from the table for the last three. You need the people around it.
+You usually put each day on one line. That’s a **habit**. You made it a rule in the brief, our café version of **law**.
 
-**Habit.** Every time you sit down, you put your keys in the ring. After a while your hand goes there on its own.
+Why bend the rule? So people can read the hours at a glance. The very reason you wanted one line calls for two. That’s a **prudential exception**.
 
-**Law.** The owner puts up a sign. "Please leave the tables where they are." She's arranged them so everyone has a clear path to the door.
+## Next Tuesday
 
-**Prudential exception.** The front door jams. The owner asks us to move our table so everyone can get out through the courtyard. The very reason for leaving the table alone is now the reason for moving it.
+The café stays open through lunch. The very same line, `Tue 08:00–18:00`, is right today.
 
-Tomorrow, with the door fixed, would you move it again?
+What should the agent remember? Give it a [check it can reuse](./checks-over-reminders.md).
 
-## Three questions for each sentence
+> Pick a time during lunch. Does the sign agree with the actual hours?
 
-We borrowed these distinctions from Aristotle and Thomas Aquinas. The café, the choice of seven and the questions below are our way of applying them to work with agents.
+Try 13:00 on both Tuesdays. Last week you’d be outside a locked door. Today you’d be having coffee.
 
-One sentence can answer all three questions.
+[How to leave a comment on the draft](./review-on-the-artifact.md)
 
-1. **What has to survive the edit?** Use essence and accident to separate the purpose from a detail you can change. People must be able to tell when they can come in. How many lines that takes depends on the sign.
-2. **What's possible and what's already true?** Potency and act give us a way to ask for evidence. A display that can show two lines might still be showing one. Look at the draft. A suggestion to try something leaves the decision open.
-3. **How far does the instruction reach?** A habit suggests a preference. A rule tells you where it applies. An exception says when you can set it aside and why. If you need permission, ask.
+Adapted from Fran’s *Grill Me Aquinas*. The distinctions come from Aristotle and Thomas Aquinas. The choice of seven and the café example are ours.
 
-## How to write the review
+<details>
+<summary>Read the original passages</summary>
 
-Suppose you run the café. Here’s the brief you gave the agent.
+- Aristotle on [essence](https://classics.mit.edu/Aristotle/metaphysics.7.vii.html#135), [accident](https://classics.mit.edu/Aristotle/metaphysics.5.v.html#1014) and [potency and act](https://classics.mit.edu/Aristotle/metaphysics.9.ix.html#219) in the *Metaphysics*.
+- Thomas Aquinas on [habit](https://www.newadvent.org/summa/2049.htm#article2) and [law](https://www.newadvent.org/summa/2090.htm#article4) in the *Summa Theologiae*.
+- Our prudential exception draws on [Aristotle on equity](https://classics.mit.edu/Aristotle/nicomachaen.5.v.html#654) and Aquinas on [equity](https://www.newadvent.org/summa/3120.htm#article1) and [what to do in doubt](https://www.newadvent.org/summa/2096.htm#article6).
 
-> Draft the door sign for Monday through Wednesday this week. We open from 08:00 to 18:00 each day, except for a break on Tuesday from 12:00 to 14:00. The display fits 16 characters per line. Keep the times in HH:MM format. Use one line per day so people can read the hours at a glance. Show me the draft before it goes up.
-
-The draft comes back with `Tue 08:00–18:00`. It fits. At one o'clock on Tuesday, someone who read it will be standing outside a locked door.
-
-An agent that spots the conflict early can ask, "I can't fit both Tuesday time ranges on one line. May I give Tuesday two lines this week?"
-
-If you catch it in review, you can leave this comment on the line.
-
-> Give Tuesday two lines this week. One line hides the lunch break. We might buy a wider display next month.
-
-1. **"Give Tuesday two lines this week."** This is both a detail of the layout and an exception the owner has authorized. Keep the one-line rule for the other days.
-2. **"One line hides the lunch break."** Here's the reason. Two time ranges alone take 22 characters. Squeezing the day onto one line cost us the very thing the sign was meant to tell us.
-3. **"We might buy a wider display next month."** That's a possibility. Keep working with the 16 characters we have.
-
-Now you can check the sign.
-
-```text
-Mon 08:00–18:00
-Tue 08:00–12:00
-Tue 14:00–18:00
-Wed 08:00–18:00
-```
-
-Now try a shorter version of the review. "Use two lines on Tuesdays." What happens next Tuesday if the café stays open through lunch?
-
-That shorter instruction has lost both the time limit and the reason. Try "Give this Tuesday two lines to show the break." Next Tuesday, one line will do.
-
-If you want to keep something for next time, keep a check. **Pick a time inside each break and see whether the sign says you're open.** At 13:00 the first draft says yes. The revision says no.
-
-## Try it on a code review
-
-> Rename `tmp` to `row` in this loop. Our other importers usually skip blank rows. Could we do that here?
-
-Make the rename. Check the other importers. If three share the same piece of code, you've found one decision about blank rows. Now look at the format this importer reads. Suppose a blank row ends a group of orders. Skipping it would merge two groups.
-
-> I renamed the variable. In this file a blank row separates groups of orders. Did you mean to skip only repeated blank rows?
-
-Until you have an answer, leave the grouping alone. A question about a habit can sound very much like an instruction.
-
-For the next review, [pin the comment to the work](./review-on-the-artifact.md). When the same mistake keeps coming back, [turn the correction into a check](./checks-over-reminders.md).
-
-## Where the distinctions come from
-
-*Adapted for Words With Agents from Fran's guide, Grill Me Aquinas.*
-
-- Aristotle distinguishes what a thing is in its own right in [Metaphysics VII.4](https://classics.mit.edu/Aristotle/metaphysics.7.vii.html#135), discusses accident in [V.30](https://classics.mit.edu/Aristotle/metaphysics.5.v.html#1014) and explains potentiality and actuality in [IX.6](https://classics.mit.edu/Aristotle/metaphysics.9.ix.html#219).
-- Thomas Aquinas treats habit as a disposition in the [Summa Theologiae I–II, q. 49, a. 2](https://www.newadvent.org/summa/2049.htm#article2). His account of [law in I–II, q. 90, a. 4](https://www.newadvent.org/summa/2090.htm#article4) includes reason, the common good, authority and promulgation. A café sign is a small analogy.
-- For equity, the idea behind our prudential exception, see Aristotle's [Nicomachean Ethics V.10](https://classics.mit.edu/Aristotle/nicomachaen.5.v.html#654) and Aquinas on [equity in II–II, q. 120, a. 1](https://www.newadvent.org/summa/3120.htm#article1) and [what to do in doubt in I–II, q. 96, a. 6](https://www.newadvent.org/summa/2096.htm#article6).
+</details>

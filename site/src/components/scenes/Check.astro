@@ -19,9 +19,7 @@
   <text class="new" x="240" y="298">135 = 135</text>
 </svg>
 <style>
-  .price { transition: transform 1.3s ease-in-out; }
-  :global([data-step="0"]) .price { animation: draft 1s ease-out; }
-  @keyframes draft { from { transform: translateY(-45px); opacity: 0; } }
+  .price { transition: transform .3s ease-in-out; }
   .mismatch, .match, .new, :global([data-step="2"]) .old { opacity: 0; }
   :global([data-step="1"]) .price { transform: translateX(83px); }
   :global([data-step="1"]) .mismatch, :global([data-step="2"]) .match,

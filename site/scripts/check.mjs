@@ -87,10 +87,11 @@ const guides = readdirSync(guideDir).filter(file => file.endsWith('.md')).map(fi
   const page = existsSync(join(dist, path)) ? readFileSync(join(dist, path), 'utf8') : ''
   if (scene) {
     const drawing = page.match(/<figure class="scene"[^>]*>([\s\S]*?)<\/figure>/)?.[1] ?? ''
-    check(drawing.includes('<svg') && ['play', 'replay', 'labels'].every(id => drawing.includes(`id="${id}"`)),
-      `${file} has an illustration and playback controls`)
-    const steps = [...drawing.matchAll(/<li><button[^>]*>(.*?)<\/button>/g)].map(m => text(m[1]))
-    check(steps.length === 3 && scene.steps.every((step, i) => step === steps[i]), `${file} shows all three steps in order`)
+    const steps = [...drawing.matchAll(/<a href="#([^"]+)"[^>]*>(.*?)<\/a>/g)]
+    check(drawing.includes('<svg') && steps.length === 3 && scene.steps.every(({ id, label }, i) =>
+      steps[i][1] === id && text(steps[i][2]) === label), `${file} links the illustration to all three steps`)
+    const offsets = steps.map(([, id]) => page.indexOf(`id="${id}"`))
+    check(offsets.every((pos, i) => pos > (offsets[i - 1] ?? -1)), `${file} has matching sections in reading order`)
   }
   const links = [...page.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
   check(links.some(([, href, label]) => href === `../guides/#phase-${phase}`
@@ -100,6 +101,17 @@ const guides = readdirSync(guideDir).filter(file => file.endsWith('.md')).map(fi
 })
 
 function readPage() {
+  const scene = document.querySelector('.scene')
+  if (scene) {
+    const links = scene.querySelectorAll('a')
+    const steps = [0, 1, 2, 1, 0].map(index => {
+      document.getElementById(links[index].hash.slice(1)).scrollIntoView()
+      window.dispatchEvent(new Event('scroll'))
+      return [scene.dataset.step, links[index].getAttribute('aria-current')]
+    })
+    return { steps, overflow: document.documentElement.scrollWidth > innerWidth }
+  }
+
   const entries = [...document.querySelectorAll('.entries a')].map(link => ({
     href: link.pathname,
     title: link.innerText,
@@ -141,10 +153,11 @@ if (!shell) {
       document.body.append(result)
     })
   </script>`
-  const pages = ['', 'guides/']
+  const pages = ['', 'guides/', 'guides/seven-ways-to-say-a-prompt.html']
+  const probePath = dir => dir.endsWith('.html') ? 'guides/__scene-probe.html' : dir + '__probe.html'
   for (const dir of pages) {
-    const source = readFileSync(join(dist, dir, 'index.html'), 'utf8')
-    writeFileSync(join(dist, dir, '__probe.html'), source.replace(/<\/body>/i, `${probe}</body>`))
+    const source = readFileSync(join(dist, dir.endsWith('.html') ? dir : dir + 'index.html'), 'utf8')
+    writeFileSync(join(dist, probePath(dir)), source.replace(/<\/body>/i, `${probe}</body>`))
   }
   const server = spawn('python3', ['-m', 'http.server', String(PORT), '-b', '127.0.0.1', '-d', dist], { stdio: 'ignore' })
   await new Promise(r => setTimeout(r, 700))
@@ -154,10 +167,16 @@ if (!shell) {
     for (const dir of pages) for (const [size, w, h, minH1] of [['desk', 1440, 900, 44], ['phone', 390, 844, 30]]) {
       const name = `${dir || 'home/'}${size}`
       const args = ['--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--window-size=${w},${h}`, '--virtual-time-budget=5000']
-      const dom = spawnSync(shell, [...args, '--dump-dom', `http://127.0.0.1:${PORT}/${dir}__probe.html`], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 }).stdout ?? ''
+      const dom = spawnSync(shell, [...args, '--dump-dom', `http://127.0.0.1:${PORT}/${probePath(dir)}`], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 }).stdout ?? ''
       const raw = dom.match(/<output id="__probe">([^<]*)<\/output>/)?.[1]
       if (!raw) { check(false, `${name}: page rendered`, 'no probe output'); continue }
       const r = JSON.parse(raw.replace(/&quot;/g, '"').replace(/&amp;/g, '&'))
+      if (dir.endsWith('.html')) {
+        check(r.steps?.every(([step, current], i) => Number(step) === [0, 1, 2, 1, 0][i] && current === 'step'),
+          `${name}: drawing follows the reader in both directions`)
+        check(!r.overflow, `${name}: no horizontal scroll`)
+        continue
+      }
       check(r.volumes.length === 7 && Object.entries(phases).every(([phase, title], i) => {
         const volume = r.volumes[i]
         return volume?.id === `phase-${phase}` && volume.phase === phase && volume.title === title
@@ -189,7 +208,7 @@ if (!shell) {
     }
   } finally {
     server.kill()
-    for (const dir of pages) rmSync(join(dist, dir, '__probe.html'), { force: true })
+    for (const dir of pages) rmSync(join(dist, probePath(dir)), { force: true })
   }
 }
 

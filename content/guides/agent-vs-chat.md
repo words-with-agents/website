@@ -5,9 +5,12 @@ description: In chat you choose each step. An agent can take several steps befor
 scene:
   drawing: Handoff
   steps:
-    - You start both with the same set of meeting notes.
-    - In chat you ask for each step. The agent reads and drafts in one go.
-    - Both stop with a draft. You decide whether to send it.
+    - id: start
+      label: Notes
+    - id: try-the-same-job-both-ways
+      label: Draft
+    - id: where-should-it-stop
+      label: Approval
 ---
 
 You’ve just finished a call. You owe someone a follow-up email. How much of that job would you give an agent?

@@ -12,7 +12,7 @@ const guides = defineCollection({
     description: z.string(),
     scene: z.object({
       drawing: z.enum(['Cafe', 'Check', 'Handoff', 'Review']),
-      steps: z.array(z.string()).length(3),
+      steps: z.array(z.object({ id: z.string(), label: z.string() })).length(3),
     }).optional(),
     phase: z.enum(Object.keys(phases) as (keyof typeof phases)[]),
   }),

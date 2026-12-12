@@ -5,9 +5,12 @@ description: Put your comment on the exact sentence, number or picture you want 
 scene:
   drawing: Review
   steps:
-    - “Change it to 42.” Which bar did you mean?
-    - Pin the comment to East. The Q3 sheet says 42 orders.
-    - Check that East fell from 48 to 42 and the other bars stayed put.
+    - id: start
+      label: Chart
+    - id: one-comment-one-change
+      label: Comment
+    - id: read-the-revision
+      label: Revision
 ---
 
 You’re looking at a chart. The agent is looking at a chat message that says “The third one is wrong.”

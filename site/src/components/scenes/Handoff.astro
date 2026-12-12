@@ -22,9 +22,7 @@
   <g class="hint"><text x="175" y="306">Agent’s steps</text></g>
 </svg>
 <style>
-  .chat, .agent { transition: transform 1.15s ease-in-out; }
-  :global([data-step="0"]) :is(.agent, .chat) { animation: arrive 1.25s ease-out; }
-  @keyframes arrive { from { transform: translateX(-52px); } }
+  .chat, .agent { transition: transform .3s ease-in-out; }
   :global([data-step="1"]) .chat { transform: translateX(116px); }
   :global([data-step="1"]) .agent { transform: translateX(232px); }
   :global([data-step="2"]) .chat { transform: translateX(232px); }

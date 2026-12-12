@@ -24,7 +24,7 @@ const { Content } = await render(guide)
 const Drawing = scene && { Cafe, Check, Handoff, Review }[scene.drawing]
 ---
 <Base title={`${title} | Words With Agents`} description={description}>
-  <main class="lesson">
+  <main id="start" class="lesson">
     <header>
       <a class="phase" href={`/guides/#phase-${phase}`}>
         <span>{phase}</span> {copy.guides.phases[phase]}

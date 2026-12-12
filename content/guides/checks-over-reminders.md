@@ -5,9 +5,12 @@ description: A reminder asks the agent to use the right price. A check compares 
 scene:
   drawing: Check
   steps:
-    - The draft still quotes last year’s price of 120.
-    - The check finds 135 in the price list and stops the quote.
-    - The agent fixes the price. The check runs again and passes.
+    - id: start
+      label: Quote
+    - id: make-the-mistake-visible
+      label: Check
+    - id: give-the-agent-enough-to-fix-it
+      label: Correction
 ---
 
 “Always use the latest price list.”
