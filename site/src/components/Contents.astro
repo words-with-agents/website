@@ -1,30 +1,40 @@
 ---
 import { getCollection } from 'astro:content'
 import copy from '../copy/home.json'
+import '../styles/shelf.css'
 
+interface Props {
+  heading?: 'h1' | 'h2'
+}
+
+const { heading: Heading = 'h2' } = Astro.props
 const guides = await getCollection('guides')
 guides.sort((a, b) => a.data.title.localeCompare(b.data.title, 'en'))
+const volumes = Object.entries(copy.guides.phases).map(([phase, name]) => ({
+  phase,
+  name,
+  entries: guides.filter(guide => guide.data.phase === phase),
+}))
 ---
-<section id="guides" class="contents" aria-labelledby="guides-title">
-  <div class="sheet">
-    <h2 id="guides-title">{copy.guides.h2}</h2>
-    <p class="contents-intro">{copy.guides.intro}</p>
-    <ol class="toc">
-      {Object.entries(copy.guides.phases).map(([phase, name]) => {
-        const entries = guides.filter(guide => guide.data.phase === phase)
-        return (
-          <li id={`phase-${phase}`}>
-            <h3><span class="toc-numeral">{phase}</span> {name}</h3>
-            {entries.length > 0 && (
-              <ul>
-                {entries.map(guide => (
-                  <li><a href={`/guides/${guide.id}.html`}>{guide.data.title}</a></li>
-                ))}
-              </ul>
-            )}
-          </li>
-        )
-      })}
-    </ol>
-  </div>
+<section id="guides" aria-labelledby="guides-title">
+  <Heading id="guides-title">{copy.guides.h2}</Heading>
+  <p>{copy.guides.intro}</p>
+  <ol class="shelf">
+    {volumes.map(({ phase, name, entries }) => {
+      const Cover = entries.length ? 'a' : 'span'
+      return (
+        <li id={`phase-${phase}`}>
+          <Cover class="volume" href={entries.length ? `/guides/${entries[0].id}.html` : undefined}>
+            <span class="roman">{phase}</span>
+            <span class="title">{name}</span>
+          </Cover>
+        </li>
+      )
+    })}
+  </ol>
+  <ul class="entries">
+    {volumes.map(({ phase, entries }) => entries.map(guide => (
+      <li><span>{phase}</span> <a href={`/guides/${guide.id}.html`}>{guide.data.title}</a></li>
+    )))}
+  </ul>
 </section>

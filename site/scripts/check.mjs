@@ -2,7 +2,7 @@
 // Usage: node scripts/check.mjs [distDir]   (exit 1 on any failure)
 import { createHash } from 'node:crypto'
 import { spawn, spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, mkdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { homedir } from 'node:os'
 import { parseFrontmatter } from '@astrojs/markdown-remark'
@@ -86,18 +86,37 @@ const guides = readdirSync(guideDir).filter(file => file.endsWith('.md')).map(fi
   check(typeof phase === 'string' && Object.hasOwn(phases, phase), `${file} has a valid phase`, phase)
   const page = existsSync(join(dist, path)) ? readFileSync(join(dist, path), 'utf8') : ''
   const links = [...page.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
-  check(links.some(([, href, label]) => href === `../index.html#phase-${phase}`
-    && text(label).includes(`Phase ${phase}`) && text(label).includes(phases[phase])),
+  check(links.some(([, href, label]) => href === `../guides/#phase-${phase}`
+    && text(label) === `${phase} ${phases[phase]}`),
   `${file} names and links back to its phase`)
-  return { phase, title, href: `./${path}` }
+  return { phase, title, href: `/${path}` }
 })
 
-function readContents() {
-  return [...document.querySelectorAll('#guides ol > li')].map(row => ({
-    id: row.id,
-    heading: row.querySelector('h3')?.innerText,
-    links: [...row.querySelectorAll('a')].map(a => ({ href: a.getAttribute('href'), title: a.innerText })),
+function readPage() {
+  const entries = [...document.querySelectorAll('.entries a')].map(link => ({
+    href: link.pathname,
+    title: link.innerText,
+    phase: link.previousElementSibling.innerText,
   }))
+  const seal = document.querySelector('.seal')
+  const h1 = document.querySelector('h1')
+  return {
+    volumes: [...document.querySelectorAll('#guides ol > li')].map(row => ({
+      id: row.id,
+      phase: row.querySelector('.roman')?.innerText,
+      title: row.querySelector('.title')?.innerText,
+      href: row.querySelector('a')?.pathname,
+    })),
+    entries,
+    tools: [...document.querySelectorAll('#tools a.tool')].map(a => ({ href: a.href, name: a.innerText })),
+    overflow: document.documentElement.scrollWidth > innerWidth,
+    navLines: new Set([...document.querySelectorAll('nav a')].map(a => a.offsetTop)).size,
+    broken: [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.src),
+    seal: seal?.naturalWidth > 0 && seal.getBoundingClientRect().top < innerHeight && seal.width >= 96,
+    h1: h1?.getBoundingClientRect().bottom <= innerHeight,
+    h1px: h1 && parseFloat(getComputedStyle(h1).fontSize),
+    garamond: [...document.fonts].some(f => /EB Garamond/.test(f.family) && f.status === 'loaded'),
+  }
 }
 
 // Rendered checks in headless Chromium
@@ -106,37 +125,64 @@ const shell = readdirSync(shellDir).filter(d => d.startsWith('chromium_headless_
 if (!shell) {
   check(false, 'headless chromium found')
 } else {
-  const probe = `<script>addEventListener('load',()=>setTimeout(()=>{const d=document.documentElement,b=document.body;const seal=[...document.images].find(i=>/seal\\.svg/.test(i.currentSrc||i.src));const h1=document.querySelector('h1');const r={contents:(${readContents})(),overflow:d.scrollWidth>innerWidth,broken:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src),seal:!!seal&&seal.naturalWidth>0&&seal.getBoundingClientRect().top<innerHeight&&seal.getBoundingClientRect().width>=96,h1:!!h1&&h1.getBoundingClientRect().bottom<=innerHeight,geist:[...document.fonts].some(f=>/Geist/.test(f.family)&&f.status==='loaded'),h1px:h1?parseFloat(getComputedStyle(h1).fontSize):0};const o=document.createElement('output');o.id='__probe';o.textContent=JSON.stringify(r);b.append(o)},500))</script>`
-  writeFileSync(join(dist, '__probe.html'), html.replace(/<\/body>/i, `${probe}</body>`))
+  const probe = `<script>
+    addEventListener('load', async () => {
+      await document.fonts.ready
+      const result = document.createElement('output')
+      result.id = '__probe'
+      result.textContent = JSON.stringify((${readPage})())
+      document.body.append(result)
+    })
+  </script>`
+  const pages = ['', 'guides/']
+  for (const dir of pages) {
+    const source = readFileSync(join(dist, dir, 'index.html'), 'utf8')
+    writeFileSync(join(dist, dir, '__probe.html'), source.replace(/<\/body>/i, `${probe}</body>`))
+  }
   const server = spawn('python3', ['-m', 'http.server', String(PORT), '-b', '127.0.0.1', '-d', dist], { stdio: 'ignore' })
   await new Promise(r => setTimeout(r, 700))
   const outDir = join(root, '.check')
   mkdirSync(outDir, { recursive: true })
   try {
-    for (const [name, w, h, minH1] of [['desk', 1440, 900, 44], ['phone', 390, 844, 30]]) {
+    for (const dir of pages) for (const [size, w, h, minH1] of [['desk', 1440, 900, 44], ['phone', 390, 844, 30]]) {
+      const name = `${dir || 'home/'}${size}`
       const args = ['--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--window-size=${w},${h}`, '--virtual-time-budget=5000']
-      const dom = spawnSync(shell, [...args, '--dump-dom', `http://127.0.0.1:${PORT}/__probe.html`], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 }).stdout ?? ''
+      const dom = spawnSync(shell, [...args, '--dump-dom', `http://127.0.0.1:${PORT}/${dir}__probe.html`], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 }).stdout ?? ''
       const raw = dom.match(/<output id="__probe">([^<]*)<\/output>/)?.[1]
       if (!raw) { check(false, `${name}: page rendered`, 'no probe output'); continue }
       const r = JSON.parse(raw.replace(/&quot;/g, '"').replace(/&amp;/g, '&'))
-      const rows = r.contents
-      check(rows.length === 7 && Object.entries(phases).every(([phase, name], i) =>
-        rows[i]?.id === `phase-${phase}` && rows[i].heading?.includes(name)), `${name}: all seven phases in order`)
-      for (const guide of guides) {
-        const matches = rows.filter(row => row.links.some(link => link.href === guide.href && link.title === guide.title))
-        check(matches.length === 1 && matches[0].id === `phase-${guide.phase}`, `${name}: ${guide.title} in phase ${guide.phase}`)
+      check(r.volumes.length === 7 && Object.entries(phases).every(([phase, title], i) => {
+        const volume = r.volumes[i]
+        return volume?.id === `phase-${phase}` && volume.phase === phase && volume.title === title
+      }), `${name}: all seven phases in order`)
+      for (const volume of r.volumes) {
+        const published = guides.filter(guide => guide.phase === volume.phase)
+        check(published.length ? published.some(guide => guide.href === volume.href) : !volume.href,
+          `${name}: phase ${volume.phase} links only when published`)
       }
+      for (const guide of guides) {
+        const matches = r.entries.filter(link => link.href === guide.href && link.title === guide.title)
+        check(matches.length === 1 && matches[0].phase === guide.phase, `${name}: ${guide.title} in phase ${guide.phase}`)
+      }
+      if (dir) {
+        const tools = ['glosslint', 'loadsheet', 'readerly', 'vite-doctor']
+        check(r.tools.length === tools.length && tools.every(tool =>
+          r.tools.some(link => link.name === tool && link.href === `https://github.com/words-with-agents/${tool}`)),
+        `${name}: all four tool books link to their repositories`)
+      } else {
+        check(r.seal, `${name}: seal visible in the first screen`)
+      }
+      check(r.navLines === 1, `${name}: navigation stays on one line`)
       check(!r.overflow, `${name} ${w}px: no horizontal scroll`)
       check(r.broken.length === 0, `${name}: every image loads`, r.broken.join(', '))
-      check(r.seal, `${name}: seal visible in the first screen`)
       check(r.h1, `${name}: h1 inside the first screen`)
-      check(r.geist, `${name}: Geist font loaded`)
+      check(r.garamond, `${name}: EB Garamond font loaded`)
       check(r.h1px >= minH1, `${name}: h1 at least ${minH1}px`, String(r.h1px))
-      spawnSync(shell, [...args.slice(0, 3), `--window-size=${w},${name === 'desk' ? 5200 : 7800}`, '--virtual-time-budget=5000', `--screenshot=${join(outDir, `${name}.png`)}`, `http://127.0.0.1:${PORT}/`], { timeout: 60000 })
+      if (!dir) spawnSync(shell, [...args.slice(0, 3), `--window-size=${w},${size === 'desk' ? 5200 : 7800}`, '--virtual-time-budget=5000', `--screenshot=${join(outDir, `${size}.png`)}`, `http://127.0.0.1:${PORT}/`], { timeout: 60000 })
     }
   } finally {
     server.kill()
-    rmSync(join(dist, '__probe.html'), { force: true })
+    for (const dir of pages) rmSync(join(dist, dir, '__probe.html'), { force: true })
   }
 }
 

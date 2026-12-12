@@ -1,54 +1,58 @@
-.guide-header {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 24px 20px 0;
+.prose {
+  width: min(1020px, 100% - 44px);
+  margin: 40px auto 110px;
+  overflow-wrap: anywhere;
 }
-.guide-home {
+.prose header { margin-bottom: 48px; }
+.prose header p {
+  font: italic 27px/1.26 var(--face);
+  max-width: 760px;
+  margin-top: 20px;
+  text-wrap: balance;
+}
+.phase {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 500;
+  gap: 12px;
+  color: var(--quiet);
+  font-size: var(--note);
+  margin-bottom: 18px;
   text-decoration: none;
 }
-.guide-home .mark { display: block; }
+.phase:hover { text-decoration: underline; }
+.prose > :where(p, ul, ol, h2, pre, .table-wrap) { max-width: 624px; margin: 0 0 23px; }
+.prose h2 { margin-top: 44px; }
+.prose :is(ul, ol) { padding-left: 1em; }
+.prose li + li { margin-top: 12px; }
+.prose :is(strong, th) { font-weight: 600; }
+.prose img { margin-block: 32px; mix-blend-mode: multiply; }
+.prose code { font-size: .82em; }
+.prose pre { padding: 16px; }
+.table-wrap, .prose pre { overflow-x: auto; }
+.prose table { border-collapse: collapse; min-width: 560px; font-size: var(--note); }
+.prose :is(td, th) {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #23242133;
+  padding: 12px 16px 12px 0;
+}
 
-.prose {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 48px 20px 96px;
+.comparison { float: right; width: 302px; margin: -17px 0 32px 54px; }
+.comparison dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  padding: 12px 16px 30px;
+  text-align: center;
+  font-size: var(--note);
 }
-.prose .guide-phase {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 12px;
-  padding: 10px 0;
-  color: var(--muted);
-  font-size: 15px;
-  text-wrap: pretty;
-}
-.guide-phase .label { white-space: nowrap; }
-.prose h1 { font-size: clamp(32px, 4.5vw, 44px); }
-.prose .guide-lede { color: var(--muted); font-size: 19px; margin: 16px 0 40px; }
-.prose h2 { font-size: 28px; margin: 56px 0 16px; }
-.prose h3 { font-size: 20px; font-weight: 600; margin: 36px 0 8px; }
-.prose p, .prose ul, .prose ol { margin: 0 0 1.1em; }
-.prose li + li { margin-top: .35em; }
-.prose a { color: var(--ink); text-decoration-color: var(--line); text-underline-offset: 3px; }
-.prose a:hover { color: var(--cobalt); text-decoration-color: currentColor; }
-.prose strong { font-weight: 600; }
-.prose img { display: block; margin: 32px auto; }
-.prose blockquote { margin: 0 0 1.1em; padding-left: 16px; border-left: 2px solid var(--line); color: var(--muted); }
-.prose code { font-family: var(--mono); font-size: .88em; }
-.prose hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
+.comparison dd { margin: 6px 0 0; border-top: 1px solid var(--quiet); font-size: 64px; line-height: 1.23; }
+.comparison figcaption { font: italic var(--note)/1.35 var(--face); color: var(--quiet); }
 
-.table-wrap {
-  overflow-x: auto;
-  margin: 0 0 1.4em;
-  border: 1px solid var(--line);
-  background: var(--sheet);
+@media (max-width: 1024px) {
+  .prose { max-width: 624px; margin-block: 26px 56px; }
+  .prose header { margin-bottom: 34px; }
+  .prose header p { font-size: 23px; }
+  .comparison { float: none; width: min(302px, 100%); margin: 32px auto; }
+  .comparison dl { padding-block: 0 12px; }
 }
-.prose table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; line-height: 1.5; }
-.prose th, .prose td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
-.prose th { font-family: var(--mono); font-size: 12px; font-weight: 400; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
-.prose tr:last-child td { border-bottom: 0; }

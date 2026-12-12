@@ -1,52 +1,91 @@
-:root {
-  --paper: #f6f4ee;
-  --sheet: #fdfcf8;
-  --ink: #1c1c1a;
-  --muted: #6b6b66;
-  --line: #dcd9cf;
-  --cobalt: #1853c6;
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/fonts/eb-garamond.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('/fonts/eb-garamond-italic.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
 
-  --sans: 'Geist Variable', system-ui, sans-serif;
-  --mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --text: 17px;
-  --leading: 1.6;
-  --h1: clamp(40px, 5vw, 56px);
-  --h2: 36px;
+:root {
+  --wove: #f7f6ef;
+  --carbon: #232421;
+  --buckram: #172f49;
+  --oxblood: #622532;
+  --leaf: #f1d99e;
+  --cyanotype: #184a75;
+  --quiet: color-mix(in srgb, var(--carbon) 80%, var(--wove));
+  --paper: url("/grain.svg");
+  --face: 'EB Garamond', 'Times New Roman', serif;
+  --display: clamp(44px, 6vw, 76px);
+  --heading: clamp(33px, 4vw, 40px);
+  --reading: 22px;
+  --note: 19px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-
 html { -webkit-text-size-adjust: 100%; }
-
 body {
   margin: 0;
-  background-color: var(--paper);
-  background-image: url("/grain.svg");
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: var(--text);
-  line-height: var(--leading);
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
+  background: var(--paper), var(--wove);
+  color: var(--carbon);
+  font: 400 var(--reading)/1.41 var(--face);
 }
-
-h1 { font-size: var(--h1); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
-h2 { font-size: var(--h2); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; margin: 0; }
-
-img, svg { max-width: 100%; height: auto; }
-
-a { color: inherit; transition: color .15s ease; }
-a:hover { color: var(--cobalt); }
-
-.label {
-  font-family: var(--mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: .12em;
+h1, h2, p, figure, ol { margin: 0; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: var(--display); line-height: 1.04; font-weight: 400; letter-spacing: -.035em; }
+h2 { font-size: var(--heading); line-height: 1.09; font-weight: 400; letter-spacing: -.022em; }
+p { max-width: 65ch; text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
 }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--carbon); outline-offset: 5px; }
+a:active { text-underline-offset: .11em; }
 
-:focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 3px;
-  border-radius: 2px;
+nav, footer {
+  width: min(1160px, 92%);
+  margin: auto;
+  display: flex;
+  gap: 34px;
+  align-items: center;
+  padding: 21px 0;
+  font-size: var(--note);
+  white-space: nowrap;
+}
+:where(nav, footer) a { display: flex; min-height: 44px; align-items: center; text-decoration: none; }
+:is(nav, footer) a:is(:hover, [aria-current]) { text-decoration: underline; }
+.brand { gap: 11px; font-size: 24px; font-weight: 500; letter-spacing: -.025em; }
+nav .brand, footer p { margin-right: auto; }
+footer { margin-top: 98px; padding: 26px 0 34px; border-top: 1px solid #23242130; }
+footer p { font-style: italic; }
+footer .brand { font-size: 20px; }
+footer img { width: 20px; }
+.source { color: var(--quiet); font-size: var(--note); }
+
+@media (max-width: 720px) {
+  :root { --reading: 19px; }
+  h1 { line-height: 1; }
+  nav { width: 100%; padding: 10px 15px; gap: 13px; font-size: 16px; }
+  .brand { gap: 6px; font-size: 18px; }
+  .brand img { width: 20px; }
+  footer { margin-top: 48px; padding: 16px 0; font-size: 16px; }
+  footer a { display: none; }
+  footer p { margin-inline: auto; }
+}
+@media (max-width: 375px) {
+  nav { padding-inline: 8px; gap: 8px; }
+  nav .brand { font-size: 16px; }
+}
+@media (max-width: 340px) {
+  nav img { display: none; }
 }

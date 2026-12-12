@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro'
+import Contents from '../../components/Contents.astro'
+import ToolsNote from '../../components/ToolsNote.astro'
+import copy from '../../copy/home.json'
+
+const tools = [
+  { name: 'glosslint', stamp: 'stamp' },
+  { name: 'loadsheet', stamp: 'ruler' },
+  { name: 'readerly', stamp: 'book' },
+  { name: 'vite-doctor', stamp: 'envelope' },
+]
+---
+<Base title={`${copy.guides.h2} | Words With Agents`} description={copy.meta.description}>
+  <main class="library">
+    <Contents heading="h1" />
+    <section id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">{copy.nav.tools}</h2>
+      <ToolsNote />
+      <ul class="shelf">
+        {tools.map(({ name, stamp }) => (
+          <li>
+            <a class="volume tool" href={`https://github.com/words-with-agents/${name}`}>
+              <span class="title">{name}</span>
+              <img src={`/${stamp}.webp`} alt="" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Base>

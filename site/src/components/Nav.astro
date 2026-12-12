@@ -1,15 +1,12 @@
 ---
-import Mark from './Mark.astro'
+import Brand from './Brand.astro'
 import copy from '../copy/home.json'
+
+const library = Astro.url.pathname.replace(/\/$/, '') === '/guides'
 ---
-<header class="nav">
-  <a class="brand" href="#top">
-    <Mark size={22} />
-    <span>Words With Agents</span>
-  </a>
-  <nav aria-label="Main">
-    <a href="#guides">{copy.nav.guides}</a>
-    <a href={copy.links.chat}>{copy.nav.chat}</a>
-    <a class="nav-tools" href="https://github.com/words-with-agents">{copy.nav.tools}</a>
-  </nav>
-</header>
+<nav aria-label="Main">
+  <Brand />
+  <a href="/guides/" aria-current={library ? 'page' : undefined}>{copy.nav.guides}</a>
+  <a href={copy.links.chat}>{copy.nav.chat}</a>
+  <a href="/guides/#tools">{copy.nav.tools}</a>
+</nav>

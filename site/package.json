@@ -9,8 +9,6 @@
     "check": "node scripts/check.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
     "astro": "6.3.8"
   },
   "devDependencies": {

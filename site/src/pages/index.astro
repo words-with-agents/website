@@ -1,28 +1,24 @@
 ---
 import Base from '../layouts/Base.astro'
-import Nav from '../components/Nav.astro'
 import Hero from '../components/Hero.astro'
-import Divider from '../components/Divider.astro'
-import Thesis from '../components/Thesis.astro'
+import Blueprint from '../components/Blueprint.astro'
 import Contents from '../components/Contents.astro'
 import Colophon from '../components/Colophon.astro'
-import Footer from '../components/Footer.astro'
 import copy from '../copy/home.json'
 import '../styles/home.css'
 ---
 <Base title={copy.meta.title} description={copy.meta.description}>
-  <div id="top" class="page">
-    <Nav />
-    <main>
-      <Hero />
-      <Divider />
-      <Thesis />
-      <Divider />
-      <Contents />
-      <Divider />
-      <Colophon />
-    </main>
-    <Divider />
-    <Footer />
-  </div>
+  <main class="home">
+    <Hero />
+    <section class="spread problem" aria-labelledby="problem-title">
+      <div>
+        <h2 id="problem-title">{copy.problem.h2}</h2>
+        <p>{copy.problem.subhead}</p>
+        <p>{copy.problem.line}</p>
+      </div>
+      <Blueprint />
+    </section>
+    <Contents />
+    <Colophon />
+  </main>
 </Base>

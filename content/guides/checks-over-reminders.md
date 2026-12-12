@@ -6,6 +6,14 @@ description: Verify agent outputs outside the model against real files and fixed
 
 An early step in an agent run misses a pricing table, invents a citation, or bends a figure to fit the conclusion. Every step after it keeps running on that bad input, and the finished report reads cleanly from top to bottom.
 
+<figure class="comparison">
+  <dl>
+    <div><dt>Draft</dt><dd>120</dd></div>
+    <div><dt>2026 list</dt><dd>135</dd></div>
+  </dl>
+  <figcaption>Line 4: price is 120, the 2026 list says 135. Fix the price and keep the rest.</figcaption>
+</figure>
+
 A reminder is a sentence asking the agent to remember a rule, such as "always cite the page" or "use the 2026 price list". A check sits outside the agent, inspects the result against real files or fixed rules, and returns pass or fail the same way every time.
 
 Stop piling longer rules into chat. Put a check outside the model so a bad result fails loudly before the next step runs or before your name goes on the work.

@@ -1,16 +1,10 @@
 ---
-import Mark from './Mark.astro'
+import Brand from './Brand.astro'
 import copy from '../copy/home.json'
 ---
-<footer class="footer">
-  <div class="footer-brand">
-    <Mark size={20} />
-    <span class="footer-name">Words With Agents</span>
-    <span class="label">MMXXVI</span>
-  </div>
-  <p class="footer-line">{copy.footer.line}</p>
-  <nav aria-label="Footer">
-    <a href="#guides">{copy.nav.guides}</a>
-    <a href="https://github.com/words-with-agents">{copy.nav.tools}</a>
-  </nav>
+<footer>
+  <Brand />
+  <p>{copy.footer.line}</p>
+  <a href="/guides/">{copy.nav.guides}</a>
+  <a href="/guides/#tools">{copy.nav.tools}</a>
 </footer>
