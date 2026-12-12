@@ -1,11 +1,12 @@
 ---
+import '../styles/blueprint.css'
 interface Props {
   steps: { id: string, label: string }[]
 }
 const { steps } = Astro.props
 ---
 <figure class="scene" data-step="0">
-  <div class="stage"><slot /></div>
+  <div class="stage blueprint"><slot /></div>
   <figcaption>
     <ol>
       {steps.map(({ id, label }, i) => (

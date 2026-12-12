@@ -109,7 +109,13 @@ function readPage() {
       window.dispatchEvent(new Event('scroll'))
       return [scene.dataset.step, links[index].getAttribute('aria-current')]
     })
-    return { steps, overflow: document.documentElement.scrollWidth > innerWidth }
+    const prose = document.querySelector('.prose')
+    return {
+      steps,
+      overflow: document.documentElement.scrollWidth > innerWidth,
+      textOnLeft: prose.getBoundingClientRect().right <= scene.getBoundingClientRect().left,
+      garamond: getComputedStyle(prose).fontFamily.includes('EB Garamond'),
+    }
   }
 
   const entries = [...document.querySelectorAll('.entries a')].map(link => ({
@@ -174,6 +180,8 @@ if (!shell) {
       if (dir.endsWith('.html')) {
         check(r.steps?.every(([step, current], i) => Number(step) === [0, 1, 2, 1, 0][i] && current === 'step'),
           `${name}: drawing follows the reader in both directions`)
+        if (size === 'desk') check(r.textOnLeft, `${name}: text sits to the left of the drawing`)
+        check(r.garamond, `${name}: guide uses the homepage typeface`)
         check(!r.overflow, `${name}: no horizontal scroll`)
         continue
       }
