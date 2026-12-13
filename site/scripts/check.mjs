@@ -131,7 +131,7 @@ function readPage() {
   const entries = [...document.querySelectorAll('.entries a')].map(link => ({
     href: link.pathname,
     title: link.innerText,
-    phase: link.previousElementSibling.innerText,
+    phase: link.closest('[data-phase]')?.dataset.phase,
   }))
   const seal = document.querySelector('.seal')
   const h1 = document.querySelector('h1')
@@ -142,6 +142,8 @@ function readPage() {
       phase: row.querySelector('.roman')?.innerText,
       title: row.querySelector('.title')?.innerText,
       href: row.querySelector('a')?.pathname,
+      hash: row.querySelector('a')?.hash,
+      count: row.querySelector('.count')?.innerText,
     })),
     entries,
     tools: [...document.querySelectorAll('#tools a.tool')].map(a => ({ href: a.href, name: a.innerText })),
@@ -203,8 +205,11 @@ if (!shell) {
       }), `${name}: all seven phases in order`)
       for (const volume of r.volumes) {
         const published = guides.filter(guide => guide.phase === volume.phase)
-        check(published.length ? published.some(guide => guide.href === volume.href) : !volume.href,
-          `${name}: phase ${volume.phase} links only when published`)
+        const count = published.length
+        check(volume.count === (count ? `${count} guide${count === 1 ? '' : 's'}` : 'No guides yet'),
+          `${name}: phase ${volume.phase} shows its guide count`)
+        check(count > 1 ? volume.hash === `#titles-${volume.phase}` : volume.href === published[0]?.href,
+          `${name}: phase ${volume.phase} opens the guide or offers a choice`)
       }
       for (const guide of guides) {
         const matches = r.entries.filter(link => link.href === guide.href && link.title === guide.title)

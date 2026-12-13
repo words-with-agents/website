@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { heading: Heading = 'h2' } = Astro.props
+const PhaseHeading = Heading === 'h1' ? 'h2' : 'h3'
 const guides = await getCollection('guides')
 guides.sort((a, b) => a.data.title.localeCompare(b.data.title, 'en'))
 const volumes = Object.entries(copy.guides.phases).map(([phase, name]) => ({
@@ -21,20 +22,30 @@ const volumes = Object.entries(copy.guides.phases).map(([phase, name]) => ({
   <p>{copy.guides.intro}</p>
   <ol class="shelf">
     {volumes.map(({ phase, name, entries }) => {
-      const Cover = entries.length ? 'a' : 'span'
+      const count = entries.length
+      const Cover = count ? 'a' : 'span'
+      const href = count > 1 ? `#titles-${phase}` : count ? `/guides/${entries[0].id}.html` : undefined
       return (
         <li id={`phase-${phase}`}>
-          <Cover class="volume" href={entries.length ? `/guides/${entries[0].id}.html` : undefined}>
+          <Cover class="volume" href={href}>
             <span class="roman">{phase}</span>
             <span class="title">{name}</span>
+            <span class="count">{count ? `${count} guide${count === 1 ? '' : 's'}` : 'No guides yet'}</span>
           </Cover>
         </li>
       )
     })}
   </ol>
-  <ul class="entries">
-    {volumes.map(({ phase, entries }) => entries.map(guide => (
-      <li><span>{phase}</span> <a href={`/guides/${guide.id}.html`}>{guide.data.title}</a></li>
-    )))}
-  </ul>
+  <div class="entries">
+    {volumes.filter(volume => volume.entries.length).map(({ phase, name, entries }) => (
+      <section id={`titles-${phase}`} data-phase={phase} tabindex="-1">
+        <PhaseHeading><span>{phase}</span> {name}</PhaseHeading>
+        <ul>
+          {entries.map(guide => (
+            <li><a href={`/guides/${guide.id}.html`}>{guide.data.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
 </section>
