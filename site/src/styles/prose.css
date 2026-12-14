@@ -92,3 +92,5 @@
   .stage * { transition: none !important; }
 }
 .lesson:not(:has(.scene)) { display: block; max-width: 640px; }
+.prose .ours { border: 1px solid var(--accent); padding: 1rem 1.25rem; font-size: var(--note); }
+.prose .ours > :last-child { margin-bottom: 0; }
