@@ -1,6 +1,6 @@
 # Prototype: homepage
 
-Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features.md`, `story.md`, `research/icp.md`, `seo-brief.md`, `proof/proof.md`, `competitors.md`, `pages/homepage/openings/story.md`. Missing: customer quotes and testimonials, live domain and manifesto URL, real-project screenshot of an agent-broken rule caught and fixed, measured rules-file line reduction and false-positive rates, Maxi's two-sentence founder story, and `features.md` descriptions for `fleetrc`, `skillrc`, `is-mcp-ok` and `fleethosts`.
+Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features.md`, `story.md`, `research/icp.md`, `seo-brief.md`, `proof/proof.md`, `competitors.md`, `pages/homepage/openings/story.md`. Missing: customer quotes and testimonials, live domain and manifesto URL, real-project screenshot of an agent-broken rule caught and fixed, measured rules-file line reduction and false-positive rates, and `features.md` descriptions for `fleetrc`, `skillrc`, `is-mcp-ok` and `fleethosts`.
 
 - **Title tag:** CLAUDE.md ignored? Move fixes to tools | Words With Agents
 - **Meta description:** CLAUDE.md ignored again? Words With Agents is an open-source GitHub org that moves repeating rules out of AGENTS.md into shared tools and project checks.
@@ -67,17 +67,44 @@ Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features
 **CTA Secondary:** `Read the manifesto` → https://github.com/words-with-agents
 <!-- TODO: replace with the manifesto URL once the site domain is chosen -->
 
-> **Visual:** A general TypeScript rule ("Never use any") struck from AGENTS.md, and the ESLint check that replaces it
+> **Visual:** None. The hero is text only; the AGENTS.md file starts beside the Problem section (layout D).
 
 ---
 
 ## 4. Problem
 <!-- Layout: prose -->
 
-**Headline:** "The rules file grows, and the agent still skips it."
-**Body:** "Every time an agent misses something, you add another line to `AGENTS.md` or load another skill. Then the session compacts, and you open a diff to find CLAUDE.md ignored again."
+**Headline:** "AGENTS.md grows, and the agent still skips it."
+**Body:** "Every time an agent misses something, you add another rule or load another skill. Then the session compacts, and you open a diff to find CLAUDE.md ignored again."
 
-> **Visual:** Growing rules file and a skipped rule in a diff
+**File visual (sample data):**
+- **A. Starting 5-line `AGENTS.md`:**
+  - Rule 1 (pnpm): "Install packages with pnpm, not npm."
+  - Rule 2 (Nuxt fetch): "Call useFetch in Nuxt pages, not $fetch in setup."
+  - Rule 3 (bike dock term): "A bike stand is a \"dock\", never a \"rack\" or \"bay\"."
+- **B. Rules added by commits:**
+  - Week 4 (heading 1): "## Package manager"
+  - Week 4 (rule 1): "- Never run npm install. Use pnpm add instead."
+  - Week 4 (heading 2): "## After compaction"
+  - Week 4 (rule 2): "- Re-read AGENTS.md from the top before editing."
+  - Week 9 (heading): "## Skills"
+  - Week 9 (rule): "- Load the pnpm skill before touching package.json."
+  - Week 9 (IMPORTANT 1): "IMPORTANT: Use pnpm only. NEVER run npm."
+  - Week 9 (IMPORTANT 2): "IMPORTANT: NEVER commit package-lock.json."
+- **C. Commits (time order):**
+  - 9 weeks ago (`a1f3c09`, +5): "Add AGENTS.md"
+  - 6 weeks ago (`7c2e81d`, +23): "Forbid npm install in AGENTS.md"
+  - 5 weeks ago (`e94b0a2`, +35): "Remind agent to re-read after compaction"
+  - 2 weeks ago (`3d6f5b8`, +41): "Require pnpm skill before installs"
+  - 4 days ago (`b08c4e7`, +37): "Repeat pnpm rule with IMPORTANT"
+  - 2 minutes ago (`f51a9d3`, agent, +4833, mostly `package-lock.json`): "Add date formatting helper"
+- **D. Small labels:**
+  - Commit list tab: "commits on main"
+  - Agent step note: "after compaction"
+  - Skipped line tag: "skipped"
+  - Tool output badge: "example project"
+
+> **Visual:** One sticky AGENTS.md shared by Problem and Solution (layout D, design/explore/05-solution-d.html)
 
 ---
 
@@ -87,7 +114,27 @@ Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features
 **Headline:** "Move what works toward the center."
 **Body:** "Put proven fixes into your project or a shared tool so a diagnostic points to the change and you can delete the rule."
 
-> **Visual:** Proven fix moving inward from rules to shared tool
+**Tool steps:**
+
+### Step 1 · only-allow
+**Label:** "project check"
+**Name:** `"preinstall": "npx only-allow pnpm"`
+**Body:** "One line in `package.json` stops `npm install` before it writes a lockfile and prints the pnpm command. Delete all 102 lines of pnpm rules."
+**Commit:** "Block npm in preinstall, drop pnpm rules"
+
+### Step 2 · vite-doctor
+**Label:** "shared tool"
+**Name:** `vite-doctor`
+**Body:** "Flags `$fetch` in Nuxt setup with no config, points to the line, and prints the `useFetch` fix. You don't need that rule in `AGENTS.md`."
+**Commit:** "Add vite-doctor, remove Nuxt fetch rule"
+
+### Step 3 · glosslint
+**Label:** "shared tool"
+**Name:** `glosslint`
+**Body:** "Keep \"dock\" in `.agents/glossary.md` instead of `AGENTS.md`. If \"rack\" shows up in docs, the check fails with the reason and the fix."
+**Commit:** "Add glosslint, drop dock wording rule"
+
+> **Visual:** One sticky AGENTS.md shared by Problem and Solution (layout D, design/explore/05-solution-d.html)
 
 ---
 
@@ -110,13 +157,13 @@ Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features
 **CTA Secondary:** `Read the manifesto` → https://github.com/words-with-agents
 <!-- TODO: replace with the manifesto URL once the site domain is chosen -->
 
-> **Visual:** Shared atom core connected to agents through thin adapters
+> **Visual:** None: six rows of text, no picture
 
 ---
 
 ## 8. Features
 <!-- Layout: bento -->
-<!-- Grid of ten equal cards, one per library, a generated cover on top of each card. Ten cards leave one alone in a 3-column grid; the design round picks the grid (for example 5 x 2). -->
+<!-- Grid of eleven equal cards, one per library, a generated cover on top of each card. Eleven cards do not fill a 3-column grid; the design round picks the grid. -->
 
 **Headline:** "What we've built."
 
@@ -174,7 +221,12 @@ Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features
 <!-- Link: https://undroid.run -->
 <!-- undroid is a friend's project, not an org repo; Maxi confirms with them in person before launch -->
 
-**CTA Primary:** `Follow on GitHub` → https://github.com/words-with-agents
+### Drop
+**Body:** "Lets your agent publish a plan, page or app over MCP. Comment on the exact spot and it publishes the next version."
+
+> **Visual:** Generated cover: ink page blocks on a layout grid, with one cobalt dot pinning a comment on the exact spot
+<!-- Link: https://drop.vitehub.dev · GitHub: https://github.com/vite-hub/drop -->
+<!-- Drop is Maxi's project in the vite-hub org, not in words-with-agents -->
 
 ---
 
@@ -182,18 +234,27 @@ Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features
 <!-- Layout: problem · prose -->
 
 **Headline:** "Built in public on GitHub."
-**Body:** "Words With Agents started on GitHub in November 2026, after `vite-doctor` shipped in May 2026. We build everything in the open from one manifesto, and the core repos carry their own `AGENTS.md` files. As of 4 Dec 2026, our packages had 47,000+ weekly npm downloads, including CI and shared dependencies, and 52 GitHub stars."
-<!-- TODO: needs Maxi's two-sentence founder story -->
+**Person:** Maxi · author of `vite-doctor` and maintainer of Words With Agents
+**Body:** "`vite-doctor` shipped in May 2026. In November 2026, I started Words With Agents on GitHub to build the rest in the open from one manifesto. I'd rather not do this alone. If you're hitting the same agent problems I am, open an issue on any repo or send a fix."
+**Founder story:** "I got tired of writing the same prompts over and over. Rules in `AGENTS.md` didn't stop agents from making the same mistakes, and the Nuxt skills I wrote and measured across more than 100 runs didn't help either, so I started building tools instead."
+<!-- TODO: Maxi's name as he wants it on the page (GitHub shows "Max", @onmax) -->
 
-> **Visual:** Public repositories under Words With Agents on GitHub
+**Stats strip:**
+- {weekly_downloads} · weekly npm downloads <!-- 47,000+ as of 4 Dec 2026; includes CI and dependency installs -->
+- {github_stars} · GitHub stars <!-- 52 across the org as of 4 Dec 2026 -->
+- {org_libraries} · open-source libraries <!-- 10 in the words-with-agents org as of 4 Dec 2026 -->
+<!-- TODO: a real "tokens" number needs a loadsheet run on Maxi's sessions; none exists yet -->
+
+> **Visual:** Maxi's GitHub avatar, linked to https://github.com/onmax
+<!-- Photo: Maxi picked his GitHub avatar (Queue Q-633, 5 Dec 2026). File: images/maxi-github-avatar.jpg (460×460, from https://github.com/onmax.png) -->
 
 ---
 
 ## 15. Final CTA
 <!-- Layout: banner -->
 
-**Headline:** "Follow the work, or bring a fix."
-**Subhead:** "We start with code because that is what we know, and we want others to join us."
+**Headline:** "Move the next rule into a tool."
+**Subhead:** "We know code, so that's where we're starting. You're welcome to contribute, in software or another field."
 
 **CTA Primary:** `Follow on GitHub` → https://github.com/words-with-agents
 **CTA Secondary:** `Read the manifesto` → https://github.com/words-with-agents

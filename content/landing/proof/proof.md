@@ -145,6 +145,7 @@ Public facts only (no private story is used; see Open for Maxi).
 
 - **Why I built it:** the org's own words are the GitHub description, "We build open-source tools to improve agent experience." (set 2026-11-30), and the manifesto: "A team and its agents share a world only when they share words" (`manifesto-v24.md`, v24). Treat the manifesto as the "why", quoted, not paraphrased.
 - **My own result:** the tools' own repos carry an AGENTS.md each (vite-doctor 66 lines, glosslint 43, readerly 46) written for coding agents working on the tool. That shows the maintainers use agents on the tools, not what changed for them. No number.
+- **Maxi's own words (Queue Q-633, 6 Dec 2026):** he picked «Las skills de Nuxt que escribí no ayudaban» («Escribí skills para que los agentes hicieran mejor código de Nuxt, las medí en más de 100 ejecuciones y no ayudaban»), and wrote: «Yo creo, principalmente, un poco de las dos, y también porque me estaba cansando de escribir siempre los mismos prompts, principalmente.» "Las dos" adds the other draft: agents repeated the same mistakes and AGENTS.md rules didn't fix it. Source for "more than 100 runs" in the founder story.
 - **Background:** vite-doctor is the maintainer's older tool for Nuxt and Vite (first published May 2026); several tools came after the manifesto work in November 2026. The repos are under `words-with-agents` with MIT licenses. No names or employers are put here.
 
 ## Numbers about the problem
