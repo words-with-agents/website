@@ -1,59 +1,43 @@
 ---
 navigation.group: V
 title: Review on the artifact
-description: Put your comment on the exact sentence, number or picture you want the agent to change.
+description: Attach each correction to the exact part of the work it concerns. Check the revision against the source before closing the comment.
 ---
 
-You’re looking at a chart. The agent is looking at a chat message that says “The third one is wrong.”
-
-You mean the third bar. It could also mean the third chart, the third slide or the third version of the file.
-
-The artifact is the thing you’re reviewing. It might be a chart, a contract or a working page. **Start there.** Open the result and point to the part that needs attention.
+Review the artifact, the actual document, chart or page that will be used. Attach each comment to the part that needs to change. Name that part in words so the comment still makes sense if the layout changes.
 
 ## One comment, one change
 
-Imagine the chart shows orders by region. The East bar says 48. You have the Q3 spreadsheet open beside it. The row for East says 42.
+Select the sentence, value or image. Give the expected result, the evidence for it and the limits of the edit. If the tool cannot attach a comment, name the file and page or sheet. Quote the text or mark the area on a screenshot.
 
-Select the bar and leave this comment.
+For example, a chart of quarterly orders shows 48 for East. The East row in the Q3 sheet gives 42. A comment attached to that bar can specify the whole correction.
 
-> East had 42 orders in Q3. See the East row in the Q3 sheet. Check the data behind the bar and update the label too. Keep the other regions as they are.
+> Change East from 48 to 42 orders. Use the East row in the Q3 sheet. Correct the data behind the bar and update its label. Keep the other regions unchanged.
 
-The pin says where. The comment says what to change and how to verify it. If the agent sorts the chart later, the name “East” still means something.
-
-No pins in your app? Quote the exact line, name the file and give the page or sheet. A screenshot with a circle around the bar works too.
+"East" identifies the same region after a sort. "The third bar" depends on the order in one version.
 
 ## Read the revision
 
-A chart can say 42 and still draw a bar that reaches 48. Compare the two versions side by side.
+Save the version under review. Compare it with the revision before closing the comment. For the sample chart, verify each part of the change.
 
-1. **Check the source.** Is the value for East 42 in the data the chart reads?
-2. **Check the picture.** Did the bar get shorter? Does its label agree?
-3. **Look around it.** Did the other three values stay the same? If the chart shows a total, did it fall by six?
+| Inspect | Expected result |
+| --- | --- |
+| Data behind the chart | East has 42 orders for Q3. |
+| Drawing and label | The bar reaches 42 on the scale and the label reads 42. |
+| Other regions | North, South and West retain their values. |
+| Total, if shown | The total falls by six. |
 
-Close the comment when you can see the fix. If a number appears in several places, [check them against the same source](/guides/checks-over-reminders).
+A corrected label alone leaves the chart inaccurate. If the same value appears elsewhere, [check each occurrence against the source](/guides/checks-over-reminders).
 
-## When you have several comments
+## Set the scope of feedback
 
-Mark each place while you read. Give the agent the comments together so it can see which edits belong together. Keep a copy of the version you reviewed.
+Group related comments from the same version and send them together. Combine duplicate requests for the same change. A correction applies to the selected item unless the reviewer explicitly [extends the rule to future work](/guides/seven-ways-to-say-a-prompt).
 
-Suppose two comments ask for the same change to the same chart. That’s one correction. It tells you very little about what to do on the next chart.
+## Keep comments attached across versions
 
-If you do want a rule to carry over, say where it applies. [Seven ways to say a prompt](/guides/seven-ways-to-say-a-prompt) shows how a useful one-off correction can turn into an awkward habit.
+An **anchor** records where a comment belongs. Store the original version with the anchor. Use a locator suited to the content.
 
-## What happens when the page moves?
+- For text, save the selected words, a short passage on either side and the original position. Surrounding text distinguishes repeated phrases. The [W3C Web Annotation model](https://www.w3.org/TR/annotation-model/#text-quote-selector) defines a text quote selector.
+- For an image, save the marked rectangle in the original image's coordinates and record the image dimensions. The [Media Fragments specification](https://www.w3.org/TR/media-frags/#naming-space) defines a way to address that rectangle.
 
-Imagine you’ve highlighted “over 20 seats” in a pricing document. Someone adds a paragraph above it. Your highlight now belongs farther down the page.
-
-A review tool needs a way to find the same words again. Developers call that an **anchor**.
-
-For text, save the selected words and a few words on either side. The surrounding words help when “over 20 seats” appears twice. Save the original position and the version too. The [W3C Web Annotation model](https://www.w3.org/TR/annotation-model/#text-quote-selector) describes this as a text quote selector.
-
-For an image, save the marked area in the original image’s coordinates. Record the version and the size of the image. The [W3C Media Fragments specification](https://www.w3.org/TR/media-frags/#naming-space) explains how to identify a rectangle.
-
-If the next version removes the sentence or crops away the bar, show the original selection and ask the reviewer where the comment belongs. Guessing can turn a good correction into a new mistake.
-
-## Try moving the bars
-
-Sort the chart alphabetically. East comes first. Which comment can you still use, “the third one is wrong” or “East had 42 orders in Q3”?
-
-That’s a quick way to test your own feedback. Read the comment after the work moves.
+Test the anchor by sorting the chart or inserting text above a selection. The comment should still point to the same item. If the selection disappears or several matches remain, show the original selection and ask the reviewer to locate it again.

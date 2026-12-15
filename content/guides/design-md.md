@@ -1,24 +1,16 @@
 ---
 navigation.group: VI
 title: How to write a design.md an agent can use
-description: Keep design rules in one place. Give the agent enough information to choose the right file and check the result.
+description: Match each design rule to a file, give every assistant the same source and verify the exported result.
 ---
 
-> Build a dark title slide for a deck that has to work offline.
+Keep design rules in one Markdown file called `design.md`. For each decision, state when the rule applies, which file or value to use and how to check the result. Give every assistant the same address for the file.
 
-You hand an agent a folder of logos. It picks the first file in the list, which has dark lettering and disappears into the slide background. You ask for the light version. That looks right in the preview, then turns into a broken image box when you open the exported deck on a laptop with no internet connection.
+## Choose a logo by placement and background
 
-Two decisions failed. The surface behind the logo determines which asset fits. How the image enters the slide determines whether it travels with the exported file.
+Use the surface directly behind the logo to choose its color. A white card on a dark slide takes a dark logo. Use the available space to choose the shape. An unbranded document takes no logo.
 
-A `design.md` file writes those decisions down in plain Markdown. Keep it in one place your team controls, and point every assistant at that file.
-
-## Pair each decision with the exact file
-
-Start with a design task your team repeats every week. Look at the last mistake you had to fix by hand, and ask what the agent needed to know before it picked the wrong file.
-
-For logos, tie the choice to the immediate surface behind the graphic. A white card sitting on a dark slide counts as a light surface. Filenames alone leave room for guessing, so list each variant beside the condition that selects it.
-
-Copy this example and replace `<your-domain>` and the filenames with your own.
+The sizes and filenames below are examples. Replace the domain, measurements and filenames with your own.
 
 ```md
 # Design rules
@@ -26,70 +18,66 @@ Version 1, 2026-12-15
 
 ## Logos
 
-Leave the logo out when the user asks for an unbranded document.
-Use the wide logo by default. Use the square icon when the space is square or narrower than 80 px.
+Omit the logo on unbranded documents.
+Use the icon if the space is square or narrower than 80 px.
+Use the wide logo everywhere else. Set it 32 px high.
+Leave at least 16 px of clear space on every side.
 
-Check the surface directly behind the logo. A white card on a dark slide counts as a light surface.
-
-| Placement | Light surface | Dark surface |
+| Shape | Light surface behind the logo | Dark surface behind the logo |
 | --- | --- | --- |
-| Cover, header, or footer | `logo-dark.svg` | `logo-light.svg` |
-| Square badge or avatar | `icon-dark.svg` | `icon-light.svg` |
+| Wide logo | logo-dark.svg | logo-light.svg |
+| Icon | icon-dark.svg | icon-light.svg |
 
-Fetch each file from `https://<your-domain>/brand/`.
-
-When an editor needs a PNG, use `logo-dark.png` or `logo-light.png` from the same folder.
-
-For any export that must work offline, download the image and embed it inside the document.
-Set the wide logo to 32 px tall with at least 16 px of clear space on every side.
+Append the filename to `https://<your-domain>/brand/`.
+If the editor requires PNG, replace only the .svg extension with .png.
+For offline use, download the file and embed the image in the document.
 ```
 
-If your team shares `design.md` across chats and tools, keep the full base URL in the file so paths resolve anywhere. Point straight to the raw image files. SVG scales cleanly to any slide size, and PNG works in editors that do not accept SVG. Both formats survive an offline export once the image is embedded in the deck.
+Include the full address of the asset folder so the same instructions work outside the repository. Provide a matching PNG for each SVG if the editor requires it. Either format works offline when the exported file contains the image data.
 
-## Explain what colors and states mean
+## Define what each color means
 
-A list of hex codes tells an agent which colors are allowed. It still needs to know what each color stands for.
+Assign a color to a named state. Specify a label or another visible cue when the distinction must survive printing in grayscale. Define how to display missing data and set a default font and size for labels.
 
-Suppose a team builds monthly budget charts showing planned and actual spend side by side. If `design.md` only lists slate, charcoal, and rust as a palette, an agent can assign them in a different order on every slide. Add a rule for each series to `design.md`.
+For the budget example, add this table to `design.md` under `## Budget charts`.
 
-- Show **planned spend** in light slate `#CBD5E1`, with the value printed on the bar.
-- Show **actual spend within budget** in charcoal `#334155`.
-- Show **actual spend over budget** in rust `#B45309`, paired with a short text callout so the warning stays readable in grayscale.
+| State | Display |
+| --- | --- |
+| Planned spend | Light slate `#CBD5E1` with the planned amount on the bar |
+| Actual spend within budget | Charcoal `#334155` with the actual amount |
+| Actual spend over budget | Rust `#B45309` with the actual amount and an "Over budget" label |
+| No planned amount | Mark the plan `N/A`. Show the actual amount without a budget classification or percentage change. |
 
-Cover the edge cases that show up in real charts and tables. Say how to mark a missing value (for example, print `N/A` and leave out the percentage change when there is no baseline to compare) and name one default font and body size so every slide starts at the same scale.
+## Point assistants to one source
 
-## Keep one source
+Publish the file as Markdown at a stable URL or choose one path in the repository. Put the version and date at the top. Link to it from `llms.txt` if the site has one.
 
-Store `design.md` at one stable address or one canonical path in your repository. Put a version number and date at the top so you can tell which revision an agent read. If your site publishes an `llms.txt`, link to `design.md` there.
-
-Point every assistant to that one copy through a [skill router](/guides/skill-packs). If the guide lives in your repository, replace the URL in this rule with its path.
+Give a [skill router](/guides/skill-packs) a rule that names the tasks it covers. Replace the placeholder with the host or substitute the repository path for the full URL.
 
 ```text
-For slides, charts, or reports, read https://<your-domain>/design.md
-and follow its rules and asset paths.
-If you cannot read the file, stop and ask for it.
+For slides, charts or reports, read https://<your-domain>/design.md
+and follow its rules and asset paths. If you cannot read it, stop and ask for the file.
 ```
 
-In a dedicated design assistant, drop the opening condition and start with "Before every design task". An assistant fetching a hosted guide needs web access, and reading a link will not update copies of assets already saved in an existing draft.
+In a dedicated design assistant, apply the rule to every design task. A hosted file requires web access. For public files, open each URL in a private window without signing in. Check that the guide returns Markdown and each asset returns an image. A sign-in page can also return HTTP 200. [Hosted instructions](/guides/hosted-instructions) covers access, caching and version checks.
 
-Check what else your tools append to the prompt. Presentation apps and chart tools often ship built-in theme instructions or template defaults. An old slide template can keep applying its own heading font or palette even after you update `design.md`. Inspect the template and the exported prompt before adding more reminders to the file.
+## Verify the exported file
 
-[Hosted instructions](/guides/hosted-instructions) explains how to serve a Markdown guide over HTTP, handle caching, and test what an agent can fetch.
+Use a fresh session. Ask the assistant to identify the version it read and the filename it selected. Request a dark title slide for offline use. Start with a 240 × 64 px slot in an editor that accepts SVG. Keep each change for the next row.
 
-## Verify the guide on a fresh slide
-
-Start by checking access. If you host `design.md` and the asset files online, open each URL in a private browser window without signing in. Confirm that you get Markdown and image files back. A sign-in wall can load without an error while returning an HTML login page, which breaks an agent's fetch silently.
-
-Next, open a fresh session and send the prompt at the top of this guide. Ask the agent to report which version of `design.md` it read and which logo filename it picked. Export the finished deck, turn off the network, and open the exported file.
-
-Change one thing at a time so you can tell which rule the agent followed.
-
-| Change | Expected result |
+| Test | Expected result |
 | --- | --- |
-| Start with the dark title slide | `logo-light.svg` (or `logo-light.png`) stays visible with the network off. |
-| Place a white card behind the logo | The agent switches to `logo-dark.svg` (or `logo-dark.png`). |
-| Ask for an unbranded slide | The slide has no logo. |
-| Add an over-budget bar to a chart | The bar uses rust `#B45309` with a text callout. |
-| Remove the baseline | The chart shows `N/A` and omits the percentage change. |
+| Export a dark title slide and open it offline | The embedded `logo-light.svg` stays visible. |
+| Put a white card behind the logo | The file changes to `logo-dark.svg`. |
+| Make the slot square | The file changes to `icon-dark.svg`. |
+| Switch to a PNG-only editor | The file changes to `icon-dark.png`. |
+| Request an unbranded slide | The slide contains no logo. |
 
-If the agent picks the right filename and the logo disappears offline, the selection table worked and the export step failed. Check whether the slide editor embedded the image or kept a link to the web. If the agent picks the wrong file, clarify the surface rule or table wording and run the check again in a fresh session.
+Check the budget rules separately.
+
+| Test | Expected result |
+| --- | --- |
+| Set planned spend to 100 and actual spend to 120 | The actual bar is rust and carries the "Over budget" label. |
+| Remove the planned amount | The plan reads `N/A`. The chart shows the actual amount without a warning or percentage change. |
+
+If the file choice is wrong, compare the effective instructions and template defaults with the rule. If the correct image disappears offline, check whether the editor saved a web link. Updating `design.md` does not replace images already embedded in a draft.

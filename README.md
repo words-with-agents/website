@@ -6,7 +6,7 @@
 
 Use Node 24 and pnpm. Run `pnpm install` and `pnpm dev` from the repository root. Run `pnpm generate` for the static site in `.output/public`, then `pnpm test` to check the rendered pages and Markdown copies.
 
-To add a guide, create `content/guides/<slug>.md` with a title, description and `navigation.group` in its frontmatter. Choose one of the [seven phases](app/home.json) from `I` to `VII`. Guides in the same phase share a cover. The guide is available at `/guides/<slug>` and `/raw/guides/<slug>.md`.
+Use the [local guide-writing skill](.agents/skills/wwa-guide/SKILL.md) to write or review a guide. To add a guide, create `content/guides/<slug>.md` with a title, description and `navigation.group` in its frontmatter. Choose one of the [seven phases](app/home.json) from `I` to `VII`. Guides in the same phase share a cover. The guide is available at `/guides/<slug>` and `/raw/guides/<slug>.md`.
 
 ## Find a tool
 
