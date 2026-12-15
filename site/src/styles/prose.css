@@ -24,20 +24,54 @@
   text-wrap: balance;
   margin-bottom: 2rem;
 }
-.prose { overflow-wrap: anywhere; line-height: 1.5; }
-.prose > * { margin: 0 0 1em; }
+/* Reading rhythm after shadcn/typeset: three values, and every gap derives from them. */
+.prose {
+  --leading: 1.7;
+  --flow: 1.25em;
+  --wash: color-mix(in srgb, var(--carbon) 7%, transparent);
+  overflow-wrap: anywhere;
+  line-height: var(--leading);
+}
+.prose > * { margin-block: var(--flow) 0; }
+.prose > :first-child { margin-block-start: 0; }
 .prose h2 {
-  margin: 2.75rem 0 1rem;
+  font-size: 1.45em;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  margin-block-start: calc(var(--flow) * 1.6);
   scroll-margin-top: calc(var(--covered, 0px) + 2rem);
 }
-.prose :is(ul,ol) { padding-left: 1.15em; }
-.prose li + li { margin-top: .75rem; }
+.prose h2 + * { margin-block-start: .6em; }
+.prose :is(ul,ol) { padding-inline-start: 1.4em; }
+.prose li { padding-inline-start: .3em; }
+.prose li + li { margin-block-start: .5em; }
+.prose li::marker { color: var(--quiet); }
 .prose strong { font-weight: 600; }
-.prose blockquote { border-inline-start: 2px solid var(--accent); padding-inline-start: 1em; color: var(--quote); }
-.prose pre { padding: 1rem; overflow-x: auto; }
-.prose code { font-size: .78em; }
+.prose blockquote {
+  margin-inline: 0;
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: 1em;
+  color: var(--quote);
+}
+.prose blockquote > * { margin-block: .5em 0; }
+.prose blockquote > :first-child { margin-block-start: 0; }
+.prose pre {
+  padding: .9em 1.1em;
+  overflow-x: auto;
+  border-radius: 4px;
+  font-size: .76em;
+  line-height: 1.55;
+}
+.prose code { font-size: .8em; }
+.prose pre code { font-size: inherit; }
+.prose :not(pre) > code {
+  padding: .05em .22em;
+  background: var(--wash);
+  border-radius: 3px;
+}
 .prose p code { white-space: nowrap; }
-.prose .back { display: inline-block; margin-top: 1.25rem; font-size: var(--note); }
+.prose .back { display: inline-block; font-size: var(--note); }
 .prose details { font-size: var(--note); color: var(--quiet); }
 .prose summary { cursor: pointer; min-height: 44px; padding-block: .5rem; }
 .table-wrap { overflow-x: auto; }
@@ -93,4 +127,5 @@
 }
 .lesson:not(:has(.scene)) { display: block; max-width: 640px; }
 .prose .ours { border: 1px solid var(--accent); padding: 1rem 1.25rem; font-size: var(--note); }
-.prose .ours > :last-child { margin-bottom: 0; }
+.prose .ours > * { margin-block: .75em 0; }
+.prose .ours > :first-child { margin-block-start: 0; }
