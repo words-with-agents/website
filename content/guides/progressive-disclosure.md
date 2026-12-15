@@ -1,9 +1,10 @@
 ---
+navigation.group: II
 title: Progressive disclosure
 description: Give an agent the least it needs for its next decision plus an exact pointer to the rest. The three ways information reaches an agent, where the pattern fails, four rules, and when to load up front anyway.
 ---
 
-![Two context bars for the same task. Loading everything up front fills the bar almost to the limit with seven pieces, of which only the forms guide is used. Progressive disclosure fills it under half with a list of guides, the forms guide and one failure message, all used, while five guides are never loaded.](./progressive-disclosure.svg)
+![Two context bars for the same task. Loading everything up front fills the bar almost to the limit with seven pieces, of which only the forms guide is used. Progressive disclosure fills it under half with a list of guides, the forms guide and one failure message, all used, while five guides are never loaded.](/guides/progressive-disclosure.svg)
 
 *An illustration, not a measurement. Both rows do the same task with the same information available: the top row pays for all of it before knowing what it needs, the bottom row loads a short list, then only what the task calls for.*
 
@@ -31,12 +32,12 @@ The failure trigger only works for rules a tool can check, and it arrives after 
 
 The agent decides from the first layer alone. If the first layer does not lead it on, the rest never loads. Nothing errors; the agent answers without it.
 
-In our [Skill packs](./skill-packs.md) tests, a group of UI skills sat behind one router skill with a one-line description. Asked for a colour palette, the agent used no skill, though the palette skill was there.
+In our [Skill packs](/guides/skill-packs) tests, a group of UI skills sat behind one router skill with a one-line description. Asked for a colour palette, the agent used no skill, though the palette skill was there.
 
 | Where | What the agent could see | What happened |
 | --- | --- | --- |
 | [Vercel's agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), January 2026 | A skill with Next.js docs, listed by its description | "In 56% of eval cases, the skill was never invoked." |
-| Our router test in [Skill packs](./skill-packs.md) | One router description of one line | The right skill was reached 5 of 10 times; 8 of 10 once the description held the trigger words of the skills behind it |
+| Our router test in [Skill packs](/guides/skill-packs) | One router description of one line | The right skill was reached 5 of 10 times; 8 of 10 once the description held the trigger words of the skills behind it |
 | Our [nuxt-evals](https://nuxt-evals.onmax.me), November 2026 | Skills and the Nuxt MCP installed; a prompt that never mentions them | Opus 5.5 barely opened the skills on its own, and the Nuxt MCP was called at most once per run |
 
 Told to use the skills, Opus read them, and the apps did not get better. So that row shows information the agent did not pick, not information that would have helped.
@@ -45,7 +46,7 @@ In all three, the information behind the first layer was fine; the first layer n
 
 ## Four rules
 
-1. **Put the words the agent decides by in the first layer.** The agent chooses from it alone, as the router row above shows. Test it with the router test from [Skill packs](./skill-packs.md): ten prompts that should trigger and three that should not.
+1. **Put the words the agent decides by in the first layer.** The agent chooses from it alone, as the router row above shows. Test it with the router test from [Skill packs](/guides/skill-packs): ten prompts that should trigger and three that should not.
 2. **Put the answer first.** When output is too long, the tool running the agent cuts the middle, and line 1 survives.
 3. **When you leave something out, say how much and how to get it.** A cut with no pointer hides information the agent doesn't know exists; give one exact command, path or URL it can use as written, and let it always ask for everything.
 4. **Keep it one step deep.** The rest should not point to a further layer the agent must also choose to open; Anthropic's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) say "Keep references one level deep".
@@ -98,5 +99,5 @@ The name isn't ours. Jakob Nielsen described progressive disclosure for interfac
 
 Related guides:
 
-- [Skill packs](./skill-packs.md), on a group of skills behind one router.
-- [Hosted instructions](./hosted-instructions.md), on a page of instructions behind a short prompt the user pastes.
+- [Skill packs](/guides/skill-packs), on a group of skills behind one router.
+- [Hosted instructions](/guides/hosted-instructions), on a page of instructions behind a short prompt the user pastes.

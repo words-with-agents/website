@@ -1,0 +1,41 @@
+import { fileURLToPath } from 'node:url'
+
+export default defineNuxtConfig({
+  compatibilityDate: '2026-12-01',
+  modules: ['@vite-hub/docs/nuxt'],
+  // Keep the export names distinct when Nitro bundles the server chunks again.
+  vite: { build: { rolldownOptions: { output: { minifyInternalExports: false } } } },
+  docs: {
+    base: '/',
+    sources: [{ source: 'content/guides', mount: '/guides' }],
+    site: {
+      name: 'Words With Agents',
+      url: 'https://wordswithagents.com',
+      logo: '/wwa-mark.svg',
+    },
+    github: { repo: 'words-with-agents/website', dir: 'content' },
+  },
+  app: { head: { htmlAttrs: { lang: 'en' }, link: [{ rel: 'icon', href: '/wwa-mark.svg' }] } },
+  css: ['~/assets/styles/tokens.css', '~/assets/styles/blueprint.css'],
+  hooks: {
+    'nitro:build:before'(nitro) {
+      // nuxt-agent-discovery 0.9 treats Nuxt's catch-all middleware as a second raw page provider.
+      nitro.hooks.hook('prerender:generate', (route) => {
+        if (route.route.startsWith('/raw/guides/') && route.contentType?.startsWith('text/markdown') && !route.error)
+          route.skip = false
+      })
+    },
+  },
+  nitro: {
+    publicAssets: [{
+      dir: fileURLToPath(new URL('./content/landing/brand', import.meta.url)),
+      ignore: ['**/*.html', '**/*.png'],
+    }, {
+      dir: fileURLToPath(new URL('./content/guides', import.meta.url)),
+      baseURL: '/guides',
+      fallthrough: true,
+      ignore: ['**/*.md'],
+    }],
+    prerender: { autoSubfolderIndex: true, routes: ['/', '/guides'] },
+  },
+})

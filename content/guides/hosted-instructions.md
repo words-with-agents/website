@@ -1,9 +1,8 @@
 ---
+navigation.group: VI
 title: Hosted instructions
 description: Serve your agent instructions as a Markdown page, so a one-line prompt is all a person has to copy.
 ---
-
-# Hosted instructions
 
 A hosted instructions page is Markdown at a URL for a coding agent to carry out. A person pastes one line, the agent fetches it and does the work, and the person approves every change. For authors of a CLI, API, or SaaS with human docs, this guide shows how to write and serve one using loadsheet.
 
@@ -158,7 +157,7 @@ End on a verified report: "Report only what you checked: fixes in place, finding
 - **Say what to do first.** Bans put the banned act in front of the agent. Pair them with what to do: "show the exact command first, then run it as written. Never alter it."
 - **Leave answers to the tool.** Copied flags go stale. Point to "run `npx loadsheet --help`" and focus on order, traps, and stops. What stays, like loadsheet's `set` keys, is pinned by a test that fails on any unnamed key.
 - **Every sentence needs a reason.** State each rule once. Cut a line, run an agent, and drop it if nothing changes.
-- **Split branch-only topics.** Name a second page and trigger: "A Report field this page does not explain: fetch https://loadsheet.dev/docs/reference/schemas.md." See [progressive disclosure](./progressive-disclosure.md).
+- **Split branch-only topics.** Name a second page and trigger: "A Report field this page does not explain: fetch https://loadsheet.dev/docs/reference/schemas.md." See [progressive disclosure](/guides/progressive-disclosure).
 
 ## Serve it so the agent reads your words
 

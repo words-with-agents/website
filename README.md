@@ -1,6 +1,12 @@
 # Words With Agents
 
-[Words With Agents](https://wordswithagents.com) is an open manual for working with AI agents. This repository holds the [homepage drafts](content/landing/pages/homepage), [research](content/landing/research) and [examples](content/landing/proof/proof.md).
+[Words With Agents](https://wordswithagents.com) is an open manual for working with AI agents. The [site](app) uses Nuxt and [ViteHub Docs](https://vitehub.dev/docs/docs-site). The [homepage drafts](content/landing/pages/homepage), [research](content/landing/research) and [examples](content/landing/proof/proof.md) stay out of the published guide library.
+
+## Run the site
+
+Use Node 24 and pnpm. Run `pnpm install` and `pnpm dev` from the repository root. Run `pnpm generate` for the static site in `.output/public`, then `pnpm test` to check the rendered pages and Markdown copies.
+
+To add a guide, create `content/guides/<slug>.md` with a title, description and `navigation.group` in its frontmatter. Choose one of the [seven phases](app/home.json) from `I` to `VII`. Guides in the same phase share a cover. The guide is available at `/guides/<slug>` and `/raw/guides/<slug>.md`.
 
 ## Find a tool
 
