@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" width="820" height="290" font-family="Geist, system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Three questions before you hand off a task. Three yeses: hand it to an agent. Any no: keep it in a chat, or do it yourself.</title>
+<rect width="820" height="290" rx="12" fill="#fbfbfa"/>
+<rect x="24" y="44" width="170" height="96" rx="10" fill="#fff" stroke="#e4e4e0"/>
+<text x="40" y="34" font-size="12" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">1</text>
+<text x="109" y="77" font-size="14" fill="#1c1c1a" text-anchor="middle">Can you check the</text>
+<text x="109" y="97" font-size="14" fill="#1c1c1a" text-anchor="middle">result faster than</text>
+<text x="109" y="117" font-size="14" fill="#1c1c1a" text-anchor="middle">doing it yourself?</text>
+<path d="M194 92 H226" stroke="#1853c6" stroke-width="2" fill="none"/><path d="M219 86 L228 92 L219 98" stroke="#1853c6" stroke-width="2" fill="none"/>
+<text x="212.0" y="84" font-size="12" fill="#1853c6" text-anchor="middle">yes</text>
+<path d="M109 140 V196" stroke="#6b6b66" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/><path d="M103 189 L109 198 L115 189" stroke="#6b6b66" stroke-width="1.5" fill="none"/>
+<text x="117" y="172" font-size="12" fill="#6b6b66">no</text>
+<rect x="230" y="44" width="170" height="96" rx="10" fill="#fff" stroke="#e4e4e0"/>
+<text x="246" y="34" font-size="12" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">2</text>
+<text x="315" y="87" font-size="14" fill="#1c1c1a" text-anchor="middle">If it goes wrong,</text>
+<text x="315" y="107" font-size="14" fill="#1c1c1a" text-anchor="middle">can you undo it?</text>
+<path d="M400 92 H432" stroke="#1853c6" stroke-width="2" fill="none"/><path d="M425 86 L434 92 L425 98" stroke="#1853c6" stroke-width="2" fill="none"/>
+<text x="418.0" y="84" font-size="12" fill="#1853c6" text-anchor="middle">yes</text>
+<path d="M315 140 V196" stroke="#6b6b66" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/><path d="M309 189 L315 198 L321 189" stroke="#6b6b66" stroke-width="1.5" fill="none"/>
+<text x="323" y="172" font-size="12" fill="#6b6b66">no</text>
+<rect x="436" y="44" width="170" height="96" rx="10" fill="#fff" stroke="#e4e4e0"/>
+<text x="452" y="34" font-size="12" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">3</text>
+<text x="521" y="77" font-size="14" fill="#1c1c1a" text-anchor="middle">Could a new colleague</text>
+<text x="521" y="97" font-size="14" fill="#1c1c1a" text-anchor="middle">do it on day one</text>
+<text x="521" y="117" font-size="14" fill="#1c1c1a" text-anchor="middle">with the same brief?</text>
+<path d="M606 92 H638" stroke="#1853c6" stroke-width="2" fill="none"/><path d="M631 86 L640 92 L631 98" stroke="#1853c6" stroke-width="2" fill="none"/>
+<text x="624.0" y="84" font-size="12" fill="#1853c6" text-anchor="middle">yes</text>
+<path d="M521 140 V196" stroke="#6b6b66" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/><path d="M515 189 L521 198 L527 189" stroke="#6b6b66" stroke-width="1.5" fill="none"/>
+<text x="529" y="172" font-size="12" fill="#6b6b66">no</text>
+<rect x="642" y="44" width="154" height="96" rx="10" fill="#1853c6"/>
+<text x="719" y="87" font-size="15" font-weight="600" fill="#fbfbfa" text-anchor="middle">Hand it</text><text x="719" y="107" font-size="15" font-weight="600" fill="#fbfbfa" text-anchor="middle">to an agent</text>
+<rect x="24" y="200" width="582" height="52" rx="10" fill="#f3f3f1" stroke="#e4e4e0"/>
+<text x="315" y="231" font-size="14" fill="#1c1c1a" text-anchor="middle">Keep it: steer it in a chat, or do it yourself</text>
+</svg>
