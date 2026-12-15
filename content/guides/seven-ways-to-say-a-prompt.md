@@ -1,44 +1,52 @@
 ---
 navigation.group: V
 title: Seven ways to say a prompt
-description: What should an agent remember when you ask it to fix a mistake?
+description: Separate the purpose of an instruction from its usual form. State when an exception applies and when it ends.
 ---
 
-Picture someone tugging at the café door at one on Tuesday. It’s locked. They point to the sign. “But you’re open.”
+When correcting a prompt, state which result must stay true and which detail may change. Give an exception a clear scope. Keep the original rule in force outside that scope.
 
-Here’s how that happens. You ask an agent for a sign.
+## Identify what the prompt requires
 
-> Draft the hours for Monday through Wednesday. We open from 08:00 to 18:00 each day. This Tuesday we close for lunch from 12:00 to 14:00. Use one line per day so people can read it at a glance. Each line fits 16 characters. Show me the draft first.
+These seven distinctions help determine what to keep after a correction. The example uses a café sign with room for 16 characters per line. Its usual hours are 08:00 to 18:00. This Tuesday alone, it closes from 12:00 to 14:00.
 
-The draft reads `Tue 08:00–18:00`. It fits. Would you put it up?
+| Distinction | Meaning in a prompt | Example from the sign |
+| --- | --- | --- |
+| Essence | The purpose the result must serve | Show when the café is open. |
+| Accident | A detail that can change without losing that purpose | The number of lines per day |
+| Potency | What the format allows | The display can show two lines for a day. |
+| Act | What the current draft does | `Tue 08:00–18:00` shows one continuous interval. |
+| Habit | The usual practice | Give each day one line. |
+| Law | An explicit instruction | Use one line per day so readers can scan the hours. |
+| Prudential exception | A limited departure that serves the purpose of the rule | Use two lines for the day with a lunch closure. |
 
-What makes the sign useful? You can tell when to come in. That’s its **essence**. How many lines it takes is an **accident**, a detail you can change and still have a perfectly good sign.
+The distinction between habit and law depends on the brief. A practice becomes an instruction when the brief explicitly requires it.
 
 ## Give this Tuesday two lines
 
-“Give Tuesday two lines” fixes the draft. It leaves the agent guessing what to do next week. Try this.
+A single interval from 08:00 to 18:00 incorrectly includes the lunch break. Authorize the smallest change that preserves the opening hours. A correction to the draft can read as follows.
 
-> Give this Tuesday two lines to show the lunch break. Keep Monday and Wednesday on one line each.
+> Show opening hours of 08:00 to 18:00 for Monday through Wednesday. This Tuesday only, the café closes from 12:00 to 14:00. Give Tuesday two lines and the other days one each. Keep each line within 16 characters. Show the draft before publishing.
 
-The display could always show two lines. That’s **potency**. Now it does. That’s **act**. You can see the gap between noon and two.
-
-You usually put each day on one line. That’s a **habit**. You made it a rule in the brief, our café version of **law**.
-
-Why bend the rule? So people can read the hours at a glance. The very reason you wanted one line calls for two. That’s a **prudential exception**.
+```text
+Mon 08:00–18:00
+Tue 08:00–12:00
+    14:00–18:00
+Wed 08:00–18:00
+```
 
 ## Next Tuesday
 
-The café stays open through lunch. The very same line, `Tue 08:00–18:00`, is right today.
+Apply the one-line rule again when the café stays open through lunch. Keep the [check](/guides/checks-over-reminders) for future signs. Compare the posted hours with the schedule at a time that distinguishes the two cases.
 
-What should the agent remember? Give it a [check it can reuse](/guides/checks-over-reminders).
+| Schedule | Correct reading at 13:00 |
+| --- | --- |
+| This Tuesday, with a lunch break | Closed |
+| Next Tuesday, 08:00–18:00 | Open |
 
-> Pick a time during lunch. Does the sign agree with the actual hours?
+[Attach the correction to the draft](/guides/review-on-the-artifact) and record the date it covers.
 
-Try 13:00 on both Tuesdays. Last week you’d be outside a locked door. Today you’d be having coffee.
-
-[How to leave a comment on the draft](/guides/review-on-the-artifact)
-
-Adapted from Fran’s *Grill Me Aquinas*. The distinctions come from Aristotle and Thomas Aquinas. The choice of seven and the café example are ours.
+Adapted from Fran's *Grill Me Aquinas*. The distinctions draw on Aristotle and Thomas Aquinas. The selection of seven and the café example are ours.
 
 <details>
 <summary>Read the original passages</summary>

@@ -1,61 +1,47 @@
 ---
 navigation.group: I
 title: Agent vs. chat
-description: In chat you choose each step. An agent can take several steps before it hands the work back.
+description: Choose who decides the next step. Define what an agent may do and where it must stop for approval.
 ---
 
-You’ve just finished a call. You owe someone a follow-up email. How much of that job would you give an agent?
-
-“Write the email” sounds like one task. It takes at least three decisions. What did you agree to? What can you promise? Who should see it?
-
-An agent can find the lines in your notes where you agreed to a date. **You decide whether you can still meet it.**
+Use chat when the next step depends on your judgment. Give an agent a sequence of steps when you can specify the result, the evidence needed to check it and the point where it must stop.
 
 ## Try the same job both ways
 
-Start in chat if you’re still working out what you mean.
+For a follow-up email, separate confirmed commitments from proposals. In the sample notes, "Friday could work" is a proposal. "We agreed to send the report on Monday" records a commitment.
 
-> Read these notes. Which dates did we agree to, and which ones did we only discuss? Quote the lines that tell you.
+In chat, request the evidence first. Decide what to include after reading it.
 
-You read the quotes. One person said “Friday could work.” Nobody confirmed it. Now you can ask for a draft that leaves Friday open.
+> List each date in the notes. Mark it as confirmed or proposed and quote the words that support that choice.
 
-Next week the call follows the same pattern. You know what you need. Give the agent the whole brief.
+For an agent, include the drafting rule and the stopping point in the same brief.
 
-> Read the attached notes. List each commitment and quote the line that supports it. Draft a follow-up email using only confirmed dates. Put open questions below the draft. Stop before sending.
+> Read the notes. List the commitments with supporting quotes. Draft a follow-up email using only confirmed dates. Put open questions below the draft. Stop before sending.
 
-The difference is who picks the next step. In chat, you read the answer and decide what to ask. In the second version, the agent can look for dates, check the quotes and write the draft before you come back.
+Both approaches should leave Friday open. The agent can also draft the message without waiting for another instruction. Check that the draft names Monday and that the quoted evidence supports it.
 
-## Where should it stop?
+## Set the approval point {#where-should-it-stop}
 
-Suppose the draft contains this sentence.
+Give the agent access to the notes and a place to save the draft. Leave sending disabled when the tool allows it. The person responsible for delivery must confirm that the commitment still holds before sending the message.
 
-> We’ll deliver the report on Friday.
+Use three checks to set the scope of any handoff.
 
-You can delete it in a second. If the email has gone out, the customer may already be planning around Friday.
+- **Evidence.** Specify how to check the result. A date with a source quote takes less work to verify than a summary of the entire call.
+- **Reversibility.** Separate drafting from actions that affect other people, such as sending a message, releasing a payment or changing a shared record.
+- **Context.** Include any agreement the agent cannot find in the supplied material. If a necessary fact is missing, ask for the evidence and keep the decision with a person.
 
-That’s a useful place to draw the line. Give the agent access to the notes and somewhere to write a draft. Where the app lets you choose, leave sending turned off.
+## Assign the final decision
 
-## Three questions before you hand over a job
+| Task | Work the agent can prepare | Decision for the person responsible |
+| --- | --- | --- |
+| Research | List papers, page numbers and quotations. | Read the passages and decide which support the claim. |
+| Finance | Match invoices to purchase orders and show both amounts. | Approve or withhold payment. |
+| Software | Reproduce a defect and write a failing test. | Confirm the expected behavior before authorizing a fix. |
 
-1. **Can you check it quickly?** A list of dates with quotes is easy to compare with the notes. A long summary with no references takes another reading of the whole call.
-2. **Can you undo a mistake?** A draft is easy to replace. A message, a payment or a change to a shared record can be hard to take back.
-3. **Could a new colleague follow the brief?** If the job depends on a promise you made in the hallway, write it down first.
+[Build a check](/guides/checks-over-reminders) for repeated errors. [Attach individual corrections to the draft](/guides/review-on-the-artifact).
 
-If one answer is no, make the job smaller. You can hand over the search for evidence and keep the decision.
+## Measure the full job
 
-## How this works elsewhere
+Compare similar tasks with and without the agent. Include briefing, gathering files, review and corrections in the time for each task.
 
-**Research.** Ask for a table of papers, each with a page number and a short quote. Read the relevant pages yourself before you decide which findings support the argument.
-
-**Finance.** Ask for a list of invoices that differ from the purchase orders. Have the agent show both amounts. The person responsible for payments decides what to release.
-
-**Software.** Ask an agent to reproduce a bug and write a test that fails. Read the test. If it describes the behavior you want, the agent can work on a fix.
-
-## Is it saving you time?
-
-Time a whole job once. Include writing the brief, finding the right files, checking the result and asking for corrections. Compare that with doing the same kind of job yourself.
-
-The result may surprise you. In a [2025 study by METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), 16 experienced developers expected AI tools to speed them up. On the projects they knew well, the tasks took 19% longer with those tools. That result belongs to those developers, tools and tasks. Measure your own.
-
-## Try it on your next call
-
-Give the agent one set of notes and ask for a draft. Can you point to the source of every promise? If a date slips through, [build a check for it](/guides/checks-over-reminders). To correct a particular sentence, [leave the comment on the draft](/guides/review-on-the-artifact).
+In a [2025 METR study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), 16 experienced developers took 19% longer with AI tools on projects they knew well. That result applies to the developers, tools and tasks in the study. Use your own measurements to decide which steps to delegate.

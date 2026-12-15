@@ -1,61 +1,57 @@
 ---
 navigation.group: IV
 title: Checks over reminders
-description: A reminder asks the agent to use the right price. A check compares the price it used with the price list.
+description: Compare a result with an independent source. Test the comparison with a correct value, a wrong value and a missing record.
 ---
 
-“Always use the latest price list.”
-
-You wrote that in the instructions last week. Today there’s a quote on your desk for 120. The price went up to 135 in January.
-
-You could add the word “always” in capital letters. Or you could put the draft next to the price list.
+For every value that must be correct, identify the source that settles it. Compare the draft with that source before anyone relies on it. A reminder can name the right price list. Only a comparison can show whether the quote uses its prices.
 
 ## Make the mistake visible
 
-Imagine the agent is writing a quote for ten chairs. It finds last year’s proposal and copies the unit price. It multiplies 120 by ten and gets 1,200.
+Check inputs before checking totals. In this example, a quote for ten chairs uses the wrong unit price.
 
-The arithmetic is right. The quote is short by 150.
+| Value | Draft | Approved price list |
+| --- | --- | --- |
+| Unit price | 120 | 135 |
+| Total for ten | 1,200 | 1,350 |
 
-Checking the sum won’t catch this mistake. You have to check the number that went into it. That’s why the first question is **where would I look to settle this?**
+The multiplication is correct in both columns. Comparing the unit prices reveals a difference of 15 per chair, or 150 on the order.
 
-For a price, open the approved list. For a quote from a paper, open the page. For an appointment, open the booking.
+Choose the list that applies to the customer and the date of the quote. Check the currency and unit. Keep the approved list separate from the files the agent can edit. A comparison only proves agreement with that list.
 
 ## Build a check in a spreadsheet
 
-Put the item code in column A and the quoted unit price in B. In C, look up the item code in the approved price list. In D, compare the two prices.
+In the `Prices` sheet, put item codes in column A and numeric unit prices in B. Require one row per code and a price in every row. [XLOOKUP](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929) returns the first match, so resolve duplicate codes before using the sheet.
 
-For this example, the sheet called Prices has item codes in A and prices in B. Each code appears once. Both sheets use the same currency and unit.
+In the quote, put item codes in A and quoted unit prices in B. Start the data in row 2.
 
-1. In C2, enter `=XLOOKUP(A2,Prices!A:A,Prices!B:B)`.
-2. In D2, enter `=IFERROR(IF(B2=C2,"OK","Check price"),"Check source")`.
-3. Fill both formulas down the rows of the quote.
+1. In C2, look up the approved price with `=XLOOKUP(A2,Prices!A:A,Prices!B:B)`.
+2. In D2, compare the prices with `=IFERROR(IF(AND(ISNUMBER(B2),B2=C2),"OK","Check price"),"Check source")`.
+3. Fill both formulas down to the last item.
 
-Try the old price first. The row should say “Check price”. Enter 135 and it should say “OK”. Try a code that doesn’t exist. It should say “Check source”.
+Test rows 2 through 4 in order. Put the same chair code in A2 and A3. Its approved price is 135. Use an unknown code in A4.
 
-You’ve just tested the check against a mistake, a correction and a missing record. Microsoft documents [how XLOOKUP matches a value](https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929).
+| Input | Expected result | Action |
+| --- | --- | --- |
+| Quoted price of 120 | Check price | Check the price or document an exception. |
+| Quoted price of 135 | OK | Keep the quoted price. |
+| Unknown code | Check source | Resolve the code or supply the missing record. |
 
 ## Give the agent enough to fix it
 
-“Wrong price” sends the agent looking for the problem again. A useful comment tells it where to look and what to leave alone.
+Name the row, the source, the required change and what must stay the same. A correction for the sample quote can be this specific.
 
-> Line 4 quotes 120 per chair. The approved list gives 135 for that item. Update the unit price and recalculate the total. Keep the quantity and delivery date.
+> Change B2 from 120 to 135 per chair to match the `Prices` sheet. Recalculate the total for ten chairs. Keep the quantity and delivery date.
 
-Run the comparison again. For ten chairs the new total should be 1,350. Keep the quote in draft until every row passes or someone reviews the difference.
+Run the comparison again. For ten chairs the total must be 1,350. Keep the quote in draft until each row passes or the person responsible approves an exception.
 
-## Put the check where it helps
+## Check the first shared result
 
-If the agent prepares a price table, a proposal and a slide deck, check the table first. Otherwise you’ll be fixing the same chair in three places.
+If a price table feeds a proposal and a slide deck, check the table before producing either document. For a single quote, a manual comparison may be enough. For a repeated correction, save the formula or test.
 
-For a small job, comparing two documents by eye may be enough. If you keep making the same correction, give the next person a formula or a test they can run.
+Apply the same principle to other kinds of evidence.
 
-**In a report**, open the cited page and check that the quotation is there. Then read the paragraph around it. A word-for-word match can still leave out an important qualification.
+- For a quotation, find the words on the cited page and read the surrounding paragraph for qualifications.
+- For a software fix, run the test on the old version first. The test must fail for the defect it is meant to catch and pass after the fix.
 
-**In software**, write a test for the case that failed. Run it against the old version first. If it passes before the fix, it hasn’t caught the mistake yet.
-
-## What a passing check means
-
-A matching price tells you that the draft agrees with the list. You still need to know whether the list is current and whether the customer has a separate agreement.
-
-Try changing the list itself to 120. The old quote now passes. That’s a reason to keep the approved list separate from the files the agent can edit.
-
-When a number needs a person’s judgment, [point to it on the draft](/guides/review-on-the-artifact). Decide who can approve the exception before you [hand over the next job](/guides/agent-vs-chat).
+[Mark exceptions on the draft](/guides/review-on-the-artifact) and [assign responsibility for approval](/guides/agent-vs-chat) before handing off the work.

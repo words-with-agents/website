@@ -1,117 +1,73 @@
 ---
 navigation.group: III
 title: How to make a good MCP server
-description: Start from what someone asks the agent to do. Your API can stay as it is.
+description: Define a tool for each job, enforce access on the server and report exactly what changed.
 ---
 
-A teammate messages you during a release. “Can you turn off the checkout flag in production?”
-
-You’re in the middle of a fix, so you ask the agent to handle it through your feature-flag MCP server. What does it find?
-
-If you built the server from your API, it finds `GET_environments`, `listToggles`, `getToggleById`, `patch-toggle` and `check_rules`. Five tools, and none can turn off a flag by name. The agent has to find the environment’s ID, search for the right toggle and build the patch itself, every time.
-
-So don’t build the server from your API. **Build it from the request.**
+Design each Model Context Protocol (MCP) tool around a job a person can name. Keep the API calls needed to complete that job inside the server. Separate tools that read data from tools that change it.
 
 ## One action for one job
 
-Write down what people ask for, in their words. “Which flags are on in production?” “Turn off a flag.” For a server with a handful of jobs, each one becomes a tool.
+A feature flag controls whether a feature is on or off. In this example, operators need to find flags and change one flag at a time.
 
-```text
-Don’t: one tool per API endpoint
-  GET_environments
-  listToggles
-  getToggleById
-  patch-toggle
-  check_rules
+| Tool | Inputs | Result |
+| --- | --- | --- |
+| `find_flags` | Environment and optional name filter | Matching flag keys and current states |
+| `set_flag` | Environment, flag name or unique key, desired state | Previous state, new state and status of the release notice |
 
-Do: one tool per job people ask for
-  find_flags   which flags exist, and are they on or off?
-  set_flag     turn one flag on or off in an environment
-```
+The server can look up the environment ID, resolve a flag by name, check permission, update the flag and post a notice. A caller should only need to supply the inputs that determine the outcome.
 
-Inside `set_flag`, your code checks who can change flags, finds the flag, saves the new state and posts the notice. Those steps run in one order every time, and you can test them like any function.
+Accept an explicit state such as `off`. A request to toggle the flag can reverse a successful change if the caller retries it.
 
-Don’t add a tool for everything. Many MCP clients send every tool’s name, description and fields to the model on every turn, even when the agent uses none of them.
+## Write descriptions for tool selection
 
-[is-mcp-ok](https://ismcpok.dev) checks a tool list and estimates its size. It puts these two tools at about 685 tokens and the five API-shaped ones at 353, because those describe almost nothing. That’s a fair price for two tools. Check yours before you ship fifty.
+Use the same term in the tool name, fields and results. Put the condition for using the tool first. Describe side effects and any case where the tool will decline to act. Document individual inputs in the input schema.
 
-## The description is the trigger
+An example description for `set_flag` follows.
 
-Write each description for someone who hasn’t read your docs. Say when to use the tool in the first sentence. Some MCP clients cut long descriptions, and some search tool names before they load any description, so give the tool a plain name too.
+> Use this tool to turn one feature flag on or off in one environment. A change posts a notice to the release channel. If several flags match the name, the tool lists them and leaves them unchanged.
 
-Here is the tool in the API-shaped server.
+Mark `find_flags` with `readOnlyHint`. For `set_flag`, set `readOnlyHint` to false and use `destructiveHint` to indicate that it can overwrite existing state. Clients can use these hints when deciding whether to [request approval](/guides/agent-vs-chat). Enforce permissions on the server regardless of client behavior.
 
-> `patch-toggle`: PATCH /v2/toggles/{id}
+## Enforce access and approval
 
-And the same job in the server built from the request.
+List only the tools available to the connected account. Explain the account's limits in the tools it can use. A viewer can read flags. An operator can also change them.
 
-> `set_flag`: Use this when someone asks to turn a feature flag on or off. Changes one flag in one environment and posts a notice to the release channel. If several flags match the name, it changes nothing and lists them.
+[Check the role](/guides/checks-over-reminders) on every call, including calls to a tool omitted from the list. Reject a viewer's attempt to change a flag before writing anything. Identify the role needed to proceed.
 
-Each input field has its own description, so the tool’s description doesn’t repeat it.
+When a change requires human approval, bind the approval to the exact target and requested state. Require a step only the authorized person can complete, such as confirming the change in a signed-in dashboard. Selecting a matching record resolves ambiguity. It grants no permission to change it.
 
-Pick one word for each thing. If the tool says “flag”, the fields and answers say “flag” too. A “toggle” looks like a second kind of object.
+## Report the result of each action
 
-Tools also carry hints. Mark `find_flags` as read only with `readOnlyHint`, and `set_flag` as a change with `destructiveHint`. Some clients use them to decide when to [ask the person first](/guides/agent-vs-chat). Others ignore them.
+Return enough information for the caller to identify the target, tell what changed and decide what to do next. Limit large lists. State the sort order, the number omitted and how to get the rest.
 
-## Say what changed
+The following sample responses cover a production flag named `checkout-express`.
 
-The agent reads what your tool returns and then tells the person who asked. Return a sentence it can repeat. Here is what `set_flag` returns when it works.
+| Condition | Example response |
+| --- | --- |
+| Success | Turned checkout-express off in production. It was on. Posted the notice to #releases. |
+| No match | No production flag matches checkout. Nothing changed. Call `find_flags` for production. |
+| Two matches | Both checkout-express and checkout-saved-cards match. Nothing changed. Ask which one to use and call `set_flag` with its unique key. |
+| Limited list | 44 production flags. Showing the first 20 by key. Narrow the name filter to find one of the 24 omitted flags. |
+| Notice timed out after the update | Turned checkout-express off in production. Delivery of the notice is unconfirmed. Check #releases before posting again. |
+| Viewer requested a write | Nothing changed. This account can read flags. Ask an operator to make the change. |
 
-> Turned off checkout-express in production (was on, now off). Notice posted to #releases.
+Claim that nothing changed only when the server can confirm it. If the write itself times out, report the uncertainty and check the saved state before retrying.
 
-Now suppose production has two checkout flags. Guessing in production can take down the wrong feature, so `set_flag` changes nothing and returns the choices.
+## Test through the client
 
-> Production has 2 flags matching checkout:
-> checkout-express, on, updated 2026-12-11
-> checkout-saved-cards, on, updated 2026-12-03
-> Nothing was changed. Ask which flag to turn off, then call set_flag again with flag_key.
+Use a test environment and exercise each supported client with an operator and a viewer. Check which tool the client selects and verify the resulting state independently.
 
-Keep lists short, and say what you left out. `find_flags` starts a long list with this line.
+- Try a unique name, a missing name and an ambiguous name. Only the unique match may proceed to a write.
+- Withhold a required approval. Confirm that the state stays unchanged.
+- Call the write tool directly as a viewer. Confirm that the server refuses it.
+- Interrupt delivery of the notice after a successful update. Verify that the result distinguishes the completed write from the uncertain delivery.
 
-> 44 flags in production. Showing the first 20 by key, 24 not shown. Give flag_name to narrow the list.
-
-The agent can ask the person which flag they mean. That question isn’t an approval, since the agent can answer “are you sure?” by itself. If a change needs approval, use a step only the person can complete, such as a confirmation link in your dashboard, and refuse the change until they do.
-
-## When something goes wrong
-
-An error needs three things: what happened, what changed and what to do next. “404 Not Found” hides whether the flag or the environment was wrong. `set_flag` returns this instead.
-
-> No flag matching checkout in production. Nothing was changed. Call find_flags with the environment to see the flags there.
-
-Say “nothing was changed” only when the server knows it. `set_flag` changes the flag and then posts a notice. If the release channel doesn’t answer, the flag has already changed, and the server can’t tell whether the notice arrived. So it returns what it knows.
-
-> Turned off checkout-express in production (was on, now off). The release channel did not answer, so the notice may not be posted. Check #releases before posting it again.
-
-## Read-only accounts
-
-A viewer account can check which flags are on and can’t change them.
-
-Hide `set_flag` from viewers, and tell the agent who can make the change. Otherwise it may go looking for another way. One sentence in the viewer’s `find_flags` description is enough.
-
-> This connection has the viewer role: it can read flags, and changing one takes an operator account.
-
-Hiding a tool doesn’t stop a call. [A reminder asks and a check compares](/guides/checks-over-reminders), so `set_flag` checks the role every time. A viewer who calls it anyway gets this.
-
-> Not allowed. This connection has the viewer role, which can read flags but not change them. Nothing was changed. Ask an operator to change it, or connect with an operator account.
-
-## Before you publish
-
-Send a real request through the MCP clients your users have, as an operator and as a viewer. Clients differ: one may look a flag up before it changes it, and another may call `set_flag` straight away.
-
-Then check eight questions.
-
-1. Is the tool list small, with one tool per job in users’ words?
-2. Does each description’s first sentence say when to use the tool?
-3. Does each thing have one name, and do the hints match what each tool does?
-4. Do lists have a limit and say how many they left out?
-5. When several records match, does the server change nothing and say how to choose?
-6. If a job stops halfway, does the answer say what ran and what is uncertain?
-7. If a change needs approval, is it a step the agent can’t complete by itself?
-8. Does a viewer see who can make the change, and does a direct call still fail?
+Measure the full tool list that each client sends to the model. Descriptions and schemas contribute to its size, so tool count alone gives an incomplete estimate.
 
 <aside class="ours">
 
-**A tool from Words With Agents.** [is-mcp-ok](https://ismcpok.dev) checks part of the first three questions: titles, hints, names and the size of your tool list.
+[is-mcp-ok](https://ismcpok.dev), a Words With Agents tool, checks names, titles and hints and estimates the size of the list. Replace the sample endpoint with a server you control.
 
 ```sh
 npx is-mcp-ok https://mcp.example.com/mcp
@@ -119,10 +75,8 @@ npx is-mcp-ok https://mcp.example.com/mcp
 
 </aside>
 
-The examples here use MCP. The same rules hold for any tool an agent calls.
-
 <details>
-<summary>Sources, checked December 2026</summary>
+<summary>Sources</summary>
 
 - MCP specification on [tools](https://modelcontextprotocol.io/specification/latest/server/tools).
 - Anthropic, [Writing tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents).
