@@ -1,4 +1,5 @@
 ---
+navigation.group: VII
 title: Skill packs
 description: Put one visible router skill in front of the files and hidden skills for an area, with rules, a UI example, hiding flags per harness, context limits, and a router test.
 ---
@@ -11,7 +12,7 @@ The second problem is cost. Every skill's description sits in the agent's prompt
 
 One way to solve both problems is a single router skill whose only job is to send the agent to the right skill or file in the pack. Only its short description is always in the prompt. The router's body lists the skills, and the agent reads it only when the pack is in use. You can describe each skill in detail there without paying for it in sessions that never touch the pack. This guide shows how to build and test a router.
 
-![Without a pack, 20 descriptions fill the prompt in every session. With a pack, only the router description does, and the rest loads on a UI request.](./skill-packs/context.svg)
+![Without a pack, 20 descriptions fill the prompt in every session. With a pack, only the router description does, and the rest loads on a UI request.](/guides/skill-packs/context.svg)
 
 ## The rules
 
@@ -45,7 +46,7 @@ Routing table in `ui/SKILL.md` to match what the user is doing and pick the file
 | Done | "does this look right", "review before I ship", "we launch Thursday" | Check |
 ```
 
-![A specific request goes from the ui router to one file. A vague request goes to several files.](./skill-packs/routing.svg)
+![A specific request goes from the ui router to one file. A vague request goes to several files.](/guides/skill-packs/routing.svg)
 
 Flags on a hidden sibling skill:
 
