@@ -1,24 +1,18 @@
-# website
+# Words With Agents
 
-The website of [Words With Agents](https://github.com/words-with-agents), coming to [wordswithagents.com](https://wordswithagents.com).
+[Words With Agents](https://wordswithagents.com) is an open manual for working with AI agents. This repository holds the [homepage drafts](content/landing/pages/homepage), [research](content/landing/research) and [examples](content/landing/proof/proof.md).
 
-Nothing is live yet. This repository holds the work behind the homepage so far: who it's for, what it says, and the drafts of its design.
+## Find a tool
 
-## What's here
-
-Everything lives in `content/landing/`.
-
-| Path | What it holds |
-|---|---|
-| `product.md`, `features.md` | What Words With Agents is and the tools it builds |
-| `manifesto-v24.md` | A snapshot of the manifesto |
-| `research/` | Who the page is for, with quotes from public posts and usage data |
-| `competitors.md`, `research/data/competitors-*.md` | How similar tools present themselves |
-| `proof/` | Real runs of vite-doctor and glosslint: outputs, fixtures and screenshots |
-| `story.md`, `seo-brief.md` | The page's argument and its search brief |
-| `brand.md`, `brand/` | Colors, type and the mark |
-| `pages/homepage/` | The brief, the copy (`prototype.md`), the wireframe, the design draft and the design picks |
-
-## Where it stands
-
-The homepage has its copy, wireframe and brand. The design is in progress: the nav and hero are picked, and the other sections are next.
+| I want to | Tool |
+| --- | --- |
+| Find unused skills and measure their context cost | [loadsheet](https://github.com/words-with-agents/loadsheet) |
+| Sync skills and hooks across agents and machines | [fleetrc](https://github.com/words-with-agents/fleetrc) |
+| Check how clients handle your MCP tools | [is-mcp-ok](https://github.com/words-with-agents/is-mcp-ok) |
+| Catch framework bugs in Nuxt, Vue and Vite | [vite-doctor](https://github.com/words-with-agents/vite-doctor) |
+| Check product terms against a shared glossary | [glosslint](https://github.com/words-with-agents/glosslint) |
+| Queue builds and tests across machines | [fleetjobs](https://github.com/words-with-agents/fleetjobs) |
+| See what deleting a folder would free, without deleting it | [whatfrees](https://github.com/words-with-agents/whatfrees) |
+| Adapt CLI output for people, agents and CI | [readerly](https://github.com/words-with-agents/readerly) |
+| Write agent configuration files from your own app | [skillrc](https://github.com/words-with-agents/skillrc) |
+| Run a command across hosts over SSH or Tailscale | [fleethosts](https://github.com/words-with-agents/fleethosts) |
