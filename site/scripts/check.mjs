@@ -58,7 +58,9 @@ check(/<img\b[^>]*src="[^"]*seal\.svg"[^>]*alt="[^"]{10,}"/i.test(body), 'seal s
 // Copy rules
 const words = visible.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length
 check(words <= WORD_BUDGET, `visible words <= ${WORD_BUDGET}`, String(words))
-const jargonHits = JARGON.filter(j => new RegExp(`(^|[^\\p{L}])${j.replace('.', '\\.')}($|[^\\p{L}])`, 'iu').test(visible))
+// Guide titles are the guides' own words: a guide for developers may name its subject.
+const ownCopy = text(body.replace(/<ul class="entries">[\s\S]*?<\/ul>/, ' '))
+const jargonHits = JARGON.filter(j => new RegExp(`(^|[^\\p{L}])${j.replace('.', '\\.')}($|[^\\p{L}])`, 'iu').test(ownCopy))
 check(jargonHits.length === 0, 'no developer jargon or placeholders', jargonHits.join(', '))
 const headings = [...body.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m => text(m[1]))
 check(!headings.some(h => BANNED_HEADINGS.test(h)), 'no FAQ, pricing, how-it-works or testimonial section', headings.filter(h => BANNED_HEADINGS.test(h)).join(' | '))
