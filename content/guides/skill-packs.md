@@ -1,39 +1,32 @@
 ---
 title: Skill packs
-description: One visible router skill per area and the files or hidden skills behind it, with rules, a UI example, per-harness hiding flags, and the router test.
+description: Put one visible router skill in front of the files and hidden skills for an area, with rules, a UI example, hiding flags per harness, context limits, and a router test.
 ---
 
-A skill pack is one visible router skill per area plus the knowledge behind it. That knowledge can be plain reference files, tables, checklists, or hidden skills. Every visible skill loads its name and description into the prompt on every session. When several skills in one area, such as UI or SEO, answer to the same words, they compete for invocation and bloat the listing. A pack puts one router in the listing and moves the rest behind file paths, so the agent reads only the file that matches the task.
+A skill pack is a set of skills for one area of work, such as UI, SEO, or a team's own process. You keep and use those skills together so the agent has everything that area needs. A pack can be a workflow, a reference, or both.
+
+The first problem is memory. Nobody memorizes every skill in a pack. Once a pack has 10 or 20 skills, you cannot keep in mind which one does what.
+
+The second problem is cost. Every skill's description sits in the agent's prompt in every session, and similar descriptions compete.
+
+One way to solve both problems is a single router skill whose only job is to send the agent to the right skill or file in the pack. Only its short description is always in the prompt. The router's body lists the skills, and the agent reads it only when the pack is in use. You can describe each skill in detail there without paying for it in sessions that never touch the pack. This guide shows how to build and test a router.
+
+![Without a pack, 20 descriptions fill the prompt in every session. With a pack, only the router description does, and the rest loads on a UI request.](./skill-packs/context.svg)
 
 ## The rules
 
-1. **One visible router per area.** Name it after the work, such as `ui` or `seo`, not `ask-x` or `using-x`. Put the area's triggers in its description, because the agent never sees the hidden files.
-2. **Put your own docs inside the router folder, and keep adopted skills in their own hidden folders beside it.** A pack holds two kinds of content, and each needs a different place:
+1. **One visible router per area.** Name it after the area, such as `ui` or `seo`, and leave no second visible skill competing for its triggers. Put every trigger in the pack into its description.
+2. **Keep one level of pointers.** Link straight from the router to every file, one level only. Write a firm line for each link, such as "ALWAYS read `references/typography.md` before you set type."
+3. **Route by step or by topic.** A workflow pack sends the agent to the first unfinished step, and a reference pack routes by topic with no order. A pack can be both.
+4. **Load as much as the request needs.** A specific request loads its one file. A vague one, such as "Improve this UI, something feels off", loads several.
+5. **Read targets by file path.** Point to `references/<file>.md` or `../<skill>/SKILL.md` by path, because the Skill tool cannot call hidden skills.
+6. **List every file and test the router.** Include every file in the router so the agent can reach it. Run the router test below before keeping the pack.
 
-   ```text
-   skills/
-   ├── ui/                          router, the only visible skill
-   │   ├── SKILL.md
-   │   └── references/
-   │       └── onmax-me-design.md   our own doc, a plain file
-   └── emil-typography/            adopted skill, hidden
-       ├── SKILL.md
-       └── SOURCE.md
-   ```
+## Example: a `ui` pack
 
-   - **Your own doc is a plain file under `references/`.** It has no `SKILL.md`, so no harness lists it as a skill and there is nothing to hide. The same file works in every harness, and the router reads it by path.
-   - **An adopted skill keeps its own folder, hidden.** It is a full skill, so every harness lists it next to the router unless you hide it, and the agent could pick it directly and skip the router. Keeping the folder whole, instead of pasting its text into `references/`, lets you diff it against upstream and pull in updates. Rule 6 covers `SOURCE.md`.
-3. **Route from evidence, not guesses.** A workflow pack checks a step, file, and done-when table against files on disk, so the first unfinished step sets the phase. A reference or rule pack routes by phase of the work, then by topic such as type, color, or motion, with an overlaps table for pairs the agent confuses.
-4. **Let the request override state, and cap each pass.** "Make it work on phones" jumps to the mobile file even when an earlier step is unfinished, while "continue" runs the current phase. Load one file, or two in sequence at most, then stop. Loading four rule sets at once dilutes all of them.
-5. **Read targets by file path.** The router reads `references/<file>.md` or `../<skill>/SKILL.md` directly, and relative paths inside a file resolve from that file's folder. Replace any "run skill X" cross-reference with a file link, because the Skill tool cannot call hidden skills.
-6. **Keep adopted files on disk.** Copy third-party skills or docs into your repo and trim them to what you use instead of fetching them at runtime. Give each adopted folder a `SOURCE.md` with its upstream URL, pinned commit, and local edits.
-7. **List every file and pass the router test.** Any file missing from the router is unreachable, and a missed router trigger hides the whole area with no warning. Run the test below before keeping the pack.
+This `ui` pack is laid out like [ibelick/ui-skills](https://github.com/ibelick/ui-skills) (MIT). Its router in `ui/SKILL.md` points to plain files such as `references/design-system.md` and to hidden sibling skills.
 
-## Example: the `ui` pack
-
-Our `ui` pack adapts the UI skill layout from [ibelick/ui-skills](https://github.com/ibelick/ui-skills), licensed under MIT, to these rules. The router is in `ui/SKILL.md`, with display metadata in `ui/agents/openai.yaml`. It routes to both a plain reference doc in `ui/references/onmax-me-design.md` and hidden sibling `emil-*` skill folders.
-
-Its frontmatter lists the area's triggers, trimmed here for brevity:
+Router frontmatter in `ui/SKILL.md`:
 
 ```yaml
 ---
@@ -42,80 +35,63 @@ description: "Use for UI work: screens, components, forms, typography, color, su
 ---
 ```
 
-The router tells the agent to pick one skill, or two at most, and read `../<folder>/SKILL.md` by file path. Three rows from its phase table narrow the group:
+Routing table in `ui/SKILL.md` to match what the user is doing and pick the files to read:
 
 ```md
-| Phase | The user says | Group |
+| Situation | The user says | Group |
 | --- | --- | --- |
 | Foundation | "build this screen", "lay this out" | Start here |
 | Works, feels off | "make it feel finished", "this is janky", "broken on mobile" | Refine |
 | Done | "does this look right", "review before I ship", "we launch Thursday" | Check |
 ```
 
-Two rows from its overlaps table settle pairs the agent confuses:
+![A specific request goes from the ui router to one file. A vague request goes to several files.](./skill-packs/routing.svg)
 
-```md
-| Torn between | Ask | Then |
-| --- | --- | --- |
-| ui-polish / ui-review | Fixed, or told what's wrong? | Fixed → polish. Told → review. |
-| animations / performance | Looks wrong, or drops frames? | Looks wrong → animations. Drops frames → performance. |
-```
-
-The router also defines a stacking order for multi-step passes and a "When nothing fits" rule so the agent answers backend or database questions normally instead of forcing UI rules onto them.
-
-Each hidden sibling skill sets three flags across two files, as in `emil-typography`:
+Flags on a hidden sibling skill:
 
 ```yaml
-# emil-typography/SKILL.md frontmatter
+# ui-typography/SKILL.md frontmatter
 disable-model-invocation: true
 user-invocable: false
 
-# emil-typography/agents/openai.yaml
+# ui-typography/agents/openai.yaml
 policy:
   allow_implicit_invocation: false
 ```
 
-## The anti-pattern: a remote catalog router
+## How to hide a skill in each harness
 
-A skill that queries an external catalog on every request, downloads several files on the fly, and applies them all at once is not a skill pack. Because nothing lives on disk, you cannot read, trim, pin, or test what it loads. Relative links inside downloaded files break, and the same prompt can follow different rules on different days.
-
-Use external catalogs to pick skills to copy into your repo under rule 6, then remove the catalog skill so it does not compete with your pack.
-
-## When not to make a pack
-
-- Keep standalone skills with their own trigger words flat, such as a 2FA handoff or a check before posting on external repositories.
-- Build a pack when several skills or reference files compete for the same words, or when a job has ordered steps.
-- Do not leave a second visible skill competing for the same triggers as the pack. Merge it or give it distinct trigger words.
-- Stop at one level. Do not build a router of routers.
-
-## Hiding a skill, per harness
-
-Plain files inside the router folder need no flags. For sibling skill folders, the open Agent Skills spec at agentskills.io defines no hiding field, so each harness uses its own.
+Plain files inside the router folder need no flags. Sibling skill folders do, because the [Agent Skills spec](https://agentskills.io/specification) defines no hiding field and each harness uses its own.
 
 | Harness | Flag or file | Effect |
 | --- | --- | --- |
 | Any harness | Plain file, not a skill folder | Never listed anywhere. |
 | Claude Code | `disable-model-invocation: true` in `SKILL.md` | Description leaves the context and the Skill tool cannot invoke it. Reading by path still works. |
 | Claude Code | `user-invocable: false` in `SKILL.md` | Also removed from the `/` menu. |
-| Codex | `policy: allow_implicit_invocation: false` in `agents/openai.yaml` | Absent from the prompt listing; typing `$name` still runs it. Codex ignores `disable-model-invocation: true`. |
+| Codex | `policy: allow_implicit_invocation: false` in `agents/openai.yaml` | Absent from the prompt listing, though typing `$name` still runs it. Codex ignores `disable-model-invocation: true`. |
 | Grok | `disable-model-invocation: true`, `user-invocable: false` in `SKILL.md` | Documented to block model invocation and remove the skill from the slash menu. |
 | Antigravity | `disable-model-invocation: true` in `SKILL.md` | Used by bundled skills, though undocumented. Verify before relying on it. |
 
-Set both the `SKILL.md` frontmatter flags and `agents/openai.yaml` on every hidden skill. Each harness ignores the fields it does not know. Harness behavior changes across releases, so verify hiding yourself. Put a unique token in one hidden skill's description, start a fresh session, and check the session log to confirm the token does not appear in the listing.
+Set both the `SKILL.md` flags and `agents/openai.yaml` on every hidden skill, since each harness ignores unknown fields. See the [Claude Code](https://code.claude.com/docs/en/skills) and [Codex](https://learn.chatgpt.com/docs/build-skills) docs for details.
 
-Read the [Claude Code](https://code.claude.com/docs/en/skills) and [Codex](https://learn.chatgpt.com/docs/build-skills) docs.
+## Limits
 
-## The risk and the router test
+These numbers are as of December 2026. The exact budgets will change, while the principle stays.
 
-One description covers the whole area. If it fails to fire, every file behind it becomes unreachable with no warning. A pack cuts prompt size, not routing errors. Because the router description grows as it absorbs triggers, measure both.
+- **[Agent Skills spec](https://agentskills.io/specification).** `name` allows up to 64 characters and `description` up to 1,024. Startup loads every skill's name and description, about 100 tokens each. The body loads only when the agent uses the skill.
+- **[Claude Code](https://code.claude.com/docs/en/skills).** The skill listing gets 1% of the model's context window, which `skillListingBudgetFraction` can raise. When it overflows, every skill name stays, while Claude Code drops descriptions starting with the skills you use least. Each description plus `when_to_use` cuts off at 1,536 characters.
+- **[Codex](https://learn.chatgpt.com/docs/build-skills).** The listing uses at most 2% of the context window, or 8,000 characters when the window is unknown, and `skills.max_context_tokens` can raise it up to 10,000 tokens. Over budget, Codex shortens descriptions first and may leave whole skills out of the initial list with a warning. In [a real report](https://github.com/openai/codex/issues/24299), 119 skills at about 232 characters each left 103 descriptions truncated.
+- **Tools in general.** [Anthropic's tool search docs](https://code.claude.com/docs/en/agent-sdk/tool-search) say selection accuracy degrades when more than 30 to 50 tools load at once.
+- **Our measurement.** In a December 2026 Claude Code test of a `ui` router in front of 19 hidden skills, across 10 should-fire and 3 should-not prompts, a flat list of all skills reached the right one 10/10. The router reached 9/10 with 0/3 false fires when its description listed every child, 8/10 with the children's trigger words, and 5/10 with a one-line description. In Codex, the router fired and opened the right child.
+- **What that means.** A router does not beat a flat list on accuracy when the list fits. It wins once the list no longer fits, or once you cannot keep the skills in mind, and only when its description carries the children's triggers.
 
-The router test:
+## Test the router
 
-- Take ten real past prompts for the area and three that should not fire it.
-- Run those prompts against your flat list first for a baseline.
-- Put a unique token in one hidden skill's description, then run each prompt against the pack in a fresh session with your real skill list on every harness you use.
-- Record the first file the agent reads and search the session log for the token.
-- Repeat the run once, because a single run can flip a prompt.
-- Pass: at least 9 of 10 reach the right file, 0 of 3 fire falsely, and no hidden name, description, or token appears in the listing.
+One description covers the whole area, so if it does not fire, the agent never reaches any file behind it.
 
-To run it headless in Claude Code, `claude -p` with `--output-format stream-json --verbose` and `--tools "Skill,Read"` prints each tool call, and the session log lives under `~/.claude/projects/`. In Codex, `codex exec --json` prints each command, and the log lives under `~/.codex/sessions/`.
+1. Pick ten real past prompts that should trigger the pack and three that should not.
+2. Put a unique token in one hidden skill's description, then run each prompt in a fresh session with your full skill list.
+3. Check the first file the agent reads and search the session log for the token.
+4. Repeat once, since a single run can flip a prompt.
+
+A pack passes when at least 9 of 10 prompts read the right file, 0 of 3 fire falsely, and the unique token never appears in the listing. To run this headless, use `claude -p --output-format stream-json --verbose --tools "Skill,Read"` with logs under `~/.claude/projects/`, or `codex exec --json` with logs under `~/.codex/sessions/`.
