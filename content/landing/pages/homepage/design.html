@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CLAUDE.md ignored? Move fixes to tools | Words With Agents</title>
   <meta name="description" content="CLAUDE.md ignored again? Words With Agents is an open-source GitHub org that moves repeating rules out of AGENTS.md into shared tools and project checks." />
+  <link rel="icon" type="image/svg+xml" href="../../brand/wwa-mark.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -116,9 +117,10 @@ body.lp {
 }
 
 /* ===== hero ===== */
-/* Text only: the AGENTS.md below it, in Problem, is the page's one visual of the file. */
+/* The seal, then text: the AGENTS.md below it, in Problem, is the page's one visual of the file. */
 .lp main > section#hero { padding: 72px 0 56px; }
 .lp .hero-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--wwa-space-lg); }
+.lp .hero-seal { display: block; width: 200px; height: 200px; }
 .lp .hero-top h1 { max-width: 880px; text-wrap: balance; }
 .lp .hero-side { display: flex; flex-direction: column; align-items: center; }
 .lp .hero-side .lede { max-width: 560px; margin-inline: auto; }
@@ -127,6 +129,7 @@ body.lp {
 @media (max-width: 880px) {
   .lp main > section#hero { padding: 40px 0 8px; }
   .lp .hero-top { gap: var(--wwa-space-md); }
+  .lp .hero-seal { width: 136px; height: 136px; }
 }
 
 /* ===== problem and solution: one sticky AGENTS.md ===== */
@@ -293,13 +296,7 @@ body.lp {
   <header id="nav">
     <div class="container nav">
       <a class="lockup" href="#">
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <rect x="4" y="0" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
-          <rect x="0" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
-          <rect x="14" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/>
-          <rect x="4" y="14" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/>
-          <rect x="4" y="4" width="8" height="8" rx="0.5" fill="var(--wwa-accent)"/>
-        </svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.75" fill="none" stroke="var(--wwa-ink)" stroke-width="2.5"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="var(--wwa-ink)" stroke-width="1.5"/><path d="M22 22L26.4 26.4M10 22L5.6 26.4M10 10L5.6 5.6M22 10L26.4 5.6" fill="none" stroke="var(--wwa-ink)" stroke-width="1.5"/><path d="M24.5 13.9L26.6 16L24.5 18.1L22.4 16ZM16 22.4L18.1 24.5L16 26.6L13.9 24.5ZM7.5 13.9L9.6 16L7.5 18.1L5.4 16ZM16 5.4L18.1 7.5L16 9.6L13.9 7.5Z" fill="var(--wwa-ink)"/><circle cx="16" cy="16" r="3.5" fill="var(--wwa-accent)"/></svg>
         Words With Agents
       </a>
       <nav class="nav-links" aria-label="Main"><a href="#principles">Principles</a><a href="#features">Tools</a><a href="#who-builds-this">Who we are</a></nav>
@@ -310,6 +307,7 @@ body.lp {
     <section id="hero" data-flow="center" data-bg="background">
       <div class="container">
         <div class="hero-top">
+          <img class="hero-seal" src="../../brand/wwa-seal.svg" width="200" height="200" alt="The Words With Agents seal: a Llull wheel of MENS, REGVLAE, OPVS and INSTRVMENTA in a laurel, ringed by VERBA CVM AGENTIBVS, MMXXVI" />
           <h1>Open-source tools so your coding agent needs fewer rules.</h1>
           <div class="hero-side">
             <p class="lede">Words With Agents is a GitHub org that moves repeating fixes from rules files into shared tools.</p>
