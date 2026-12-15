@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Geist, system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Without a pack, 20 skill descriptions fill the prompt in every session. With a pack, only the router description does, and the rest loads on a UI request.</title>
+<rect width="760" height="420" rx="12" fill="#fbfbfa"/>
+<text x="24" y="44" font-size="20" font-weight="600" fill="#1c1c1a">20 separate skills</text>
+<text x="24" y="72" font-size="13" fill="#6b6b66">In the prompt, every session</text>
+<rect x="24" y="84" width="318" height="140" rx="8" fill="#f3f3f1" stroke="#e4e4e0"/>
+<rect x="32" y="98" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="94" y="98" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="156" y="98" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="218" y="98" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="280" y="98" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="32" y="128" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="94" y="128" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="156" y="128" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="218" y="128" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="280" y="128" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="32" y="158" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="94" y="158" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="156" y="158" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="218" y="158" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="280" y="158" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="32" y="188" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="94" y="188" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="156" y="188" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="218" y="188" width="54" height="22" rx="4" fill="#1853c6"/>
+<rect x="280" y="188" width="54" height="22" rx="4" fill="#1853c6"/>
+<text x="24" y="252" font-size="15" fill="#1c1c1a"><tspan font-weight="600">20</tspan> descriptions, always loaded</text>
+<text x="418" y="44" font-size="20" font-weight="600" fill="#1c1c1a">One skill pack</text>
+<text x="418" y="72" font-size="13" fill="#6b6b66">In the prompt, every session</text>
+<rect x="418" y="84" width="318" height="140" rx="8" fill="#f3f3f1" stroke="#e4e4e0"/>
+<rect x="426" y="98" width="116" height="22" rx="4" fill="#1853c6"/>
+<text x="484" y="113.5" font-size="13" font-weight="600" fill="#fbfbfa" text-anchor="middle">ui</text>
+<text x="418" y="252" font-size="15" fill="#1c1c1a"><tspan font-weight="600">1</tspan> description, always loaded</text>
+<path d="M453 262 V 290" stroke="#1853c6" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+<path d="M447 284 L453 293 L459 284" stroke="#1853c6" stroke-width="2" fill="none"/>
+<text x="467" y="282" font-size="13" fill="#6b6b66">on a UI request</text>
+<rect x="418" y="300" width="318" height="88" rx="8" fill="none" stroke="#1853c6" stroke-dasharray="5 4"/>
+<path d="M434 308 h28 l10 10 v38 h-38 z" fill="#fff" stroke="#1853c6" stroke-width="1.8"/>
+<line x1="441" y1="326" x2="464" y2="326" stroke="#1853c6" stroke-width="2"/>
+<line x1="441" y1="334" x2="464" y2="334" stroke="#1853c6" stroke-width="2"/>
+<line x1="441" y1="342" x2="464" y2="342" stroke="#1853c6" stroke-width="2"/>
+<text x="453" y="372" font-size="11" fill="#6b6b66" text-anchor="middle">router</text>
+<path d="M508 308 h28 l10 10 v38 h-38 z" fill="#fff" stroke="#6b6b66" stroke-width="1.3"/>
+<line x1="515" y1="326" x2="538" y2="326" stroke="#e4e4e0" stroke-width="2"/>
+<line x1="515" y1="334" x2="538" y2="334" stroke="#e4e4e0" stroke-width="2"/>
+<line x1="515" y1="342" x2="538" y2="342" stroke="#e4e4e0" stroke-width="2"/>
+<text x="527" y="372" font-size="11" fill="#6b6b66" text-anchor="middle">type</text>
+<path d="M564 308 h28 l10 10 v38 h-38 z" fill="#fff" stroke="#6b6b66" stroke-width="1.3"/>
+<line x1="571" y1="326" x2="594" y2="326" stroke="#e4e4e0" stroke-width="2"/>
+<line x1="571" y1="334" x2="594" y2="334" stroke="#e4e4e0" stroke-width="2"/>
+<line x1="571" y1="342" x2="594" y2="342" stroke="#e4e4e0" stroke-width="2"/>
+<text x="583" y="372" font-size="11" fill="#6b6b66" text-anchor="middle">color</text>
+<path d="M620 308 h28 l10 10 v38 h-38 z" fill="#fff" stroke="#6b6b66" stroke-width="1.3"/>
+<line x1="627" y1="326" x2="650" y2="326" stroke="#e4e4e0" stroke-width="2"/>
+<line x1="627" y1="334" x2="650" y2="334" stroke="#e4e4e0" stroke-width="2"/>
+<line x1="627" y1="342" x2="650" y2="342" stroke="#e4e4e0" stroke-width="2"/>
+<text x="639" y="372" font-size="11" fill="#6b6b66" text-anchor="middle">spacing</text>
+<path d="M676 308 h28 l10 10 v38 h-38 z" fill="#fff" stroke="#6b6b66" stroke-width="1.3"/>
+<line x1="683" y1="326" x2="706" y2="326" stroke="#e4e4e0" stroke-width="2"/>
+<line x1="683" y1="334" x2="706" y2="334" stroke="#e4e4e0" stroke-width="2"/>
+<line x1="683" y1="342" x2="706" y2="342" stroke="#e4e4e0" stroke-width="2"/>
+<text x="695" y="372" font-size="11" fill="#6b6b66" text-anchor="middle">motion</text>
+<text x="418" y="408" font-size="13" fill="#6b6b66">Loaded only when needed</text>
+</svg>

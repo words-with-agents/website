@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Solution · D one file</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    color-scheme: light;
+    --prototype-font: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --prototype-font-mono: "Geist Mono", ui-monospace, monospace;
+    --prototype-bg: var(--wwa-bg); --prototype-surface: var(--wwa-surface); --prototype-fg: var(--wwa-ink); --prototype-muted: var(--wwa-muted);
+    --prototype-line: var(--wwa-line); --prototype-accent: var(--wwa-accent);
+    --prototype-radius: 12px; --prototype-pad: 0;
+  }
+  body > [data-variant] {
+    box-sizing: border-box; padding: var(--prototype-pad); margin: 0;
+    background: var(--prototype-bg); color: var(--prototype-fg);
+    font: 16px/1.5 var(--prototype-font); font-synthesis: none;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  body > [data-variant] * { box-sizing: border-box; }
+  /* data-height items scroll inside; the sticky file sticks to this scroll container */
+  #v-solution-d-desktop { width: 1440px; height: 900px; overflow-y: auto; }
+  #v-solution-d-phone { width: 390px; height: 844px; overflow-y: auto; }
+</style>
+<style>
+/* ===== Brand: the :root block of the CSS starter in content/landing/brand.md ===== */
+:root {
+  --wwa-bg: oklch(0.988 0.001 106);
+  --wwa-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .28 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --wwa-surface: oklch(1 0 0);
+  --wwa-sunk: oklch(0.964 0.003 106);
+  --wwa-ink: oklch(0.226 0.004 107);
+  --wwa-muted: oklch(0.526 0.008 107);
+  --wwa-line: oklch(0.918 0.005 107);
+  --wwa-accent: oklch(0.48 0.19 262);
+  --wwa-on-accent: var(--wwa-bg);
+  --wwa-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --wwa-mono: "Geist Mono", ui-monospace, monospace;
+  --wwa-radius-sm: 4px;
+  --wwa-radius-md: 8px;
+  --wwa-radius-lg: 12px;
+  --wwa-space-xs: 4px;
+  --wwa-space-sm: 8px;
+  --wwa-space-md: 16px;
+  --wwa-space-lg: 24px;
+  --wwa-space-xl: 48px;
+  --wwa-space-section: 96px;
+}
+
+/* ===== Base of design.html (media queries become container queries on .d-root) ===== */
+.lp, .lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
+.lp { background: var(--wwa-bg) var(--wwa-paper); color: var(--wwa-ink); font: 400 16px/1.5 var(--wwa-sans); -webkit-font-smoothing: antialiased; }
+.lp h1, .lp h2, .lp h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; color: var(--wwa-ink); }
+.lp h1 { font-size: 56px; line-height: 1.05; }
+.lp h2 { font-size: 40px; line-height: 1.1; }
+.lp h3 { font-size: 20px; line-height: 1.3; }
+.lp p { margin: 0; }
+.lp figure { margin: 0; }
+.lp code { font-family: var(--wwa-mono); font-variant-numeric: tabular-nums; }
+.lp a { color: var(--wwa-accent); }
+.lp :focus-visible { outline: 2px solid var(--wwa-accent); outline-offset: 2px; }
+.lp .lede { font-size: 19px; line-height: 1.5; color: var(--wwa-muted); max-width: 640px; }
+.lp .btn { display: inline-block; padding: 12px 20px; border-radius: var(--wwa-radius-md); font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+.lp .btn-main { background-color: var(--wwa-accent); color: var(--wwa-on-accent); }
+.lp .btn-main:hover { background-color: oklch(0.42 0.19 262); }
+.lp .btn-secondary { background-color: var(--wwa-bg); color: var(--wwa-ink); border-color: var(--wwa-line); }
+.lp .btn-secondary:hover { background-color: var(--wwa-sunk); }
+.lp .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: var(--wwa-space-lg); }
+.lp .badge { display: inline-block; white-space: nowrap; padding: 0 8px; background-color: var(--wwa-sunk); color: var(--wwa-ink); border-radius: var(--wwa-radius-sm); font: 500 12px/1.7 var(--wwa-mono); }
+.lp .frame { background-color: var(--wwa-surface); border: 1px solid var(--wwa-line); border-radius: var(--wwa-radius-lg); overflow: hidden; }
+.lp .frame-tab { padding: 8px 20px; background-color: var(--wwa-sunk); border-bottom: 1px solid var(--wwa-line); color: var(--wwa-ink); font: 500 14px/1.5 var(--wwa-mono); }
+.lp .ok { color: var(--wwa-accent); font-weight: 600; }
+.lp del { color: var(--wwa-muted); text-decoration-thickness: 1px; }
+.lp .muted { color: var(--wwa-muted); }
+
+/* ===== Solution · D one file ===== */
+.d-root { container: d / inline-size; }
+.lp .d-wrap { max-width: 1344px; margin: 0 auto; padding: 0 48px; }
+
+/* nav, as in design.html */
+.lp .d-nav { border-bottom: 1px solid var(--wwa-line); }
+.lp .d-navin { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 16px; padding-bottom: 16px; }
+.lp .lockup { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; letter-spacing: -0.02em; color: var(--wwa-ink); text-decoration: none; white-space: nowrap; }
+.lp .lockup svg { width: 20px; height: 20px; display: block; }
+.lp .nav-links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
+.lp .nav-links a { color: var(--wwa-muted); text-decoration: none; }
+.lp .nav-links a:hover { color: var(--wwa-ink); }
+
+/* text of the steps */
+.lp .d-text code { padding: 1px 6px; background-color: var(--wwa-sunk); border: 1px solid var(--wwa-line); border-radius: var(--wwa-radius-sm); color: var(--wwa-ink); font-size: 0.85em; }
+.lp .d-text .lede { margin-top: var(--wwa-space-lg); max-width: 520px; }
+.lp .d-hero .lede { max-width: 480px; }
+.lp .d-kind { font: 500 13px/1.5 var(--wwa-mono); color: var(--wwa-muted); }
+.lp .d-name { margin-top: 6px; font: 600 24px/1.3 var(--wwa-mono); letter-spacing: -0.01em; }
+.lp .d-name code { padding: 0; background: none; border: 0; font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.lp .d-line { margin-top: 14px; max-width: 440px; font-size: 17px; line-height: 1.55; color: var(--wwa-muted); }
+
+/* the file panel */
+.lp .d-place, .lp .d-snap { width: 100%; min-width: 0; }
+.lp .d-snap { display: flex; flex-direction: column; gap: 12px; }
+.lp .d-tab { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.lp .d-count { font-variant-numeric: tabular-nums; color: var(--wwa-muted); }
+.lp .d-count b { color: var(--wwa-ink); font-weight: 600; }
+.lp .d-delta { margin-left: 8px; color: var(--wwa-ink); }
+.lp .d-lines { padding: 10px 0; font: 500 13px/1.65 var(--wwa-mono); }
+.lp .d-row { display: grid; grid-template-columns: 20px 32px 1fr auto; gap: 0 12px; padding: 0 20px 0 0; align-items: baseline; }
+.lp .d-row .ln { text-align: right; color: var(--wwa-muted); font-variant-numeric: tabular-nums; }
+.lp .d-row .tx { white-space: pre-wrap; min-width: 0; }
+.lp .d-row.is-new { background-color: var(--wwa-sunk); }
+.lp .d-row .pm { padding-left: 12px; color: var(--wwa-ink); }
+.lp .d-fold .tx { color: var(--wwa-muted); }
+.lp .d-row.is-skip { background-color: var(--wwa-sunk); border-left: 3px solid var(--wwa-ink); margin-left: -3px; font-weight: 600; }
+.lp .d-row.is-del .ln { text-decoration: line-through; text-decoration-thickness: 1px; }
+.lp .tag { font: 500 12px/1.6 var(--wwa-mono); color: var(--wwa-muted); white-space: nowrap; }
+.lp .tag-ink { padding: 0 6px; border: 1px solid var(--wwa-ink); border-radius: var(--wwa-radius-sm); color: var(--wwa-ink); }
+.lp .ph-only { display: none; }
+
+/* commits under the file, the rows of Problem B made compact */
+.lp .d-commit { display: grid; grid-template-columns: 16px 1fr auto auto; gap: 2px 12px; align-items: center; padding: 7px 20px; border-bottom: 1px solid var(--wwa-line); font: 500 12px/1.5 var(--wwa-mono); }
+.lp .d-commit:last-child { border-bottom: 0; }
+.lp .d-commit .av { width: 16px; height: 16px; border-radius: var(--wwa-radius-sm); background-color: var(--wwa-sunk); border: 1px solid var(--wwa-line); }
+.lp .d-commit.is-agent .av { background-color: var(--wwa-ink); border-color: var(--wwa-ink); }
+.lp .d-commit .msg { font: 600 14px/1.5 var(--wwa-sans); color: var(--wwa-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp .d-commit .meta { color: var(--wwa-muted); white-space: nowrap; }
+.lp .d-commit .hash { color: var(--wwa-ink); }
+.lp .d-commit .stat { min-width: 6ch; text-align: right; color: var(--wwa-ink); font-variant-numeric: tabular-nums; }
+.lp .d-files { grid-column: 2 / -1; margin-top: 6px; border: 1px solid var(--wwa-ink); border-radius: var(--wwa-radius-md); overflow: hidden; }
+.lp .d-filerow { display: grid; grid-template-columns: 2ch 1fr auto; gap: 8px; padding: 3px 12px; border-top: 1px solid var(--wwa-line); }
+.lp .d-filerow:first-child { border-top: 0; }
+.lp .d-filerow.hit { background-color: var(--wwa-sunk); font-weight: 600; }
+
+/* tool output under the file */
+.lp .d-term { padding: 14px 20px; font: 500 13px/1.65 var(--wwa-mono); }
+.lp .d-term .t { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lp .d-term .hit { font-weight: 600; }
+.lp .d-fix { border-top: 1px solid var(--wwa-line); background-color: var(--wwa-bg); }
+.lp .d-fix .ok { width: 16px; text-align: center; }
+
+/* ---- layout without the sticky panel: each step is its text beside its own snapshot (no JS, or JS before it runs) ---- */
+.lp .d-step { display: grid; grid-template-columns: 500px 1fr; column-gap: 72px; row-gap: 24px; align-items: start; padding: 96px 0; border-top: 1px solid var(--wwa-line); }
+.lp .d-hero { border-top: 0; }
+.lp .d-step > .d-text { grid-column: 1; }
+.lp .d-step > .d-place, .lp .d-step > .d-mark { grid-column: 2; }
+.lp .d-problem > .d-text { grid-row: 1 / span 4; position: sticky; top: 32px; }
+.lp .d-stage { display: none; }
+
+/* ---- live: one sticky file, its state set by the scroll position (JS adds .is-live at 880px and up) ---- */
+@container d (min-width: 880px) {
+  .lp.is-live .d-flow, .is-live .d-flow { display: grid; grid-template-columns: 500px 1fr; column-gap: 72px; align-items: start; }
+  .is-live .d-stage { display: block; position: sticky; top: 24px; padding-top: 24px; }
+  .is-live .d-stage .d-snap[hidden] { display: none; }
+  .is-live .d-place { display: none; }
+  .is-live .d-step { display: block; padding: 0; border-top: 0; min-height: 640px; }
+  .is-live .d-hero { padding-top: 72px; min-height: 820px; }
+  .is-live .d-problem { display: grid; grid-template-columns: 1fr; }
+  .is-live .d-problem > .d-text { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 200px; align-self: start; }
+  .is-live .d-mark { grid-column: 1; min-height: 520px; }
+  .is-live .d-sol { padding-top: 160px; }
+  .is-live .d-sol .d-text, .is-live .d-tool .d-text { padding-top: 24px; }
+  .is-live .d-tool:last-child { min-height: 900px; }
+}
+
+/* ---- phone: no sticky; each step is a compact snapshot of the same file, then its text ---- */
+@container d (max-width: 879px) {
+  .lp .d-wrap { padding: 0 16px; }
+  .lp .nav-links { display: none; }
+  .lp .d-navin { padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+  .lp .d-navin .btn-main { padding: 12px; }
+  .lp h1 { font-size: 40px; }
+  .lp h2 { font-size: 30px; }
+  .lp .d-text .lede { font-size: 17px; margin-top: var(--wwa-space-md); }
+  .lp .d-step { display: flex; flex-direction: column; gap: 20px; padding: 48px 0; }
+  .lp .d-hero { padding-top: 40px; }
+  .lp .d-problem > .d-text { position: static; }
+  .lp .d-tool > .d-place { order: -1; }
+  .lp .d-name { font-size: 20px; }
+  .lp .d-name code { font-size: 14px; }
+  .lp .d-line { font-size: 16px; }
+  .lp .old { display: none; }
+  .lp .ph-only { display: grid; }
+  .lp .frame-tab { padding: 8px 12px; font-size: 13px; }
+  .lp .d-lines, .lp .d-term { font-size: 12px; }
+  .lp .d-lines { padding: 6px 0; }
+  .lp .d-row { grid-template-columns: 12px 26px 1fr auto; gap: 0 8px; padding-right: 12px; }
+  .lp .d-row .pm { padding-left: 6px; }
+  .lp .d-row.d-fold.ph-only .tx { color: var(--wwa-muted); }
+  .lp .d-term { padding: 10px 12px; }
+  .lp .d-commit { grid-template-columns: 16px 1fr auto; padding: 7px 12px; }
+  .lp .d-commit .msg { font-size: 13px; white-space: normal; }
+  .lp .d-commit .meta { grid-column: 2; grid-row: 2; font-size: 11.5px; }
+  .lp .d-commit .stat { grid-column: 3; grid-row: 1; }
+  .lp .d-files { margin-top: 4px; }
+  .lp .d-filerow { padding: 3px 8px; }
+}
+
+/* ---- hero variants ---- */
+.lp .d-solo { padding-top: 72px; padding-bottom: 56px; }
+.lp .hero-top { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--wwa-space-lg); }
+.lp .d-solo h1 { font-size: 60px; max-width: 880px; text-wrap: balance; }
+.lp .hero-side { display: flex; flex-direction: column; align-items: center; }
+.lp .hero-side .lede { max-width: 560px; margin-inline: auto; }
+.lp .hero-side .cta-row { justify-content: center; }
+@container d (max-width: 879px) {
+  .lp .d-solo { padding-top: 40px; padding-bottom: 8px; }
+  .lp .hero-top { gap: var(--wwa-space-md); }
+  .lp .d-solo h1 { font-size: 40px; }
+}
+.is-live .d-first { padding-top: 24px; }
+
+/* ---- live stage motion: every change follows the scroll step, and runs backwards when you scroll up ---- */
+.lp .lv { --ease: cubic-bezier(0.2, 0.8, 0.2, 1); }
+.lp .lv-row, .lp .lv-c { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 480ms var(--ease), opacity 320ms var(--ease); }
+.lp .lv-in, .lp .lv-cin { min-height: 0; overflow: hidden; }
+.lp .lv-row.gone, .lp .lv-c.gone { grid-template-rows: 0fr; opacity: 0; }
+.lp .lv-in { transition: background-color 600ms var(--ease); }
+.lp .lv-row:not(.is-new) .pm { color: transparent; }
+.lp .lv-row.is-new .lv-in { background-color: var(--wwa-sunk); animation: lv-flash 1200ms var(--ease) both; }
+.lp .lv-row.is-move .lv-in { background-color: var(--wwa-sunk); }
+.lp .lv-tags { display: flex; gap: 6px; }
+.lp .lv-tag, .lp .lv-skip { display: none; }
+.lp .lv-row.is-tagged .lv-tag { display: inline; animation: lv-enter 320ms var(--ease) both; }
+.lp .lv-row.is-skip .lv-skip { display: inline; animation: lv-enter 320ms 500ms var(--ease) both; }
+.lp .lv-row.is-skip .lv-tag { display: none; }
+.lp .lv-row.is-skip .lv-in { background-color: var(--wwa-sunk); box-shadow: inset 3px 0 0 var(--wwa-ink); font-weight: 600; animation: lv-skip 900ms 400ms var(--ease) both; }
+.lp .lv .st { background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0% 1px; transition: background-size 520ms var(--ease), color 320ms var(--ease); }
+.lp .lv-row.is-del .st { background-size: 100% 1px; color: var(--wwa-muted); transition-delay: var(--strike-delay, 0ms); }
+.lp .lv-row.is-del .ln { color: var(--wwa-muted); }
+.lp .lv-cin { background-color: var(--wwa-surface); }
+.lp .lv-c.is-new .lv-cin { animation: lv-flash 1200ms var(--ease) both; }
+.lp .lv-c[data-agent].is-new .d-files { animation: lv-enter 360ms 420ms var(--ease) both; }
+.lp .lv-log.off, .lp .lv-out.off { display: none; }
+.lp .lv-log, .lp .lv-out { animation: lv-enter 360ms var(--ease) both; }
+.lp .lv-out .t, .lp .lv-out .d-fix { animation: lv-line 220ms var(--ease) both; animation-delay: calc(200ms + var(--i) * 90ms); }
+.lp .lv-n { display: inline-block; min-width: 3ch; text-align: right; }
+.lp .lv-delta:not(:empty) { animation: lv-enter 320ms var(--ease) both; }
+.lp .lv.no-anim *, .lp .lv.no-anim { transition: none !important; animation: none !important; }
+@keyframes lv-enter { from { opacity: 0; transform: translateY(6px); } }
+@keyframes lv-line { from { opacity: 0; transform: translateX(-4px); } }
+@keyframes lv-flash { from { background-color: oklch(0.9 0.06 262); } }
+@keyframes lv-skip { 0%, 100% { box-shadow: inset 3px 0 0 var(--wwa-ink); } 40% { box-shadow: inset 8px 0 0 var(--wwa-ink); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp *, .lp *::before, .lp *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+<section id="v-solution-d-desktop" data-variant="Solution · D one file" data-note="One AGENTS.md stays put while the text scrolls: it grows to 141 lines and the agent still adds package-lock.json, then a project check, vite-doctor and glosslint take its rules out. Scroll inside." data-width="1440" data-height="900" data-x="0" data-y="0">
+<div class="lp d-root">
+<header class="d-nav"><div class="d-wrap d-navin">
+  <a class="lockup" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="0" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/><rect x="0" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/><rect x="14" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/><rect x="4" y="14" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/><rect x="4" y="4" width="8" height="8" rx="0.5" fill="var(--wwa-accent)"/></svg>Words With Agents</a>
+  <nav class="nav-links" aria-label="Main"><a href="#principles">Principles</a><a href="#features">Tools</a><a href="#who-builds-this">Who we are</a></nav>
+  <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+</div></header>
+<div class="d-wrap d-solo">
+<div class="hero-top">
+    <h1>Open-source tools so your coding agent needs fewer rules.</h1>
+    <div class="hero-side">
+    <p class="lede">Words With Agents is a GitHub org that moves repeating fixes from rules files into shared tools.</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+      <!-- TODO: replace with the manifesto URL once the site domain is chosen -->
+      <a class="btn btn-secondary" href="https://github.com/words-with-agents">Read the manifesto</a>
+    </div>
+    </div>
+  </div>
+</div>
+<div class="d-wrap d-flow">
+<div class="d-steps">
+
+<section class="d-step d-problem d-first">
+  <div class="d-text">
+    <h2>AGENTS.md grows, and the agent still skips it.</h2>
+    <p class="lede">Every time an agent misses something, you add another rule or load another skill. Then the session compacts, and you open a diff to find <code>CLAUDE.md</code> ignored again.</p>
+  </div>
+  <div class="d-mark" data-step="0"><div class="d-place">
+<figure class="d-snap" data-snap="0" role="img" aria-label="AGENTS.md, 5 lines, starting with the rule Install packages with pnpm, not npm." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>5</b> lines</span></div>
+<div class="d-lines">
+<div class="d-row"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span></div>
+</div></div>
+<div class="frame d-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted"></span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div></div>
+  <div class="d-mark" data-step="1"><div class="d-place">
+<figure class="d-snap" data-snap="1" role="img" aria-label="AGENTS.md grows to 63 lines: two commits add rules about npm install and compaction." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>63</b> lines <span class="d-delta">+58</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 5 lines</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">6</span><span class="tx">## Package manager</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">7</span><span class="tx">- Never run npm install. Use pnpm add instead.</span></div>
+<div class="d-row d-fold is-new"><span class="pm">+</span><span class="ln"></span><span class="tx">… 21 more lines</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold is-new"><span class="pm">+</span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+</div></div>
+<div class="frame d-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted"></span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div></div>
+  <div class="d-mark" data-step="2"><div class="d-place">
+<figure class="d-snap" data-snap="2" role="img" aria-label="AGENTS.md grows to 141 lines: two more commits about pnpm." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>141</b> lines <span class="d-delta">+78</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">6</span><span class="tx">## Package manager</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">7</span><span class="tx">- Never run npm install. Use pnpm add instead.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 21 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 63 lines</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">64</span><span class="tx">## Skills</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">65</span><span class="tx">- Load the pnpm skill before touching package.json.</span></div>
+<div class="d-row d-fold is-new"><span class="pm">+</span><span class="ln"></span><span class="tx">… 39 more lines</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">105</span><span class="tx">IMPORTANT: Use pnpm only. NEVER run npm.</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">106</span><span class="tx">IMPORTANT: NEVER commit package-lock.json.</span></div>
+<div class="d-row d-fold is-new"><span class="pm">+</span><span class="ln"></span><span class="tx">… 35 more lines</span></div>
+</div></div>
+<div class="frame d-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted"></span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Repeat pnpm rule with IMPORTANT</span><span class="meta"><span class="hash">b08c4e7</span> · you · 4 days ago</span><span class="stat">+37</span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Require pnpm skill before installs</span><span class="meta"><span class="hash">3d6f5b8</span> · you · 2 weeks ago</span><span class="stat">+41</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div></div>
+  <div class="d-mark" data-step="3"><div class="d-place">
+<figure class="d-snap" data-snap="3" role="img" aria-label="The agent skips line 3, Install packages with pnpm, not npm, and its commit adds package-lock.json, 4812 lines." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>141</b> lines</span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-skip"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span><span class="tag tag-ink">skipped</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">6</span><span class="tx">## Package manager</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">7</span><span class="tx">- Never run npm install. Use pnpm add instead.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 21 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">64</span><span class="tx">## Skills</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">65</span><span class="tx">- Load the pnpm skill before touching package.json.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 39 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">105</span><span class="tx">IMPORTANT: Use pnpm only. NEVER run npm.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">106</span><span class="tx">IMPORTANT: NEVER commit package-lock.json.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 35 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 138 lines</span></div>
+</div></div>
+<div class="frame d-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted">after compaction</span></div>
+<div class="d-commit is-agent"><span class="av" aria-hidden="true"></span><span class="msg">Add date formatting helper</span><span class="meta"><span class="hash">f51a9d3</span> · agent · 2 minutes ago</span><span class="stat">+4833</span>
+  <div class="d-files"><div class="d-filerow hit"><span>+</span><span>package-lock.json</span><span>+4812</span></div><div class="d-filerow"><span class="muted">~</span><span>package.json</span><span>+2 <span class="muted">−1</span></span></div><div class="d-filerow"><span>+</span><span>src/date.ts</span><span>+19</span></div></div></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Repeat pnpm rule with IMPORTANT</span><span class="meta"><span class="hash">b08c4e7</span> · you · 4 days ago</span><span class="stat">+37</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Require pnpm skill before installs</span><span class="meta"><span class="hash">3d6f5b8</span> · you · 2 weeks ago</span><span class="stat">+41</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div></div>
+</section>
+<section class="d-step d-sol" data-step="4">
+  <div class="d-text">
+    <h2>Move what works toward the center.</h2>
+    <p class="lede">Put proven fixes into your project or a shared tool so a diagnostic points to the change and you can delete the rule.</p>
+  </div>
+<div class="d-place">
+<figure class="d-snap" data-snap="4" role="img" aria-label="Three rules in AGENTS.md can move: the pnpm rule to package.json, the fetch rule to vite-doctor, the word rule to glosslint." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>141</b> lines</span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span><span class="tag">→ package.json</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span><span class="tag">→ vite-doctor</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span><span class="tag">→ glosslint</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">6</span><span class="tx">## Package manager</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">7</span><span class="tx">- Never run npm install. Use pnpm add instead.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 21 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">64</span><span class="tx">## Skills</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">65</span><span class="tx">- Load the pnpm skill before touching package.json.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 39 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">105</span><span class="tx">IMPORTANT: Use pnpm only. NEVER run npm.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">106</span><span class="tx">IMPORTANT: NEVER commit package-lock.json.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 35 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 136 lines</span></div>
+</div></div>
+<div class="frame d-log old"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted"></span></div>
+<div class="d-commit is-agent old"><span class="av" aria-hidden="true"></span><span class="msg">Add date formatting helper</span><span class="meta"><span class="hash">f51a9d3</span> · agent · 2 minutes ago</span><span class="stat">+4833</span>
+  <div class="d-files"><div class="d-filerow hit"><span>+</span><span>package-lock.json</span><span>+4812</span></div><div class="d-filerow"><span class="muted">~</span><span>package.json</span><span>+2 <span class="muted">−1</span></span></div><div class="d-filerow"><span>+</span><span>src/date.ts</span><span>+19</span></div></div></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Repeat pnpm rule with IMPORTANT</span><span class="meta"><span class="hash">b08c4e7</span> · you · 4 days ago</span><span class="stat">+37</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Require pnpm skill before installs</span><span class="meta"><span class="hash">3d6f5b8</span> · you · 2 weeks ago</span><span class="stat">+41</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div>
+</section>
+<section class="d-step d-tool" data-step="5">
+  <div class="d-text">
+    <p class="d-kind">project check</p>
+    <h3 class="d-name"><code>"preinstall": "npx only-allow pnpm"</code></h3>
+    <p class="d-line">One line in <code>package.json</code> stops <code>npm install</code> before it writes a lockfile and prints the pnpm command. Delete all 102 lines of pnpm rules.</p>
+  </div>
+<div class="d-place">
+<figure class="d-snap" data-snap="5" role="img" aria-label="npm install stops at the preinstall check. The pnpm rules are deleted: 141 to 39 lines." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>39</b> lines <span class="d-delta">−102</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">3</span><span class="tx"><del>- Install packages with pnpm, not npm.</del></span><span class="tag">→ package.json</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span><span class="tag">→ vite-doctor</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span><span class="tag">→ glosslint</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">6</span><span class="tx"><del>## Package manager</del></span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">7</span><span class="tx"><del>- Never run npm install. Use pnpm add instead.</del></span></div>
+<div class="d-row d-fold is-del"><span class="pm"></span><span class="ln"></span><span class="tx"><del>… 21 more lines</del></span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 35 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">64</span><span class="tx"><del>## Skills</del></span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">65</span><span class="tx"><del>- Load the pnpm skill before touching package.json.</del></span></div>
+<div class="d-row d-fold is-del"><span class="pm"></span><span class="ln"></span><span class="tx"><del>… 39 more lines</del></span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">105</span><span class="tx"><del>IMPORTANT: Use pnpm only. NEVER run npm.</del></span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">106</span><span class="tx"><del>IMPORTANT: NEVER commit package-lock.json.</del></span></div>
+<div class="d-row d-fold is-del"><span class="pm"></span><span class="ln"></span><span class="tx"><del>… 35 more lines</del></span></div>
+</div></div>
+<div class="frame d-out"><div class="frame-tab d-tab"><span>$ npm install date-fns</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t muted">&gt; preinstall</div>
+<div class="t muted">&gt; npx only-allow pnpm</div>
+<div class="t"> </div>
+<div class="t hit">Use "pnpm install" for installation in this project.</div>
+<div class="t muted">npm error command sh -c npx only-allow pnpm</div>
+</div>
+<div class="d-commit d-fix"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Block npm in preinstall, drop pnpm rules</span><span class="meta"><span class="hash">9e1d4a0</span> · you · just now</span><span class="stat">−102</span></div></div>
+</figure>
+</div>
+</section>
+<section class="d-step d-tool" data-step="6">
+  <div class="d-text">
+    <p class="d-kind">shared tool</p>
+    <h3 class="d-name">vite-doctor</h3>
+    <p class="d-line">Flags <code>$fetch</code> in Nuxt setup with no config, points to the line, and prints the <code>useFetch</code> fix. You don’t need that rule in <code>AGENTS.md</code>.</p>
+  </div>
+<div class="d-place">
+<figure class="d-snap" data-snap="6" role="img" aria-label="vite-doctor flags NUXT0026 at app/pages/index.vue:2:21. The fetch rule is deleted: 38 lines." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>38</b> lines <span class="d-delta">−1</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">3</span><span class="tx"><del>- Call useFetch in Nuxt pages, not $fetch in setup.</del></span><span class="tag">→ vite-doctor</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span><span class="tag">→ glosslint</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">6</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 36 lines</span></div>
+</div></div>
+<div class="frame d-out"><div class="frame-tab d-tab"><span>$ vite-doctor . --format text</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t muted">Detected: Nuxt 4.7.1 + Vue 3.5.47</div>
+<div class="t"> </div>
+<div class="t">NUXT0026  Use Nuxt data fetching primitives for SSR render data · 1 Diagnostic · heuristic-high</div>
+<div class="t">  ├▶ fix: Replace with await useFetch(...) or await useAsyncData(key, () =&gt; $fetch(...)).</div>
+<div class="t hit">    source: app/pages/index.vue:2:21</div>
+</div>
+<div class="d-commit d-fix"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Add vite-doctor, remove Nuxt fetch rule</span><span class="meta"><span class="hash">2b7c6f1</span> · you · just now</span><span class="stat">−1</span></div></div>
+</figure>
+</div>
+</section>
+<section class="d-step d-tool" data-step="7">
+  <div class="d-text">
+    <p class="d-kind">shared tool</p>
+    <h3 class="d-name">glosslint</h3>
+    <p class="d-line">Keep “dock” in <code>.agents/glossary.md</code> instead of <code>AGENTS.md</code>. If “rack” shows up in docs, the check fails with the reason and the fix.</p>
+  </div>
+<div class="d-place">
+<figure class="d-snap" data-snap="7" role="img" aria-label="glosslint flags "rack" in docs/riding.md:3:56. The word rule is deleted: 37 lines." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>37</b> lines <span class="d-delta">−1</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">3</span><span class="tx"><del>- A bike stand is a "dock", never a "rack" or "bay".</del></span><span class="tag">→ glosslint</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 35 lines</span></div>
+</div></div>
+<div class="frame d-out"><div class="frame-tab d-tab"><span>$ glosslint check docs</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t hit">[GLOSSLINT_AVOID] "rack" in docs/riding.md:3:56</div>
+<div class="t">├▶ why: Racks are unpowered.</div>
+<div class="t">├▶ fix: Use "dock": "Unlock a bike at any station, then return it to a free dock when you finish."</div>
+<div class="t">╰▶ term: Dock, a powered stand where one bike is locked.</div>
+<div class="t"> </div>
+<div class="t">1 finding in 1 of 1 file.</div>
+<div class="t muted">exit code: 1</div>
+</div>
+<div class="d-commit d-fix"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Add glosslint, drop dock wording rule</span><span class="meta"><span class="hash">58a0e3c</span> · you · just now</span><span class="stat">−1</span></div></div>
+</figure>
+</div>
+</section>
+</div>
+<div class="d-stage" aria-live="off">
+<figure class="d-snap lv" role="img" aria-label="AGENTS.md, 5 lines, starting with the rule Install packages with pnpm, not npm." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md" data-labels="[&quot;AGENTS.md, 5 lines, starting with the rule Install packages with pnpm, not npm.&quot;,&quot;AGENTS.md grows to 63 lines: two commits add rules about npm install and compaction.&quot;,&quot;AGENTS.md grows to 141 lines: two more commits about pnpm.&quot;,&quot;The agent skips line 3, Install packages with pnpm, not npm, and its commit adds package-lock.json, 4812 lines.&quot;,&quot;Three rules in AGENTS.md can move: the pnpm rule to package.json, the fetch rule to vite-doctor, the word rule to glosslint.&quot;,&quot;npm install stops at the preinstall check. The pnpm rules are deleted: 141 to 39 lines.&quot;,&quot;vite-doctor flags NUXT0026 at app/pages/index.vue:2:21. The fetch rule is deleted: 38 lines.&quot;,&quot;glosslint flags \&quot;rack\&quot; in docs/riding.md:3:56. The word rule is deleted: 37 lines.&quot;]" data-counts="5,63,141,141,141,39,38,37" data-deltas="{&quot;1&quot;:&quot;+58&quot;,&quot;2&quot;:&quot;+78&quot;,&quot;5&quot;:&quot;−102&quot;,&quot;6&quot;:&quot;−1&quot;,&quot;7&quot;:&quot;−1&quot;}">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b class="lv-n">5</b> lines<span class="d-delta lv-delta"></span></span></div>
+<div class="d-lines">
+<div class="lv-row" data-add="0" data-size="1"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st"># Project rules</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="0" data-size="1"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx">&nbsp;</span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="0" data-size="1" data-del="5" data-skip="3" data-to><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Install packages with pnpm, not npm.</span></span><span class="lv-tags"><span class="tag lv-tag">→ package.json</span><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="0" data-size="1" data-del="6" data-to><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Call useFetch in Nuxt pages, not $fetch in setup.</span></span><span class="lv-tags"><span class="tag lv-tag">→ vite-doctor</span><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="0" data-size="1" data-del="7" data-to><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- A bike stand is a "dock", never a "rack" or "bay".</span></span><span class="lv-tags"><span class="tag lv-tag">→ glosslint</span><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="1" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">## Package manager</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="1" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Never run npm install. Use pnpm add instead.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row d-fold" data-add="1" data-size="21" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">… 21 more lines</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="1" data-size="1"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">## After compaction</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="1" data-size="1"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Re-read AGENTS.md from the top before editing.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row d-fold" data-add="1" data-size="33"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">… 33 more lines</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="2" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">## Skills</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="2" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Load the pnpm skill before touching package.json.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row d-fold" data-add="2" data-size="39" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">… 39 more lines</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="2" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">IMPORTANT: Use pnpm only. NEVER run npm.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="2" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">IMPORTANT: NEVER commit package-lock.json.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row d-fold" data-add="2" data-size="35" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">… 35 more lines</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+</div></div>
+<div class="frame d-log lv-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted lv-when"></span></div>
+<div class="lv-c" data-c="3" data-agent><div class="lv-cin"><div class="d-commit is-agent"><span class="av" aria-hidden="true"></span><span class="msg">Add date formatting helper</span><span class="meta"><span class="hash">f51a9d3</span> · agent · 2 minutes ago</span><span class="stat">+4833</span>
+  <div class="d-files"><div class="d-filerow hit"><span>+</span><span>package-lock.json</span><span>+4812</span></div><div class="d-filerow"><span class="muted">~</span><span>package.json</span><span>+2 <span class="muted">−1</span></span></div><div class="d-filerow"><span>+</span><span>src/date.ts</span><span>+19</span></div></div></div></div></div>
+<div class="lv-c" data-c="2"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Repeat pnpm rule with IMPORTANT</span><span class="meta"><span class="hash">b08c4e7</span> · you · 4 days ago</span><span class="stat">+37</span></div></div></div>
+<div class="lv-c" data-c="2"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Require pnpm skill before installs</span><span class="meta"><span class="hash">3d6f5b8</span> · you · 2 weeks ago</span><span class="stat">+41</span></div></div></div>
+<div class="lv-c" data-c="1"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div></div></div>
+<div class="lv-c" data-c="1"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div></div></div>
+<div class="lv-c" data-c="0"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div></div></div>
+</div>
+<div class="frame d-out lv-out" data-out="5"><div class="frame-tab d-tab"><span>$ npm install date-fns</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t muted" style="--i:0">&gt; preinstall</div>
+<div class="t muted" style="--i:1">&gt; npx only-allow pnpm</div>
+<div class="t" style="--i:2"> </div>
+<div class="t hit" style="--i:3">Use "pnpm install" for installation in this project.</div>
+<div class="t muted" style="--i:4">npm error command sh -c npx only-allow pnpm</div>
+</div>
+<div class="d-commit d-fix" style="--i:5"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Block npm in preinstall, drop pnpm rules</span><span class="meta"><span class="hash">9e1d4a0</span> · you · just now</span><span class="stat">−102</span></div></div>
+<div class="frame d-out lv-out" data-out="6"><div class="frame-tab d-tab"><span>$ vite-doctor . --format text</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t muted" style="--i:0">Detected: Nuxt 4.7.1 + Vue 3.5.47</div>
+<div class="t" style="--i:1"> </div>
+<div class="t" style="--i:2">NUXT0026  Use Nuxt data fetching primitives for SSR render data · 1 Diagnostic · heuristic-high</div>
+<div class="t" style="--i:3">  ├▶ fix: Replace with await useFetch(...) or await useAsyncData(key, () =&gt; $fetch(...)).</div>
+<div class="t hit" style="--i:4">    source: app/pages/index.vue:2:21</div>
+</div>
+<div class="d-commit d-fix" style="--i:5"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Add vite-doctor, remove Nuxt fetch rule</span><span class="meta"><span class="hash">2b7c6f1</span> · you · just now</span><span class="stat">−1</span></div></div>
+<div class="frame d-out lv-out" data-out="7"><div class="frame-tab d-tab"><span>$ glosslint check docs</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t hit" style="--i:0">[GLOSSLINT_AVOID] "rack" in docs/riding.md:3:56</div>
+<div class="t" style="--i:1">├▶ why: Racks are unpowered.</div>
+<div class="t" style="--i:2">├▶ fix: Use "dock": "Unlock a bike at any station, then return it to a free dock when you finish."</div>
+<div class="t" style="--i:3">╰▶ term: Dock, a powered stand where one bike is locked.</div>
+<div class="t" style="--i:4"> </div>
+<div class="t" style="--i:5">1 finding in 1 of 1 file.</div>
+<div class="t muted" style="--i:6">exit code: 1</div>
+</div>
+<div class="d-commit d-fix" style="--i:7"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Add glosslint, drop dock wording rule</span><span class="meta"><span class="hash">58a0e3c</span> · you · just now</span><span class="stat">−1</span></div></div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="v-solution-d-phone" data-variant="Solution · D one file · phone" data-note="No sticky file: each step shows what changed in the same file, then its text" data-width="390" data-height="844" data-x="1600" data-y="0">
+<div class="lp d-root">
+<header class="d-nav"><div class="d-wrap d-navin">
+  <a class="lockup" href="#"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="0" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/><rect x="0" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/><rect x="14" y="4" width="2" height="8" rx="0.5" fill="var(--wwa-ink)"/><rect x="4" y="14" width="8" height="2" rx="0.5" fill="var(--wwa-ink)"/><rect x="4" y="4" width="8" height="8" rx="0.5" fill="var(--wwa-accent)"/></svg>Words With Agents</a>
+  <nav class="nav-links" aria-label="Main"><a href="#principles">Principles</a><a href="#features">Tools</a><a href="#who-builds-this">Who we are</a></nav>
+  <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+</div></header>
+<div class="d-wrap d-solo">
+<div class="hero-top">
+    <h1>Open-source tools so your coding agent needs fewer rules.</h1>
+    <div class="hero-side">
+    <p class="lede">Words With Agents is a GitHub org that moves repeating fixes from rules files into shared tools.</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="https://github.com/words-with-agents">Follow on GitHub</a>
+      <!-- TODO: replace with the manifesto URL once the site domain is chosen -->
+      <a class="btn btn-secondary" href="https://github.com/words-with-agents">Read the manifesto</a>
+    </div>
+    </div>
+  </div>
+</div>
+<div class="d-wrap d-flow">
+<div class="d-steps">
+
+<section class="d-step d-problem d-first">
+  <div class="d-text">
+    <h2>AGENTS.md grows, and the agent still skips it.</h2>
+    <p class="lede">Every time an agent misses something, you add another rule or load another skill. Then the session compacts, and you open a diff to find <code>CLAUDE.md</code> ignored again.</p>
+  </div>
+  <div class="d-mark" data-step="0"><div class="d-place">
+<figure class="d-snap" data-snap="0" role="img" aria-label="AGENTS.md, 5 lines, starting with the rule Install packages with pnpm, not npm." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>5</b> lines</span></div>
+<div class="d-lines">
+<div class="d-row"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span></div>
+</div></div>
+<div class="frame d-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted"></span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div></div>
+  <div class="d-mark" data-step="1"><div class="d-place">
+<figure class="d-snap" data-snap="1" role="img" aria-label="AGENTS.md grows to 63 lines: two commits add rules about npm install and compaction." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>63</b> lines <span class="d-delta">+58</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 5 lines</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">6</span><span class="tx">## Package manager</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">7</span><span class="tx">- Never run npm install. Use pnpm add instead.</span></div>
+<div class="d-row d-fold is-new"><span class="pm">+</span><span class="ln"></span><span class="tx">… 21 more lines</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold is-new"><span class="pm">+</span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+</div></div>
+<div class="frame d-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted"></span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div></div>
+  <div class="d-mark" data-step="2"><div class="d-place">
+<figure class="d-snap" data-snap="2" role="img" aria-label="AGENTS.md grows to 141 lines: two more commits about pnpm." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>141</b> lines <span class="d-delta">+78</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">6</span><span class="tx">## Package manager</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">7</span><span class="tx">- Never run npm install. Use pnpm add instead.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 21 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 63 lines</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">64</span><span class="tx">## Skills</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">65</span><span class="tx">- Load the pnpm skill before touching package.json.</span></div>
+<div class="d-row d-fold is-new"><span class="pm">+</span><span class="ln"></span><span class="tx">… 39 more lines</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">105</span><span class="tx">IMPORTANT: Use pnpm only. NEVER run npm.</span></div>
+<div class="d-row is-new"><span class="pm">+</span><span class="ln">106</span><span class="tx">IMPORTANT: NEVER commit package-lock.json.</span></div>
+<div class="d-row d-fold is-new"><span class="pm">+</span><span class="ln"></span><span class="tx">… 35 more lines</span></div>
+</div></div>
+<div class="frame d-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted"></span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Repeat pnpm rule with IMPORTANT</span><span class="meta"><span class="hash">b08c4e7</span> · you · 4 days ago</span><span class="stat">+37</span></div>
+<div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Require pnpm skill before installs</span><span class="meta"><span class="hash">3d6f5b8</span> · you · 2 weeks ago</span><span class="stat">+41</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div></div>
+  <div class="d-mark" data-step="3"><div class="d-place">
+<figure class="d-snap" data-snap="3" role="img" aria-label="The agent skips line 3, Install packages with pnpm, not npm, and its commit adds package-lock.json, 4812 lines." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>141</b> lines</span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-skip"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span><span class="tag tag-ink">skipped</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">6</span><span class="tx">## Package manager</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">7</span><span class="tx">- Never run npm install. Use pnpm add instead.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 21 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">64</span><span class="tx">## Skills</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">65</span><span class="tx">- Load the pnpm skill before touching package.json.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 39 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">105</span><span class="tx">IMPORTANT: Use pnpm only. NEVER run npm.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">106</span><span class="tx">IMPORTANT: NEVER commit package-lock.json.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 35 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 138 lines</span></div>
+</div></div>
+<div class="frame d-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted">after compaction</span></div>
+<div class="d-commit is-agent"><span class="av" aria-hidden="true"></span><span class="msg">Add date formatting helper</span><span class="meta"><span class="hash">f51a9d3</span> · agent · 2 minutes ago</span><span class="stat">+4833</span>
+  <div class="d-files"><div class="d-filerow hit"><span>+</span><span>package-lock.json</span><span>+4812</span></div><div class="d-filerow"><span class="muted">~</span><span>package.json</span><span>+2 <span class="muted">−1</span></span></div><div class="d-filerow"><span>+</span><span>src/date.ts</span><span>+19</span></div></div></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Repeat pnpm rule with IMPORTANT</span><span class="meta"><span class="hash">b08c4e7</span> · you · 4 days ago</span><span class="stat">+37</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Require pnpm skill before installs</span><span class="meta"><span class="hash">3d6f5b8</span> · you · 2 weeks ago</span><span class="stat">+41</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div></div>
+</section>
+<section class="d-step d-sol" data-step="4">
+  <div class="d-text">
+    <h2>Move what works toward the center.</h2>
+    <p class="lede">Put proven fixes into your project or a shared tool so a diagnostic points to the change and you can delete the rule.</p>
+  </div>
+<div class="d-place">
+<figure class="d-snap" data-snap="4" role="img" aria-label="Three rules in AGENTS.md can move: the pnpm rule to package.json, the fetch rule to vite-doctor, the word rule to glosslint." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>141</b> lines</span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">3</span><span class="tx">- Install packages with pnpm, not npm.</span><span class="tag">→ package.json</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span><span class="tag">→ vite-doctor</span></div>
+<div class="d-row"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span><span class="tag">→ glosslint</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">6</span><span class="tx">## Package manager</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">7</span><span class="tx">- Never run npm install. Use pnpm add instead.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 21 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">64</span><span class="tx">## Skills</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">65</span><span class="tx">- Load the pnpm skill before touching package.json.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 39 more lines</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">105</span><span class="tx">IMPORTANT: Use pnpm only. NEVER run npm.</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">106</span><span class="tx">IMPORTANT: NEVER commit package-lock.json.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 35 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 136 lines</span></div>
+</div></div>
+<div class="frame d-log old"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted"></span></div>
+<div class="d-commit is-agent old"><span class="av" aria-hidden="true"></span><span class="msg">Add date formatting helper</span><span class="meta"><span class="hash">f51a9d3</span> · agent · 2 minutes ago</span><span class="stat">+4833</span>
+  <div class="d-files"><div class="d-filerow hit"><span>+</span><span>package-lock.json</span><span>+4812</span></div><div class="d-filerow"><span class="muted">~</span><span>package.json</span><span>+2 <span class="muted">−1</span></span></div><div class="d-filerow"><span>+</span><span>src/date.ts</span><span>+19</span></div></div></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Repeat pnpm rule with IMPORTANT</span><span class="meta"><span class="hash">b08c4e7</span> · you · 4 days ago</span><span class="stat">+37</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Require pnpm skill before installs</span><span class="meta"><span class="hash">3d6f5b8</span> · you · 2 weeks ago</span><span class="stat">+41</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div>
+<div class="d-commit old"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div>
+</div>
+</figure>
+</div>
+</section>
+<section class="d-step d-tool" data-step="5">
+  <div class="d-text">
+    <p class="d-kind">project check</p>
+    <h3 class="d-name"><code>"preinstall": "npx only-allow pnpm"</code></h3>
+    <p class="d-line">One line in <code>package.json</code> stops <code>npm install</code> before it writes a lockfile and prints the pnpm command. Delete all 102 lines of pnpm rules.</p>
+  </div>
+<div class="d-place">
+<figure class="d-snap" data-snap="5" role="img" aria-label="npm install stops at the preinstall check. The pnpm rules are deleted: 141 to 39 lines." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>39</b> lines <span class="d-delta">−102</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">3</span><span class="tx"><del>- Install packages with pnpm, not npm.</del></span><span class="tag">→ package.json</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- Call useFetch in Nuxt pages, not $fetch in setup.</span><span class="tag">→ vite-doctor</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span><span class="tag">→ glosslint</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">6</span><span class="tx"><del>## Package manager</del></span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">7</span><span class="tx"><del>- Never run npm install. Use pnpm add instead.</del></span></div>
+<div class="d-row d-fold is-del"><span class="pm"></span><span class="ln"></span><span class="tx"><del>… 21 more lines</del></span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">29</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">30</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 35 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">64</span><span class="tx"><del>## Skills</del></span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">65</span><span class="tx"><del>- Load the pnpm skill before touching package.json.</del></span></div>
+<div class="d-row d-fold is-del"><span class="pm"></span><span class="ln"></span><span class="tx"><del>… 39 more lines</del></span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">105</span><span class="tx"><del>IMPORTANT: Use pnpm only. NEVER run npm.</del></span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">106</span><span class="tx"><del>IMPORTANT: NEVER commit package-lock.json.</del></span></div>
+<div class="d-row d-fold is-del"><span class="pm"></span><span class="ln"></span><span class="tx"><del>… 35 more lines</del></span></div>
+</div></div>
+<div class="frame d-out"><div class="frame-tab d-tab"><span>$ npm install date-fns</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t muted">&gt; preinstall</div>
+<div class="t muted">&gt; npx only-allow pnpm</div>
+<div class="t"> </div>
+<div class="t hit">Use "pnpm install" for installation in this project.</div>
+<div class="t muted">npm error command sh -c npx only-allow pnpm</div>
+</div>
+<div class="d-commit d-fix"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Block npm in preinstall, drop pnpm rules</span><span class="meta"><span class="hash">9e1d4a0</span> · you · just now</span><span class="stat">−102</span></div></div>
+</figure>
+</div>
+</section>
+<section class="d-step d-tool" data-step="6">
+  <div class="d-text">
+    <p class="d-kind">shared tool</p>
+    <h3 class="d-name">vite-doctor</h3>
+    <p class="d-line">Flags <code>$fetch</code> in Nuxt setup with no config, points to the line, and prints the <code>useFetch</code> fix. You don’t need that rule in <code>AGENTS.md</code>.</p>
+  </div>
+<div class="d-place">
+<figure class="d-snap" data-snap="6" role="img" aria-label="vite-doctor flags NUXT0026 at app/pages/index.vue:2:21. The fetch rule is deleted: 38 lines." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>38</b> lines <span class="d-delta">−1</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">3</span><span class="tx"><del>- Call useFetch in Nuxt pages, not $fetch in setup.</del></span><span class="tag">→ vite-doctor</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">- A bike stand is a "dock", never a "rack" or "bay".</span><span class="tag">→ glosslint</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">6</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 36 lines</span></div>
+</div></div>
+<div class="frame d-out"><div class="frame-tab d-tab"><span>$ vite-doctor . --format text</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t muted">Detected: Nuxt 4.7.1 + Vue 3.5.47</div>
+<div class="t"> </div>
+<div class="t">NUXT0026  Use Nuxt data fetching primitives for SSR render data · 1 Diagnostic · heuristic-high</div>
+<div class="t">  ├▶ fix: Replace with await useFetch(...) or await useAsyncData(key, () =&gt; $fetch(...)).</div>
+<div class="t hit">    source: app/pages/index.vue:2:21</div>
+</div>
+<div class="d-commit d-fix"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Add vite-doctor, remove Nuxt fetch rule</span><span class="meta"><span class="hash">2b7c6f1</span> · you · just now</span><span class="stat">−1</span></div></div>
+</figure>
+</div>
+</section>
+<section class="d-step d-tool" data-step="7">
+  <div class="d-text">
+    <p class="d-kind">shared tool</p>
+    <h3 class="d-name">glosslint</h3>
+    <p class="d-line">Keep “dock” in <code>.agents/glossary.md</code> instead of <code>AGENTS.md</code>. If “rack” shows up in docs, the check fails with the reason and the fix.</p>
+  </div>
+<div class="d-place">
+<figure class="d-snap" data-snap="7" role="img" aria-label="glosslint flags "rack" in docs/riding.md:3:56. The word rule is deleted: 37 lines." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b>37</b> lines <span class="d-delta">−1</span></span></div>
+<div class="d-lines">
+<div class="d-row old"><span class="pm"></span><span class="ln">1</span><span class="tx"># Project rules</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">2</span><span class="tx">&nbsp;</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 2 lines</span></div>
+<div class="d-row is-del"><span class="pm"></span><span class="ln">3</span><span class="tx"><del>- A bike stand is a "dock", never a "rack" or "bay".</del></span><span class="tag">→ glosslint</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">4</span><span class="tx">## After compaction</span></div>
+<div class="d-row old"><span class="pm"></span><span class="ln">5</span><span class="tx">- Re-read AGENTS.md from the top before editing.</span></div>
+<div class="d-row d-fold old"><span class="pm"></span><span class="ln"></span><span class="tx">… 33 more lines</span></div>
+<div class="d-row d-fold ph-only"><span class="pm"></span><span class="ln"></span><span class="tx">… 35 lines</span></div>
+</div></div>
+<div class="frame d-out"><div class="frame-tab d-tab"><span>$ glosslint check docs</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t hit">[GLOSSLINT_AVOID] "rack" in docs/riding.md:3:56</div>
+<div class="t">├▶ why: Racks are unpowered.</div>
+<div class="t">├▶ fix: Use "dock": "Unlock a bike at any station, then return it to a free dock when you finish."</div>
+<div class="t">╰▶ term: Dock, a powered stand where one bike is locked.</div>
+<div class="t"> </div>
+<div class="t">1 finding in 1 of 1 file.</div>
+<div class="t muted">exit code: 1</div>
+</div>
+<div class="d-commit d-fix"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Add glosslint, drop dock wording rule</span><span class="meta"><span class="hash">58a0e3c</span> · you · just now</span><span class="stat">−1</span></div></div>
+</figure>
+</div>
+</section>
+</div>
+<div class="d-stage" aria-live="off">
+<figure class="d-snap lv" role="img" aria-label="AGENTS.md, 5 lines, starting with the rule Install packages with pnpm, not npm." data-stand-in="Proven fix moving inward from rules to shared tool: one AGENTS.md that grows from 5 to 63 to 141 lines with the commits under it, then loses its rules one at a time as a project check, vite-doctor and glosslint catch them. Line counts, rules and commits are sample data; the vite-doctor and glosslint output is from proof.md" data-labels="[&quot;AGENTS.md, 5 lines, starting with the rule Install packages with pnpm, not npm.&quot;,&quot;AGENTS.md grows to 63 lines: two commits add rules about npm install and compaction.&quot;,&quot;AGENTS.md grows to 141 lines: two more commits about pnpm.&quot;,&quot;The agent skips line 3, Install packages with pnpm, not npm, and its commit adds package-lock.json, 4812 lines.&quot;,&quot;Three rules in AGENTS.md can move: the pnpm rule to package.json, the fetch rule to vite-doctor, the word rule to glosslint.&quot;,&quot;npm install stops at the preinstall check. The pnpm rules are deleted: 141 to 39 lines.&quot;,&quot;vite-doctor flags NUXT0026 at app/pages/index.vue:2:21. The fetch rule is deleted: 38 lines.&quot;,&quot;glosslint flags \&quot;rack\&quot; in docs/riding.md:3:56. The word rule is deleted: 37 lines.&quot;]" data-counts="5,63,141,141,141,39,38,37" data-deltas="{&quot;1&quot;:&quot;+58&quot;,&quot;2&quot;:&quot;+78&quot;,&quot;5&quot;:&quot;−102&quot;,&quot;6&quot;:&quot;−1&quot;,&quot;7&quot;:&quot;−1&quot;}">
+<div class="frame d-file"><div class="frame-tab d-tab"><span>AGENTS.md</span><span class="d-count"><b class="lv-n">5</b> lines<span class="d-delta lv-delta"></span></span></div>
+<div class="d-lines">
+<div class="lv-row" data-add="0" data-size="1"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st"># Project rules</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="0" data-size="1"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx">&nbsp;</span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="0" data-size="1" data-del="5" data-skip="3" data-to><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Install packages with pnpm, not npm.</span></span><span class="lv-tags"><span class="tag lv-tag">→ package.json</span><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="0" data-size="1" data-del="6" data-to><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Call useFetch in Nuxt pages, not $fetch in setup.</span></span><span class="lv-tags"><span class="tag lv-tag">→ vite-doctor</span><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="0" data-size="1" data-del="7" data-to><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- A bike stand is a "dock", never a "rack" or "bay".</span></span><span class="lv-tags"><span class="tag lv-tag">→ glosslint</span><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="1" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">## Package manager</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="1" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Never run npm install. Use pnpm add instead.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row d-fold" data-add="1" data-size="21" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">… 21 more lines</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="1" data-size="1"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">## After compaction</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="1" data-size="1"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Re-read AGENTS.md from the top before editing.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row d-fold" data-add="1" data-size="33"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">… 33 more lines</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="2" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">## Skills</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="2" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">- Load the pnpm skill before touching package.json.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row d-fold" data-add="2" data-size="39" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">… 39 more lines</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="2" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">IMPORTANT: Use pnpm only. NEVER run npm.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row" data-add="2" data-size="1" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">IMPORTANT: NEVER commit package-lock.json.</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+<div class="lv-row d-fold" data-add="2" data-size="35" data-del="5"><div class="lv-in d-row"><span class="pm">+</span><span class="ln"></span><span class="tx"><span class="st">… 35 more lines</span></span><span class="lv-tags"><span class="tag tag-ink lv-skip">skipped</span></span></div></div>
+</div></div>
+<div class="frame d-log lv-log"><div class="frame-tab d-tab"><span>commits on main</span><span class="muted lv-when"></span></div>
+<div class="lv-c" data-c="3" data-agent><div class="lv-cin"><div class="d-commit is-agent"><span class="av" aria-hidden="true"></span><span class="msg">Add date formatting helper</span><span class="meta"><span class="hash">f51a9d3</span> · agent · 2 minutes ago</span><span class="stat">+4833</span>
+  <div class="d-files"><div class="d-filerow hit"><span>+</span><span>package-lock.json</span><span>+4812</span></div><div class="d-filerow"><span class="muted">~</span><span>package.json</span><span>+2 <span class="muted">−1</span></span></div><div class="d-filerow"><span>+</span><span>src/date.ts</span><span>+19</span></div></div></div></div></div>
+<div class="lv-c" data-c="2"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Repeat pnpm rule with IMPORTANT</span><span class="meta"><span class="hash">b08c4e7</span> · you · 4 days ago</span><span class="stat">+37</span></div></div></div>
+<div class="lv-c" data-c="2"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Require pnpm skill before installs</span><span class="meta"><span class="hash">3d6f5b8</span> · you · 2 weeks ago</span><span class="stat">+41</span></div></div></div>
+<div class="lv-c" data-c="1"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Remind agent to re-read after compaction</span><span class="meta"><span class="hash">e94b0a2</span> · you · 5 weeks ago</span><span class="stat">+35</span></div></div></div>
+<div class="lv-c" data-c="1"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Forbid npm install in AGENTS.md</span><span class="meta"><span class="hash">7c2e81d</span> · you · 6 weeks ago</span><span class="stat">+23</span></div></div></div>
+<div class="lv-c" data-c="0"><div class="lv-cin"><div class="d-commit"><span class="av" aria-hidden="true"></span><span class="msg">Add AGENTS.md</span><span class="meta"><span class="hash">a1f3c09</span> · you · 9 weeks ago</span><span class="stat">+5</span></div></div></div>
+</div>
+<div class="frame d-out lv-out" data-out="5"><div class="frame-tab d-tab"><span>$ npm install date-fns</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t muted" style="--i:0">&gt; preinstall</div>
+<div class="t muted" style="--i:1">&gt; npx only-allow pnpm</div>
+<div class="t" style="--i:2"> </div>
+<div class="t hit" style="--i:3">Use "pnpm install" for installation in this project.</div>
+<div class="t muted" style="--i:4">npm error command sh -c npx only-allow pnpm</div>
+</div>
+<div class="d-commit d-fix" style="--i:5"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Block npm in preinstall, drop pnpm rules</span><span class="meta"><span class="hash">9e1d4a0</span> · you · just now</span><span class="stat">−102</span></div></div>
+<div class="frame d-out lv-out" data-out="6"><div class="frame-tab d-tab"><span>$ vite-doctor . --format text</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t muted" style="--i:0">Detected: Nuxt 4.7.1 + Vue 3.5.47</div>
+<div class="t" style="--i:1"> </div>
+<div class="t" style="--i:2">NUXT0026  Use Nuxt data fetching primitives for SSR render data · 1 Diagnostic · heuristic-high</div>
+<div class="t" style="--i:3">  ├▶ fix: Replace with await useFetch(...) or await useAsyncData(key, () =&gt; $fetch(...)).</div>
+<div class="t hit" style="--i:4">    source: app/pages/index.vue:2:21</div>
+</div>
+<div class="d-commit d-fix" style="--i:5"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Add vite-doctor, remove Nuxt fetch rule</span><span class="meta"><span class="hash">2b7c6f1</span> · you · just now</span><span class="stat">−1</span></div></div>
+<div class="frame d-out lv-out" data-out="7"><div class="frame-tab d-tab"><span>$ glosslint check docs</span><span class="badge">example project</span></div>
+<div class="d-term">
+<div class="t hit" style="--i:0">[GLOSSLINT_AVOID] "rack" in docs/riding.md:3:56</div>
+<div class="t" style="--i:1">├▶ why: Racks are unpowered.</div>
+<div class="t" style="--i:2">├▶ fix: Use "dock": "Unlock a bike at any station, then return it to a free dock when you finish."</div>
+<div class="t" style="--i:3">╰▶ term: Dock, a powered stand where one bike is locked.</div>
+<div class="t" style="--i:4"> </div>
+<div class="t" style="--i:5">1 finding in 1 of 1 file.</div>
+<div class="t muted" style="--i:6">exit code: 1</div>
+</div>
+<div class="d-commit d-fix" style="--i:7"><span class="ok" aria-hidden="true">&#10003;</span><span class="msg">Add glosslint, drop dock wording rule</span><span class="meta"><span class="hash">58a0e3c</span> · you · just now</span><span class="stat">−1</span></div></div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<script>
+(() => {
+  // Scroll-linked steps: the active step is the last [data-step] whose top has passed 45% of the scroller.
+  // The scroller is the nearest scrolling ancestor (a Drop canvas item) or the window. No autoplay, no hijacking.
+  const scrollerOf = el => {
+    for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+      const o = getComputedStyle(p).overflowY
+      if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) return p
+    }
+    return null
+  }
+  const roots = [...document.querySelectorAll('.d-root')].map(root => {
+    const lv = root.querySelector('.d-stage .lv')
+    return {
+      root, lv, step: -1, shown: 0,
+      rows: [...lv.querySelectorAll('.lv-row')], commits: [...lv.querySelectorAll('.lv-c')],
+      log: lv.querySelector('.lv-log'), outs: [...lv.querySelectorAll('.lv-out')],
+      n: lv.querySelector('.lv-n'), delta: lv.querySelector('.lv-delta'), when: lv.querySelector('.lv-when'),
+      counts: lv.dataset.counts.split(',').map(Number), deltas: JSON.parse(lv.dataset.deltas), labels: JSON.parse(lv.dataset.labels),
+      triggers: [...root.querySelectorAll('.d-steps [data-step]')],
+    }
+  })
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+  // Count the line total from the shown number to the step's number, so the size change reads as a change.
+  const tick = (r, to) => {
+    cancelAnimationFrame(r.raf)
+    const from = r.shown, t0 = performance.now() + (r.step >= 0 && to < from && r.wait ? r.wait : 0), dur = reduce.matches || from === to ? 0 : 700
+    const frame = now => {
+      const p = dur ? Math.min(1, Math.max(0, now - t0) / dur) : 1
+      r.shown = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)))
+      r.n.textContent = r.shown
+      if (p < 1) r.raf = requestAnimationFrame(frame)
+    }
+    r.raf = requestAnimationFrame(frame)
+  }
+  const apply = (r, k, first) => {
+    if (first) r.lv.classList.add('no-anim')
+    // tool steps strike their rules once the output has printed
+    r.wait = k >= 5 && !reduce.matches ? 700 : 0
+    r.lv.style.setProperty('--strike-delay', r.wait + 'ms')
+    let n = 1
+    for (const el of r.rows) {
+      const add = +el.dataset.add, del = el.dataset.del === undefined ? null : +el.dataset.del
+      const skip = el.dataset.skip === undefined ? null : +el.dataset.skip
+      const shown = add <= k && (del === null || k <= del)
+      el.classList.toggle('gone', !shown)
+      el.classList.toggle('is-new', k > 0 && add === k)
+      el.classList.toggle('is-del', del === k)
+      el.classList.toggle('is-skip', skip === k)
+      el.classList.toggle('is-tagged', k >= 4 && 'to' in el.dataset)
+      el.classList.toggle('is-move', k === 4 && 'to' in el.dataset)
+      if (!shown) continue
+      el.querySelector('.ln').textContent = el.classList.contains('d-fold') ? '' : n
+      n += +el.dataset.size
+    }
+    for (const c of r.commits) {
+      const s = +c.dataset.c
+      c.classList.toggle('gone', s > k)
+      c.classList.toggle('is-new', s === k && k < 4)
+    }
+    r.log.classList.toggle('off', k >= 5)
+    for (const o of r.outs) o.classList.toggle('off', +o.dataset.out !== k)
+    r.when.textContent = k === 3 ? 'after compaction' : ''
+    r.delta.textContent = r.deltas[k] || ''
+    r.lv.setAttribute('aria-label', r.labels[k])
+    if (first) { r.shown = r.counts[k]; r.n.textContent = r.shown; requestAnimationFrame(() => requestAnimationFrame(() => r.lv.classList.remove('no-anim'))) }
+    else tick(r, r.counts[k])
+  }
+  const update = () => {
+    for (const r of roots) {
+      const live = r.root.clientWidth >= 880
+      r.root.classList.toggle('is-live', live)
+      if (!live) { r.step = -1; continue }
+      const sc = scrollerOf(r.root)
+      const box = sc ? sc.getBoundingClientRect() : { top: 0, height: innerHeight }
+      const line = box.top + box.height * 0.45
+      let step = 0
+      for (const t of r.triggers) if (t.getBoundingClientRect().top <= line) step = +t.dataset.step
+      if (step === r.step) continue
+      apply(r, step, r.step === -1)
+      r.step = step
+      r.root.dataset.step = step
+    }
+  }
+  let queued = false
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update() }) } }
+  document.addEventListener('scroll', schedule, { capture: true, passive: true })
+  addEventListener('resize', schedule)
+  new ResizeObserver(schedule).observe(document.body)
+  update()
+})()
+</script>
+</body>
+</html>
