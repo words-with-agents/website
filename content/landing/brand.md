@@ -127,7 +127,7 @@ components:
 
 Source: `DESIGN.md` and `brand/marks.mjs` in the `wwa-brand` worktree (a draft, converted without an extraction; no live site exists yet), the Voice and Who they become of `content/landing/story.md`, and `content/landing/pages/homepage/prototype.md`. Confirmed on the hero of `content/landing/pages/homepage/wireframe.html`, rendered in `content/landing/brand/hero.html`.
 
-Decided by Maxi on 5 December 2026: one cobalt for the org and every library; libraries are told apart by their mark, not by color. The org mark is "levels".
+Decided by Maxi on 5 December 2026: one cobalt for the org and every library; libraries are told apart by their mark, not by color. The org mark was "levels"; on 10 December 2026 Maxi replaced it with the wheel (`brand/wwa-mark.svg`), drawn from the seal's Llull wheel, and picked it for the nav, the favicon and the avatar. The social card (`brand/wwa-social.png`) carries the seal.
 
 ## Overview
 
@@ -187,7 +187,8 @@ Marks are rectangles with a 0.5-unit corner radius, and dots. The page follows: 
 ### Landing page sections
 
 - **Nav:** the lockup (mark at 20px, then "Words With Agents" at 16px, Geist 600) on the left, three plain links in `muted`, `button-main` on the right. A 1px `line` bottom border on `background`.
-- **Hero:** centered. Display headline in `ink`, lede under it, then `button-main` beside `button-secondary`. Below, the visual: a `surface` card 640px wide with a `line` border, showing a rule struck out of AGENTS.md (a general TypeScript rule such as "no `any`", not a framework-specific one) and the check output that replaces it, in Geist Mono. The only accent is the check mark.
+- **Seal:** `brand/wwa-seal.svg`, picked by Maxi on 10 December 2026: a Llull wheel (MENS, REGVLAE, OPVS, INSTRVMENTA around the cobalt pivot) in a laurel, ringed by VERBA CVM AGENTIBVS and MMXXVI. It is an engraving, so the mark grammar's rules (blocks only, no circles, no strokes) don't apply to it. Use it whole, at 120px or larger; below that, use the wheel mark.
+- **Hero:** centered. The seal above the headline, 200px (136px on phones). Display headline in `ink`, lede under it, then `button-main` beside `button-secondary`. Below, the visual: a `surface` card 640px wide with a `line` border, showing a rule struck out of AGENTS.md (a general TypeScript rule such as "no `any`", not a framework-specific one) and the check output that replaces it, in Geist Mono. The only accent is the check mark.
 - **Problem:** two columns on a `sunk` band. Headline and prose left; visual right, a rules file and a diff in Geist Mono on a `surface` card. Inline code in `sunk` chips.
 - **Solution:** centered statement in h2 weight, the lede below in `muted`, then a wide block drawing.
 - **Principles:** two columns. The six principles as a plain run of paragraphs, each with its bold lead-in in ink. A text link to the manifesto in `accent`, underlined.
@@ -256,18 +257,18 @@ a { color: var(--wwa-accent); }
 
 ## Do's and Don'ts
 
-- Do build every mark on the grammar: 16 x 16 units; flat rectangles (0.5-unit radius) or dots on even units; blocks never touch, with at least 2 units between any two; at most 9 blocks; at most one block in the accent and the rest ink; ink covers 30 to 65% of the box. Run `node brand/marks.mjs` in the `wwa-brand` worktree to check.
-- Do use the org mark as the logo: the "levels" mark with "Words With Agents" in Geist 600. Mark height is the wordmark cap height x 1.6, and the gap is half the mark height.
+- Do build every library mark on the grammar: 16 x 16 units; flat rectangles (0.5-unit radius) or dots on even units; blocks never touch, with at least 2 units between any two; at most 9 blocks; at most one block in the accent and the rest ink; ink covers 30 to 65% of the box. Run `node brand/marks.mjs` in the `wwa-brand` worktree to check.
+- Do use the org mark as the logo: the wheel mark (a rim, the MENS ring, four diagonal dividers, four diamonds and a cobalt pivot, `brand/wwa-mark.svg`) with "Words With Agents" in Geist 600. It is the one mark drawn from the seal rather than on the block grammar; library marks stay on the grammar. Mark height is the wordmark cap height x 1.6, and the gap is half the mark height.
 - Do use one accent per view, and use it for the one thing the eye should find.
 - Do write library names in Geist Mono 600, lowercase, exactly as on npm.
 - Do keep the copy plain, specific and dry. One plain sentence beats two.
 - Don't use pure grey, `#000` or `#fff` for text. Neutrals stay at hue 106 to 107; text is `ink`, `muted` or `on-main-action`.
 - Don't put `muted` text on `sunk` at sizes under 14px, and don't use `accent` text on `dark` (use `dark-accent`) or `dark-accent` on a light surface.
-- Don't draw a mark with strokes, outlines, gradients, shadows, diagonals or letterforms, and don't put it in a circle, a gradient or a tile with a shadow. The only tile is `sunk`.
+- Don't draw a library mark with strokes, outlines, gradients, shadows, diagonals or letterforms, and don't put it in a circle, a gradient or a tile with a shadow. The only tile is `sunk`.
 - Don't use a second accent, status colors on a mark, gradients, glassmorphism, shadows, emoji or stock photos.
 - Don't print a "trusted by" strip, testimonials or stat rows; the story has none to show.
 - Don't use movement slogans or the words in the Voice avoid list of `story.md`.
 
 ### Prompt for any agent
 
-> Design for Words With Agents, an open-source org for developers who work with coding agents, so the feel is calm, dry and plain, like a project that says no on its own. Light mode is the default on warm neutrals (page `#fbfbfa`, cards white, wells `#f3f3f1`, text `#1c1c1a`, secondary `#6b6b66`, borders `#e4e4e0`, never pure grey, `#000` or `#fff` for text), with one cobalt accent `#1853c6` for the main button, links and focus, and `#84aefa` on the dark band. Type is Geist (headings 600, -0.02em, balanced) and Geist Mono for commands, numbers and library names in lowercase. Everything is flat: 1px borders, 8px buttons, 12px cards, no shadows, gradients or photos. Visuals and the logo are blocks on a 16-unit grid with 2-unit gaps and at most one accent block; the logo is the "levels" mark (four ink bars around a cobalt core) next to "Words With Agents" in Geist 600. Use the CSS starter in `content/landing/brand.md` and the copy from the page's `prototype.md` word for word.
+> Design for Words With Agents, an open-source org for developers who work with coding agents, so the feel is calm, dry and plain, like a project that says no on its own. Light mode is the default on warm neutrals (page `#fbfbfa`, cards white, wells `#f3f3f1`, text `#1c1c1a`, secondary `#6b6b66`, borders `#e4e4e0`, never pure grey, `#000` or `#fff` for text), with one cobalt accent `#1853c6` for the main button, links and focus, and `#84aefa` on the dark band. Type is Geist (headings 600, -0.02em, balanced) and Geist Mono for commands, numbers and library names in lowercase. Everything is flat: 1px borders, 8px buttons, 12px cards, no shadows, gradients or photos. Visuals are blocks on a 16-unit grid with 2-unit gaps and at most one accent block; the logo is the wheel mark (an ink ring with diagonal dividers, diamonds and a cobalt pivot, from the seal) next to "Words With Agents" in Geist 600. Use the CSS starter in `content/landing/brand.md` and the copy from the page's `prototype.md` word for word.
