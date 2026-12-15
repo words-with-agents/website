@@ -1,89 +1,70 @@
 ---
 phase: I
 title: Agent vs. chat
-description: Separate narrow preparation an agent can run on its own from the judgment, sign-off, and external messages that stay with you.
+description: In chat you choose each step. An agent can take several steps before it hands the work back.
+scene:
+  drawing: Handoff
+  steps:
+    - id: start
+      label: Notes
+    - id: try-the-same-job-both-ways
+      label: Draft
+    - id: where-should-it-stop
+      label: Approval
 ---
 
-Asking an assistant to summarize a call is low risk. Letting it read a record, draft a reply, and send the follow-up in one run breaks trust the first time a step misses. Once one step fails quietly, you stop trusting the rest and shut it off.
+You’ve just finished a call. You owe someone a follow-up email. How much of that job would you give an agent?
 
-In a chat, you steer every turn and see every answer before anything happens. With an agent, you hand over a goal, it runs several steps across files, websites, or apps, and you see the result afterwards. The same assistant can act as either, depending on how you use it.
+“Write the email” sounds like one task. It takes at least three decisions. What did you agree to? What can you promise? Who should see it?
 
-Hand off narrow prep you can check fast and undo. Keep judgment, sign-off, and external messages with you.
+An agent can find the lines in your notes where you agreed to a date. **You decide whether you can still meet it.**
 
-![Three questions before you hand off a task. Three yeses: hand it to an agent. Any no: keep it in a chat, or do it yourself.](./agent-vs-chat/handoff-test.svg)
+## Try the same job both ways
 
-## How to do it
+Start in chat if you’re still working out what you mean.
 
-You have three choices for any task: do it yourself, ask in a chat, or hand it to an agent.
+> Read these notes. Which dates did we agree to, and which ones did we only discuss? Quote the lines that tell you.
 
-| Way of working | Best fit | Example |
-| --- | --- | --- |
-| Do it yourself | Sensitive moments, final calls, or quick jobs | Writing a dismissal note, choosing whom to hire |
-| Ask in a chat | Exploring, drafting back and forth, testing an argument | Stress-testing a clause, sharpening a headline |
-| Hand it to an agent | Narrow, repeatable prep across files or records | Pulling call notes, sorting requests into a table |
+You read the quotes. One person said “Friday could work.” Nobody confirmed it. Now you can ask for a draft that leaves Friday open.
 
-Before handing off a task, ask three questions.
+Next week the call follows the same pattern. You know what you need. Give the agent the whole brief.
 
-1. **Can you check the result faster than doing it yourself?** If verifying every claim takes as long as doing the work, keep it.
-2. **If it goes wrong, can you undo it?** You can delete a draft. You cannot unsend an email, reverse a payment, or restore wiped data easily.
-3. **Could a new colleague do it on day one with the same brief?** If the work relies on unspoken history, write that down first or stay in a chat.
+> Read the attached notes. List each commitment and quote the line that supports it. Draft a follow-up email using only confirmed dates. Put open questions below the draft. Stop before sending.
 
-Three yeses mean the job fits an agent. Any no means stay in a chat or do it yourself.
+The difference is who picks the next step. In chat, you read the answer and decide what to ask. In the second version, the agent can look for dates, check the quotes and write the draft before you come back.
 
-**Hand off narrow prep.** Agents fit gathering, sorting, summarizing, drafting first passes, comparing documents, and reformatting messy tables.
+## Where should it stop?
 
-**Know when not to use an agent at all.** A medical protocol starts with when not to use the treatment. Do the same. Keep the work with you whenever it involves:
+Suppose the draft contains this sentence.
 
-- Judgment calls you must defend in a meeting, where blaming AI never clears you.
-- Sign-off on anything that carries your name or signature.
-- Sending messages, spending money, deleting data, or editing shared records without review.
-- Sensitive moments with a person, such as hiring, dismissal, medical calls, or legal advice.
+> We’ll deliver the report on Friday.
 
-When an agent helps prepare one of these, separate drafting from acting. Give the drafting step no permission to send, pay, or delete.
+You can delete it in a second. If the email has gone out, the customer may already be planning around Friday.
 
-**Split big work into checkable pieces.** Break multi-step work into stages that each end in a file or table you can inspect. Keep exploring separate from proving or deciding.
+That’s a useful place to draw the line. Give the agent access to the notes and somewhere to write a draft. Where the app lets you choose, leave sending turned off.
 
-**Write a short plain-text brief.** Put five things in a plain text file: the goal, the inputs, what done looks like, what it must not do, and when to stop and ask. Any tool can read it, and a colleague can reuse it.
+## Three questions before you hand over a job
 
-**Time your first few handoffs.** People often feel faster with AI even when setup and checking take longer than working by hand. Time the full round trip on your first few runs and cut handoffs that lose time.
+1. **Can you check it quickly?** A list of dates with quotes is easy to compare with the notes. A long summary with no references takes another reading of the whole call.
+2. **Can you undo a mistake?** A draft is easy to replace. A message, a payment or a change to a shared record can be hard to take back.
+3. **Could a new colleague follow the brief?** If the job depends on a promise you made in the hallway, write it down first.
 
-The next two guides pick up after the handoff: [Checks over reminders](./checks-over-reminders.md) catches mistakes between steps, and [Review on the artifact, not in the chat](./review-on-the-artifact.md) covers reading the result.
+If one answer is no, make the job smaller. You can hand over the search for evidence and keep the decision.
 
-## Field notes
+## How this works elsewhere
 
-**Sales.** An account manager lets an agent pull CRM notes and history to draft follow-up emails for each deal stage. The agent cannot send. Each morning she reviews the drafts, adjusts delicate wording, and sends them herself.
+**Research.** Ask for a table of papers, each with a page number and a short quote. Read the relevant pages yourself before you decide which findings support the argument.
 
-**PhD literature review.** A doctoral student separates finding papers from judging the argument. The agent gathers abstracts and formats citations into a table. She reads the papers, decides what supports the chapter, and writes the prose.
+**Finance.** Ask for a list of invoices that differ from the purchase orders. Have the agent show both amounts. The person responsible for payments decides what to release.
 
-**Mathematics.** A mathematician separates exploring from proving. The agent tests small cases, runs calculations, and looks for patterns. He checks every line of the proof by hand.
+**Software.** Ask an agent to reproduce a bug and write a test that fails. Read the test. If it describes the behavior you want, the agent can work on a fix.
 
-**HR.** An HR lead lets an agent transcribe interviews and copy exact quotes into the record, so nobody misremembers what was said. She does not let it score candidates or write sensitive replies to staff.
+## Is it saving you time?
 
-## You may know it as
+Time a whole job once. Include writing the brief, finding the right files, checking the result and asking for corrections. Compare that with doing the same kind of job yourself.
 
-Every major AI assistant now has an agent mode next to its chat, for multi-step deliverables, office files, web browsing, and spreadsheets. The dated section below names them. Across major vendors, built-in controls pause before actions that send, spend, delete, or share. Staying with your assistant's built-in mode is the right call when the work is personal, occasional, and lives inside apps you already use.
+The result may surprise you. In a [2025 study by METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), 16 experienced developers expected AI tools to speed them up. On the projects they knew well, the tasks took 19% longer with those tools. That result belongs to those developers, tools and tasks. Measure your own.
 
-## Where it stops
+## Try it on your next call
 
-Built-in modes stop being enough when:
-
-- You keep retyping background notes every week because your brief sits in old chats.
-- A colleague runs your setup and gets weak results because your examples stayed in your account.
-- A scheduled run touches dozens of records, turning step-by-step approval into rubber-stamping.
-- You cannot tell in 30 seconds what changed before clicking approve.
-
-## Details as of December 2026
-
-These product names, approval settings, and study numbers will change, while the habit of separating narrow prep from human judgment stays.
-
-**Built-in agent modes.**
-
-- **ChatGPT Work.** OpenAI retired "agent mode" and moved longer multi-step work and finished deliverables to [ChatGPT Work](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex), with on-screen approve or decline controls. Under [app permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt), sending emails, messages, comments, or invitations, and purchases, prompt Deny or Allow once, while "Allow all tools" skips prompts.
-- **Claude.** [Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) has three approval modes: Manual pauses before actions, Auto runs an automated safety review, and Skip checks only tools set to "Always ask". [Claude in Chrome](https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely) pauses for approval and can confirm every action, leaving you responsible for published content, sent messages, and purchases. [Claude for Excel](https://claude.com/docs/office-agents/excel) confirms risky actions, warns before overwriting data, and says it is not recommended for final client deliverables without human review.
-- **Microsoft 365 Copilot.** [Word, Excel, and PowerPoint Agents](https://support.microsoft.com/en-us/office/365-copilot-app/get-started-with-word-excel-and-powerpoint-agents-in-microsoft-365-copilot) generate a file, show a preview, and save it to OneDrive to open and polish. [Researcher](https://learn.microsoft.com/en-us/copilot/manage/faq-researcher) runs deep multi-step research with citations.
-- **Google Gemini Tasks.** Formerly Gemini Agent and Spark, [Tasks](https://support.google.com/gemini/answer/16596215) confirms before sending communications, deleting data, sharing sensitive info, making purchases, or completing financial transactions, and lets you confirm planned edits to shared documents.
-
-**Studies on boundary and speed.**
-
-- **Inside vs. outside the boundary.** In a September 2023 [Harvard Business School and BCG study](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4573321) of 758 consultants, Dell'Acqua and colleagues found AI users completed 12.2% more tasks, 25.1% faster, with over 40% higher quality on 18 tasks inside what AI could handle. On a task just outside it, they were 19 percentage points less likely to reach a correct answer.
-- **Perceived vs. actual speed.** In a July 2025 [METR study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) of 16 experienced open-source developers across 246 real tasks with early-2025 tools, developers took 19% longer with AI. Beforehand they expected a 24% speedup, and afterwards still believed AI sped them up by 20%.
+Give the agent one set of notes and ask for a draft. Can you point to the source of every promise? If a date slips through, [build a check for it](./checks-over-reminders.md). To correct a particular sentence, [leave the comment on the draft](./review-on-the-artifact.md).

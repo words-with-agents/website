@@ -38,17 +38,11 @@
 }
 .spread p { margin-top: 22px; }
 .problem p:last-child { color: var(--quiet); }
-.blueprint svg {
-  transform: rotate(1.6deg);
-  width: 100%;
-  color: var(--wove);
-  background: var(--paper), var(--cyanotype);
-  border: 8px solid #fffef9;
-  box-shadow: 0 1px 2px #19191030, 2px 6px 10px #19191016, 5px 15px 26px #1919100d;
-}
 .blueprint figcaption { font-size: var(--note); font-style: italic; text-align: center; margin-top: 16px; }
 .colophon { grid-template-columns: 47.5% 43%; margin-top: 126px; }
 .colophon img { mix-blend-mode: multiply; }
+.dark .seal { filter: invert(1) sepia(.18) brightness(.88); mix-blend-mode: screen; }
+.dark .colophon img { filter: sepia(.16) brightness(.76); mix-blend-mode: normal; }
 .colophon .signature { font: italic 26px/1.1 var(--face); margin: 14px 0 29px; }
 .signature a { text-decoration: none; }
 .signature a:hover { text-decoration: underline; }
@@ -63,7 +57,6 @@
     width: min(510px, 100% - 48px);
     gap: 36px;
   }
-  .blueprint svg { border-width: 5px; }
 }
 @media (max-width: 720px) {
   .hero { padding-top: 28px; }

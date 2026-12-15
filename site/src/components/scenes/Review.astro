@@ -1,0 +1,28 @@
+<svg viewBox="0 0 480 340" aria-hidden="true">
+  <text x="240" y="41">Orders this quarter</text>
+  <g class="ink">
+    <path d="M55 265H425" />
+    {[84,174,264,354].map((x, i) => (
+      <path d={`M${x} 265v-${[118,165,144,99][i]}h42v${[118,165,144,99][i]}`}
+        class:list={{ target: i === 2 }} />
+    ))}
+  </g>
+  {['North','South','East','West'].map((label,i) => <text x={105 + i*90} y="298">{label}</text>)}
+  <text class="old" x="285" y="107">48</text>
+  <text class="new" x="285" y="125">42</text>
+  <g class="pointer">
+    <circle class="dot" r="7" />
+    <path d="M0 0L45 -45H100" class="ink" />
+    <text x="76" y="-57">42</text>
+  </g>
+  <g class="hint"><text x="103" y="77">Q3 sheet</text><text x="103" y="103">East · 42</text></g>
+</svg>
+<style>
+  .pointer { transform: translate(336px, 137px); transition: transform .3s ease-in-out, opacity .2s ease; }
+  :global([data-step="1"]) .pointer { transform: translate(285px, 121px); }
+  .target { transform-origin: 285px 265px; transition: transform .3s ease-in-out; }
+  :global([data-step="1"]) .target, :global([data-step="2"]) .target { stroke: var(--leaf); }
+  :global([data-step="2"]) .target { transform: scaleY(.875); }
+  .new, :global([data-step="2"]) .pointer, :global([data-step="2"]) .old { opacity: 0; }
+  :global([data-step="2"]) .new { opacity: 1; }
+</style>

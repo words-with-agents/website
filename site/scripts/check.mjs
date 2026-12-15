@@ -58,7 +58,9 @@ check(/<img\b[^>]*src="[^"]*seal\.svg"[^>]*alt="[^"]{10,}"/i.test(body), 'seal s
 // Copy rules
 const words = visible.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length
 check(words <= WORD_BUDGET, `visible words <= ${WORD_BUDGET}`, String(words))
-const jargonHits = JARGON.filter(j => new RegExp(`(^|[^\\p{L}])${j.replace('.', '\\.')}($|[^\\p{L}])`, 'iu').test(visible))
+// Guide titles are the guides' own words: a guide for developers may name its subject.
+const ownCopy = text(body.replace(/<ul class="entries">[\s\S]*?<\/ul>/, ' '))
+const jargonHits = JARGON.filter(j => new RegExp(`(^|[^\\p{L}])${j.replace('.', '\\.')}($|[^\\p{L}])`, 'iu').test(ownCopy))
 check(jargonHits.length === 0, 'no developer jargon or placeholders', jargonHits.join(', '))
 const headings = [...body.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(m => text(m[1]))
 check(!headings.some(h => BANNED_HEADINGS.test(h)), 'no FAQ, pricing, how-it-works or testimonial section', headings.filter(h => BANNED_HEADINGS.test(h)).join(' | '))
@@ -81,10 +83,18 @@ check(imgsNoAlt.length === 0, 'every img has alt', String(imgsNoAlt.length))
 const { phases } = copy.guides
 const guideDir = join(root, '../content/guides')
 const guides = readdirSync(guideDir).filter(file => file.endsWith('.md')).map(file => {
-  const { frontmatter: { phase, title } } = parseFrontmatter(readFileSync(join(guideDir, file), 'utf8'))
+  const { frontmatter: { phase, title, scene } } = parseFrontmatter(readFileSync(join(guideDir, file), 'utf8'))
   const path = `guides/${file.slice(0, -3)}.html`
   check(typeof phase === 'string' && Object.hasOwn(phases, phase), `${file} has a valid phase`, phase)
   const page = existsSync(join(dist, path)) ? readFileSync(join(dist, path), 'utf8') : ''
+  if (scene) {
+    const drawing = page.match(/<figure class="scene"[^>]*>([\s\S]*?)<\/figure>/)?.[1] ?? ''
+    const steps = [...drawing.matchAll(/<a href="#([^"]+)"[^>]*>(.*?)<\/a>/g)]
+    check(drawing.includes('<svg') && steps.length === 3 && scene.steps.every(({ id, label }, i) =>
+      steps[i][1] === id && text(steps[i][2]) === label), `${file} links the illustration to all three steps`)
+    const offsets = steps.map(([, id]) => page.indexOf(`id="${id}"`))
+    check(offsets.every((pos, i) => pos > (offsets[i - 1] ?? -1)), `${file} has matching sections in reading order`)
+  }
   const links = [...page.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)]
   check(links.some(([, href, label]) => href === `../guides/#phase-${phase}`
     && text(label) === `${phase} ${phases[phase]}`),
@@ -93,6 +103,33 @@ const guides = readdirSync(guideDir).filter(file => file.endsWith('.md')).map(fi
 })
 
 function readPage() {
+  const picker = document.getElementById('theme')
+  const chooseTheme = theme => {
+    picker.value = theme
+    picker.dispatchEvent(new Event('change'))
+    return getComputedStyle(document.documentElement).colorScheme
+  }
+  const themes = ['dark', 'light', 'system'].map(chooseTheme)
+  const themeSwitches = themes[0] === 'dark' && themes[1] === 'light'
+    && themes[2] === (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  const scene = document.querySelector('.scene')
+  if (scene) {
+    const links = scene.querySelectorAll('a')
+    const steps = [0, 1, 2, 1, 0].map(index => {
+      document.getElementById(links[index].hash.slice(1)).scrollIntoView()
+      window.dispatchEvent(new Event('scroll'))
+      return [scene.dataset.step, links[index].getAttribute('aria-current')]
+    })
+    const prose = document.querySelector('.prose')
+    return {
+      themeSwitches,
+      steps,
+      overflow: document.documentElement.scrollWidth > innerWidth,
+      textOnLeft: prose.getBoundingClientRect().right <= scene.getBoundingClientRect().left,
+      garamond: getComputedStyle(prose).fontFamily.includes('EB Garamond'),
+    }
+  }
+
   const entries = [...document.querySelectorAll('.entries a')].map(link => ({
     href: link.pathname,
     title: link.innerText,
@@ -101,6 +138,7 @@ function readPage() {
   const seal = document.querySelector('.seal')
   const h1 = document.querySelector('h1')
   return {
+    themeSwitches,
     volumes: [...document.querySelectorAll('#guides ol > li')].map(row => ({
       id: row.id,
       phase: row.querySelector('.roman')?.innerText,
@@ -134,10 +172,11 @@ if (!shell) {
       document.body.append(result)
     })
   </script>`
-  const pages = ['', 'guides/']
+  const pages = ['', 'guides/', 'guides/seven-ways-to-say-a-prompt.html']
+  const probePath = dir => dir.endsWith('.html') ? 'guides/__scene-probe.html' : dir + '__probe.html'
   for (const dir of pages) {
-    const source = readFileSync(join(dist, dir, 'index.html'), 'utf8')
-    writeFileSync(join(dist, dir, '__probe.html'), source.replace(/<\/body>/i, `${probe}</body>`))
+    const source = readFileSync(join(dist, dir.endsWith('.html') ? dir : dir + 'index.html'), 'utf8')
+    writeFileSync(join(dist, probePath(dir)), source.replace(/<\/body>/i, `${probe}</body>`))
   }
   const server = spawn('python3', ['-m', 'http.server', String(PORT), '-b', '127.0.0.1', '-d', dist], { stdio: 'ignore' })
   await new Promise(r => setTimeout(r, 700))
@@ -147,10 +186,19 @@ if (!shell) {
     for (const dir of pages) for (const [size, w, h, minH1] of [['desk', 1440, 900, 44], ['phone', 390, 844, 30]]) {
       const name = `${dir || 'home/'}${size}`
       const args = ['--no-sandbox', '--disable-gpu', '--hide-scrollbars', `--window-size=${w},${h}`, '--virtual-time-budget=5000']
-      const dom = spawnSync(shell, [...args, '--dump-dom', `http://127.0.0.1:${PORT}/${dir}__probe.html`], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 }).stdout ?? ''
+      const dom = spawnSync(shell, [...args, '--dump-dom', `http://127.0.0.1:${PORT}/${probePath(dir)}`], { encoding: 'utf8', timeout: 60000, maxBuffer: 64 * 1024 * 1024 }).stdout ?? ''
       const raw = dom.match(/<output id="__probe">([^<]*)<\/output>/)?.[1]
       if (!raw) { check(false, `${name}: page rendered`, 'no probe output'); continue }
       const r = JSON.parse(raw.replace(/&quot;/g, '"').replace(/&amp;/g, '&'))
+      check(r.themeSwitches, `${name}: switches between dark, light and the system preference`)
+      if (dir.endsWith('.html')) {
+        check(r.steps?.every(([step, current], i) => Number(step) === [0, 1, 2, 1, 0][i] && current === 'step'),
+          `${name}: drawing follows the reader in both directions`)
+        if (size === 'desk') check(r.textOnLeft, `${name}: text sits to the left of the drawing`)
+        check(r.garamond, `${name}: guide uses the homepage typeface`)
+        check(!r.overflow, `${name}: no horizontal scroll`)
+        continue
+      }
       check(r.volumes.length === 7 && Object.entries(phases).every(([phase, title], i) => {
         const volume = r.volumes[i]
         return volume?.id === `phase-${phase}` && volume.phase === phase && volume.title === title
@@ -182,7 +230,7 @@ if (!shell) {
     }
   } finally {
     server.kill()
-    for (const dir of pages) rmSync(join(dist, dir, '__probe.html'), { force: true })
+    for (const dir of pages) rmSync(join(dist, probePath(dir)), { force: true })
   }
 }
 

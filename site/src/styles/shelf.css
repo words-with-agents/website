@@ -27,6 +27,7 @@
   box-shadow: 0 2px 2px #22180826, 0 7px 10px #22180812, 0 14px 20px #2218080d;
 }
 
+.dark .shelf::after { filter: brightness(.36); }
 .volume {
   --dye: var(--buckram);
   display: flex;
@@ -64,8 +65,8 @@
   mask: url("/favicon.svg") center/contain no-repeat;
 }
 span.volume {
-  --dye: color-mix(in srgb, var(--buckram) 76%, var(--wove));
-  color: color-mix(in srgb, var(--wove) 88%, var(--buckram));
+  --dye: color-mix(in srgb, var(--buckram) 76%, var(--ivory));
+  color: color-mix(in srgb, var(--ivory) 88%, var(--buckram));
 }
 span.volume::before { opacity: .42; }
 a.volume:is(:hover, :focus-visible) { transform: translateY(-6px); }
