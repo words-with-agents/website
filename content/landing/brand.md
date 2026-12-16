@@ -166,9 +166,9 @@ Marks are rectangles with a 0.5-unit corner radius, and dots. The page follows: 
 - **Main button** (`button-main`): cobalt fill, `on-main-action` text, label type, 8px radius. One per view. Text is "Read the guides".
 - **Secondary button** (`button-secondary`): background fill, ink text, 1px `line` border. "Join Discord" sits here once the server opens.
 - **Cards and visuals** (`card`): `surface` fill, 1px `line` border, 12px radius, 24px padding.
-- **Badges and chips** (`badge`): `sunk` fill, Geist Mono. The "stand-in" label on a placeholder visual is one.
+- **Badges and chips** (`badge`): `sunk` fill, Geist Mono. The status of a guide ("Starter guide", "Coming next") and the "stand-in" label on a placeholder visual are badges.
 - **Images:** no photos and no stock art. Visuals show the work the copy names, drawn flat in a `surface` card: a workflow card with one step marked failed, a report excerpt with a flagged figure, a permission checklist, a draft with change marks, a table or a simple diagram. Labels, statuses and numbers are in Geist Mono. Real tool output (terminal text, diffs) appears only where a guide links a tool. No decorative dots, corner markers or abstract shapes: each element in a visual must be something the copy names. The seal is the only engraving.
-- **Icons:** none by default. Use a block or a dot from the mark grammar when a bullet is needed.
+- **Icons:** none, and no emoji. A status is a word in a `badge` ("Starter guide", "Coming next"), never an icon. Inside a visual, a passed, failed or flagged step is a word or a plain mark in Geist Mono, with the accent on at most one of them. Lists use plain bullets or numbers.
 
 ### Landing page sections
 
