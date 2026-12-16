@@ -25,6 +25,7 @@
 
 - **Hero H1:** "Working with agents is a craft."
 - **Hero Subhead:** "An open manual of plain guides and open tools for anyone working with AI agents, in any field."
+- **Slogan (title tag, footer, social bio; picked by Maxi, 2026-12-16):** "Plain principles for working with AI agents."
 - **Problem H2:** "Most mistakes with agents have nothing to do with the model."
 - **Problem Subhead:** "They happen in the work around it: what you hand off, how you check the output, and where you keep what worked."
 

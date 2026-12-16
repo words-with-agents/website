@@ -4,7 +4,7 @@
 
 Based on: `content/landing/pages/homepage/brief.md`, `content/landing/product.md`, `content/landing/features.md`, `content/landing/story.md`, `content/landing/research/icp.md`, `content/landing/competitors.md`, `content/landing/proof/proof.md`, and `content/landing/seo-brief.md` (missing: published starter guides, Discord invite URL, and direct reader interviews).
 
-- **Title tag:** Words With Agents: Plain guides for working with AI agents
+- **Title tag:** Words With Agents: Plain principles for working with AI agents
 - **Meta description:** An open manual of plain guides and open tools for working with AI agents in any field. Preview the seven-question map and starter outlines for handoffs, checks, and review.
 <!-- TODO: launch swap Meta description once the three starter guides publish: "An open manual of plain guides and open tools for working with AI agents in any field. Learn what to hand off, how to check output, and how to review fast." -->
 - **URL:** /
@@ -169,7 +169,7 @@ Based on: `content/landing/pages/homepage/brief.md`, `content/landing/product.md
 
 ## 16. Footer
 
-**Body:** "Words With Agents · An open manual of plain guides and open tools. Links: 'The problem' (#problem), 'The seven questions' (#features), 'Open tools on GitHub' (https://github.com/words-with-agents). Open source: 12 MIT-licensed tools on GitHub, 11 published on npm."
+**Body:** "Words With Agents · Plain principles for working with AI agents. Links: 'The problem' (#problem), 'The seven questions' (#features), 'Open tools on GitHub' (https://github.com/words-with-agents). Open source: 12 MIT-licensed tools on GitHub, 11 published on npm."
 
 <!-- TODO: at launch, add 'Join Discord' link to Footer once the Discord server invite URL is created -->
 <!-- TODO: add final privacy notice and site license link before launch (website repo is currently private pre-launch; 12 public tool repos on GitHub are MIT-licensed) -->
