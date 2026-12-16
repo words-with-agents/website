@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Words With Agents: Plain guides for working with AI agents",
+    "title": "Words With Agents: Plain principles for working with AI agents",
     "description": "An open manual of plain guides and open tools for working with AI agents in any field. Start with handoffs, checks, and review. Free, no account."
   },
   "links": {
@@ -51,6 +51,6 @@
     "signature": "Maxi"
   },
   "footer": {
-    "line": "Open manual, open tools."
+    "line": "Plain principles for working with AI agents."
   }
 }
