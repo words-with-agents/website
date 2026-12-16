@@ -30,7 +30,7 @@ State how to verify the result, including a failure or exception when it changes
 
 ## Start from the template
 
-For a new guide, copy [template.md](template.md) to `content/guides/<slug>.md` and replace all of its text. Its topic, files and numbers are samples. Replace `[slug]` in image paths.
+For a new guide, copy [template.md](template.md) to `content/guides/<slug>.md` and replace all of its text. Its topic, files and numbers are samples. Its diagram is [template/folder-vs-copy.svg](template/folder-vs-copy.svg). Draw the guide's own in that style, save it as `content/guides/<slug>/<figure>.svg` and replace `[slug]` in the image path.
 
 Keep its order when the subject allows it.
 
