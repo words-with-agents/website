@@ -1,52 +1,47 @@
 # Opening: homepage, story-led
 
-Lead: story
-
 ## 2. Hero
 <!-- Layout: split -->
 
-**Headline:** "Stop adding rules your coding agent skips. Run a check instead."
-**Subhead:** "Hand work to your agent without re-reading every diff for the same mistakes. Words With Agents builds free, open-source checks that move proven fixes from CLAUDE.md and AGENTS.md into your project."
-**Checklist:**
-- ✓ Run `vite-doctor` on Nuxt, Vue, Nitro and Vite with no config, or check product words with `glosslint` and one `.agents/glossary.md`
-- ✓ Get the file, line and fix on findings, with compact agent output in `vite-doctor`
-- ✓ Use in CI or pre-commit. `glosslint` exits 1 on findings, and `vite-doctor` exits 1 on warnings with `--max-warnings 0`
+**Headline:** "Working with agents is a craft."
+**Subhead:** "An open manual of plain guides and open tools for anyone working with AI agents, in any field."
 
-**CTA Primary:** `Follow on GitHub` → https://github.com/words-with-agents
-**Next to the button:** "Free and open source. No account or card. One click, undo any time."
-**CTA Secondary:** `Read the manifesto` → https://drop.vitehub.dev/d/qjg26h92f6h5/manifesto-ship-the-check
-<!-- TODO: needs final site URL for the manifesto once published -->
+**CTA Primary:** `Read the guides` → #features
+**Next to the button:** "Free to read, with no account or paywall. The starter guides are in progress, and each question opens its working outline."
+<!-- TODO: launch swap Next to the button once the three starter guides publish: "Free to read, with no account or paywall. Works in Claude or ChatGPT without code." -->
 
-> **Visual:** Example output: check flags $fetch with line and fix (file: proof/screenshots/vite-doctor-nuxt0026-failing.png)
-<!-- TODO: needs real-project screenshot of an agent-broken rule caught and fixed -->
-> **Badge:** 27,000+ npm downloads for vite-doctor in the week read 4 Dec 2026
+> **Visual:** Engraved Llull wheel seal on warm paper (file: brand/wwa-seal.svg)
 
 ---
 
 ## 4. Problem
 <!-- Layout: cards -->
 
-**Headline:** "Your rules file works right up until you stop watching."
-**Subhead:** "Claude Code, Codex and Cursor read CLAUDE.md and AGENTS.md as extra context. Nothing stops the diff when the agent skips a line."
+**Headline:** "Most mistakes with agents have nothing to do with the model."
+**Subhead:** "They happen in the work around it: what you hand off, how you check the output, and where you keep what worked."
 
-### An hour in, the rule slips
-Your agent follows the file at the start of a task. Then compaction hits or the session runs long, and you open a diff to find CLAUDE.md ignored again.
+### Handing off the whole job at once
 
-> **Visual:** Compaction notice above a diff breaking a top rule
+**Body:** "Asking AI to summarize a call is low risk. Having it read a record, draft the reply, and file the follow-up in one run is where things break. Once one step gets it wrong often enough, nobody trusts the rest either, and you shut the workflow off."
 
-### Every fix turns into another paragraph
-The agent breaks a rule, so you add another paragraph to AGENTS.md. The file grows until other rules lose weight, and you burn your weekly limit on rework.
+> **Visual:** Three-step workflow card with one step marked failed
 
-> **Visual:** Bloated AGENTS.md diff adding another bold warning paragraph
+### A polished report that's quietly wrong
 
-### The agent guesses from stale memory and reports success
-In a Nuxt or Vue app, it puts $fetch in setup or invents props and slots from an older release. In your docs, it uses the wrong product term and reports success.
+**Body:** "An early step misses a pricing table, invents a citation, or bends a figure to fit the conclusion. Every step after it keeps going on bad input. By the time the report reaches you, it reads smoothly. Adding another reminder to the prompt won't fix it."
 
-> **Visual:** Green agent success message beside raw setup fetch
+> **Visual:** Clean report excerpt with one flagged figure mismatch
 
-### Next session starts from zero
-You walk the agent through a project quirk until it gets it right, then the session ends. Next morning, or after switching agents when a limit runs out, you explain it all over again.
+### You still have to explain it in the meeting
 
-> **Visual:** Blank new chat repeating yesterday's correction word for word
+**Body:** "Saying the AI wrote it won't get you off the hook when a client or manager asks where a number came from. If the agent only chats about the work, checking every line is a slog. You end up redoing the draft yourself."
+
+> **Visual:** Long chat transcript beside an unread draft document
+
+### What worked last week stays trapped in an old chat
+
+**Body:** "You get a solid result once, then the same chat stops following your rules by your next meeting. Hand that prompt to a colleague and it falls flat, because the account background, tone rules, and one example of good work stayed behind."
+
+> **Visual:** Two side-by-side chats missing the same context note
 
 ---

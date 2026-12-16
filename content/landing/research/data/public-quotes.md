@@ -1,233 +1,199 @@
-# Public quotes: developers describing the problems Words With Agents tools address
+# Public quotes: working with AI agents
 
-Collected 2026-12-04, read only. 59 verbatim quotes, no names or handles. Quotes are trimmed with "…" only at the edges or between sentences; no word was changed (markdown line breaks collapsed to spaces; a leading `@` mention of the org's founder was dropped from X replies). Dates are the post date shown by the source (GitHub: the date the issue was opened).
+Collected 2026-12-11 for Step 2 (`lp-research`) of Words With Agents.
 
-## Sources searched, counts, blocks
+## Sources checked
 
-| Source | What I ran | Quotes used |
-|---|---|---|
-| GitHub issues (`gh api`, search API) | org repos `words-with-agents/*` (issues list), then broad searches: CLAUDE.md ignored, agent keeps making the same mistake / AGENTS.md, MCP tools context bloat, sync skills across agents and machines, MCP schema rejected per client, Nuxt/Vue agent mistakes, CLI output for agents | 20 |
-| X, through Executor SuperX (replies to the org founder's posts; live reads of his timeline) | replies to the post asking where agents struggle writing Nuxt, to the Nuxt skills evals thread, to the readerly post | 16 |
-| Hacker News (Algolia comments API) | about 30 queries on the same themes | 23 |
-| Reddit | r/ClaudeAI, r/cursor, r/ClaudeCode search.json | 0 |
-
-**Blocked:** Reddit returned HTTP 403 on `www.reddit.com/r/<sub>/search.json` (tested ClaudeAI, cursor, ClaudeCode; the others were not tried after the first three failed). No browser used, as instructed.
-
-**Empty or thin:** the org's own repos (`vite-doctor`, `glosslint`, `loadsheet`, `readerly`, `is-mcp-ok`, `fleetrc`, `skillrc`) have only pull requests from the maintainers, no outside issues or discussions yet. `nuxt/vite-doctor` does not exist on GitHub (404). The X search tools I found (`triage_posts`, `search_leads`) spend credits, so I did not use them; X quotes come only from replies to the founder's posts, so they skew to Nuxt people. Two X post reads hit a rate limit. HN search is fuzzy and returned nothing for long queries about Nuxt/Vue and agent-readable CLI output: the "CLI output for agents vs people" and "MCP differs per client" themes are the thinnest.
-
-Role labels say what the person was doing, not who they are. Some HN and GitHub authors are also selling a tool in the same comment; where that is the case the role says so.
+- **Reddit (via Redlib):** `r/AI_Agents`, `r/aiagents`, `r/CRM`, `r/PhdProductivity`, `r/UXDesign`, `r/PromptEngineering`, `r/legaltech`, `r/ClaudeAI`, `r/ProductMarketing`, `r/CustomerSuccess`, `r/ACCA`, `r/Accounting`, `r/humanresources`, `r/MarketingandAI` (20 threads fetched across product marketing, customer success, finance/accounting, HR, sales, legal, academic research, UX design, operations, and multi-step agent workflows).
+- **Hacker News (via Algolia search API):** 10 targeted queries across 2025-01 to 2026-12 covering agent mistakes, non-technical understanding, trust/approval, sales, research citations, instructions, and human-in-the-loop workflows (7 threads selected).
+- **Blocked or limited:** Redlib returned HTTP 404 (`CONTENT_UNAVAILABLE`) for subreddit-scoped search on `r/ClaudeAI` (global search + direct thread fetch worked for `1ux9br7`). Direct `reddit.com/*.json` requests return HTTP 403 from this environment, and Redlib's `get_post` response exposes only `author`, `score`, `body`, and `truncated` per comment (no comment IDs, permalinks, or timestamps). Reddit quotes therefore link to the thread URL and mark `date not shown`. Every omission is marked `[...]`. No usernames are included; roles are marked `stated` when the author named their role and `inferred` otherwise.
 
 ---
 
-## 1. GitHub issues
+## Quotes
 
-### Agents ignore CLAUDE.md / AGENTS.md, repeat mistakes
+1. "I've been trying out/building with AI agents, and honestly, the reliability is driving me crazy. For anything multi-step, it feels like a roll of the dice whether it completes the task right or quietly breaks on step three."
+   - Role/source: Inferred role: builder trying multi-step agents, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1xc50g6
 
-1. "Claude Code acts as if CLAUDE.md files don't exist or are optional suggestions"
-   Claude Code user, GitHub issue on anthropics/claude-code, 2025-06-24 — https://github.com/anthropics/claude-code/issues/2544
+2. "the silent part is the real problem, more than the failure rate. a step that errors is cheap, a step that returns something plausible and wrong poisons every step after it. checking each output against something that isn't the model fixed most of mine."
+   - Role/source: Inferred role: agent workflow practitioner, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1xc50g6
 
-2. "Currently none - manually reminding Claude Code of rules in each session, but even then compliance is inconsistent."
-   Claude Code user (answering "Workaround"), GitHub issue on anthropics/claude-code, 2025-06-24 — https://github.com/anthropics/claude-code/issues/2544
+3. "Even if each step is 95% reliable, 10 dependent steps would only have about a 60% chance of all succeeding if errors were independent. Retries help, but without state validation, checkpoints and proper recovery, they can just repeat the same mistake. Feels like reliability engineering matters as much as the model itself here."
+   - Role/source: Inferred role: agent workflow practitioner, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1xc50g6
 
-3. "Claude performs the Read tool call on CLAUDE.md, shows it in the tool output, but then violates the instructions in the very next turn."
-   Developer using Claude Code 8+ hours a day, GitHub issue on anthropics/claude-code, 2026-02-25 — https://github.com/anthropics/claude-code/issues/28469
+4. "Most orchestrators branch on what the agent says ('task complete'). I call that the 'Narrated Ledger'. The issue is 'task complete' is just a token. If Step 3 runs perfectly but acts on stale data, it will still report 'task complete'. Your system sees 'task complete', triggers Step 4 and 5, and you now have agents working perfectly well on a completely invalid premise. That's your silent drift."
+   - Role/source: Inferred role: production agent builder, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1xc50g6
 
-4. "After context compaction triggers, Claude loses critical information from CLAUDE.md and MEMORY.md files. Rules like "NEVER push to main branch" (production ERP) or "NEVER overwrite production config" get forgotten."
-   Developer using Claude Code 8+ hours a day, GitHub issue on anthropics/claude-code, 2026-02-25 — https://github.com/anthropics/claude-code/issues/28469
+5. "It's a mismatch between intent and understanding. You ask it to do some research, maybe collect some data from forums on Reddit and before you know it's written 8,000 lines of code and asking for permission to signup to a scrapping service for $50 a month"
+   - Role/source: Inferred role: practitioner managing agents, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1xc50g6
 
-5. "it ignores the instructions, rules and skills it has loaded; … it repeats mistakes that are documented in its own loaded rules; it burns the weekly limit on rework."
-   Heavy daily Claude Code user, GitHub issue on anthropics/claude-code, 2026-10-27 — https://github.com/anthropics/claude-code/issues/105477
+6. "Everything that can be handled deterministically, should be handled by a script. That means, your typical agentic workflow is a mix of: Inference, i.e. LLM usage, Script execution, e.g. Python calls, Data exchange, i.e. API invocation using structured data. And LLM usage is quite often the smallest part."
+   - Role/source: Inferred role: enterprise workflow builder, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1xc50g6
 
-6. "Users shouldn't have to stack a CLAUDE.md rule + memory entries + enforcement hooks just to get clean code, and that still working partially."
-   Claude Code user, GitHub issue on anthropics/claude-code, 2026-06-07 — https://github.com/anthropics/claude-code/issues/65961
+7. "Using AI to summarize calls or suggest what to do next is one thing, but letting it actually take action is a different story. [...] I think I would be comfortable letting it handle research, update records, and draft follow-ups, but I'd probably want to review anything involving direct communication with a prospect."
+   - Role/source: Inferred role: sales workflow owner, `r/CRM` (`date not shown`) — https://www.reddit.com/r/CRM/comments/1y5g0av
 
-7. "Agent-written changes keep shipping with the same class of fundamental mistakes. The tests pass because each test checks one piece in isolation."
-   Maintainer of an agent-heavy project, GitHub issue on openclaw/openclaw, 2026-10-10 — https://github.com/openclaw/openclaw/issues/168070
+8. "Over and above trusting an AI agent, it's just as important to trust your CRM data. The last thing you want is an agent drafting outreach from duplicate records, stale job titles, or half-filled notes. So, first clean up the records the agent will read from, then run the agent with a strict human checkpoint reviewing everything it does for a few weeks."
+   - Role/source: Inferred role: CRM practitioner, `r/CRM` (`date not shown`) — https://www.reddit.com/r/CRM/comments/1y5g0av
 
-8. "Adding PostHog looks like a five-line job, but most of the ways it goes wrong raise no error, so a generic agent ships broken analytics and reports success."
-   Maintainer of a tool that guides agents through an SDK setup, GitHub issue on PostHog/wizard, 2026-10-12 — https://github.com/PostHog/wizard/issues/1439
+9. "I'd draw the line based on how reversible the action is and how much it could damage a customer relationship. [...] For me, the goal wouldn't be to automate the entire sales process. It would be to remove repetitive admin while keeping human judgment at the points where a mistake could cost a relationship. [...] The key is granting permission per action, not trusting or distrusting the agent as a whole."
+   - Role/source: Inferred role: sales operations practitioner, `r/CRM` (`date not shown`) — https://www.reddit.com/r/CRM/comments/1y5g0av
 
-### Rules, skills, MCP tools bloat context
+10. "My bot drafts emails for each funnel stage straight from the CRM over MCP, and I approve and send. It saves hours, and nothing goes out with my name on it unless I've seen it."
+    - Role/source: Inferred role: sales practitioner using CRM + MCP, `r/CRM` (`date not shown`) — https://www.reddit.com/r/CRM/comments/1y5g0av
 
-9. "Ruflo ships **106 agent definition files** (1.19MB / ~300K tokens) in `.claude/agents/`. The majority of these agents reference MCP servers that don't exist in a standard installation, making them dead weight that inflates every conversation's context window."
-   Claude Code user, GitHub issue on ruvnet/ruflo, 2026-04-02 — https://github.com/ruvnet/ruflo/issues/1504
+11. "I use Claude purely as a reviewer of my own work, never to generate prose and I think that's the most defensible line to draw."
+    - Role/source: Stated role: PhD researcher, `r/PhdProductivity` (`date not shown`) — https://www.reddit.com/r/PhdProductivity/comments/1xobkly
 
-10. "The MCP tool list is 574,966 bytes for 246 tools (about 144,000 tokens; 305,002 bytes without output schemas). A client that loads every tool pays that in context on each session."
-    MCP server maintainer, GitHub issue on colliedesk/colliedesk, 2026-11-11 — https://github.com/colliedesk/colliedesk/issues/535
+12. "I use it to write code, help conduct literature reviews, format tables, and will it have review my work (in Co-Pilot or Claude incognito so it isn't used as training data) by giving instructing to tell me which paragraphs need work or contain grammatical errors, but never by having it generate text, and I always go make all changes myself. [...] I'm only using in ways where it is very much still my work and I am the decision-maker and AI is just a tool."
+    - Role/source: Stated role: PhD researcher, `r/PhdProductivity` (`date not shown`) — https://www.reddit.com/r/PhdProductivity/comments/1xobkly
 
-11. "Context window bloat — every exposed tool consumes tokens, leaving less room for actual conversation and reasoning"
-    MCP server developer, GitHub issue on srbhptl39/MCP-SuperAssistant, 2026-02-26 — https://github.com/srbhptl39/MCP-SuperAssistant/issues/182
+13. "I would not use AI to write for me, both on the moral basis and on a practical one. Morally, I want my PhD to be my own achievement. Practically, I have seen AI hallucinating dumb shit too many times to trust it."
+    - Role/source: Stated role: PhD student, `r/PhdProductivity` (`date not shown`) — https://www.reddit.com/r/PhdProductivity/comments/1xobkly
 
-12. "Model confusion — smaller/faster models perform worse when given too many tools to reason about"
-    MCP server developer, GitHub issue on srbhptl39/MCP-SuperAssistant, 2026-02-26 — https://github.com/srbhptl39/MCP-SuperAssistant/issues/182
+14. "I'll use it for data analysis, occasionally to help outline an experiment or document. But not for writing, remember that it trains on everything you input into it. So basically you're giving your own ideas to another company for free, before you publish or graduate."
+    - Role/source: Stated role: academic researcher, `r/PhdProductivity` (`date not shown`) — https://www.reddit.com/r/PhdProductivity/comments/1xobkly
 
-13. "The model gets confused or makes poor tool choices when presented with too many options"
-    Developer building agent apps, GitHub issue on vercel/ai, 2026-01-21 — https://github.com/vercel/ai/issues/11920
+15. "Tokens before components. Without a design system, Claude will happily invent a new grey on every screen. Write down colours, type scale and spacing as named tokens with a one-line rule each ('accent = primary actions only'). [...] Phrase rules as 'use X' rather than 'don't do Y'. It follows positive rules much more reliably. Treat artifacts as prototypes."
+    - Role/source: Stated role: product designer using Claude Design, `r/UXDesign` (`date not shown`) — https://www.reddit.com/r/UXDesign/comments/1xuszsy
 
-### Same setup on every agent and machine
+16. "Trust comes from constraints you can prove, not personality you write into the prompt. Three things that moved the needle for us: (1) a hard dollar cap per action that the agent physically cannot exceed - one incident cost us $133 in 21 unwanted calls before we added it; (2) a velocity limit so a bug or retry loop can't spam - say 10 actions per hour; (3) anything outside the normal pattern routes to a human approval queue instead of executing. Then show users the receipts: an audit log of what the agent did and why. People trust an agent that says 'here's my decision record' way more than one that just sounds confident."
+    - Role/source: Inferred role: production agent operator, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1xrj3ge
 
-14. "People who use coding agents seriously run several harnesses (Claude Code, Codex, OpenCode, Cursor) on several machines, and the same instructions, skills and MCP servers end up copied into each one by hand. They drift. The maintainer's own setup shows it today: `~/.codex/AGENTS.md` holds an older copy of `hosts/windy.md`…"
-    Maintainer of an OpenCode config tool, GitHub issue on nandorocker/ocp, 2026-11-19 — https://github.com/nandorocker/ocp/issues/19
+17. "And for 'done', don't take the agent's word. Read the result back from the real system and compare it to what was asked. Trust comes from that check, not from the agent sounding sure."
+    - Role/source: Inferred role: agent workflow practitioner, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1xrj3ge
 
-15. "every new SSH devbox, WSL distro, or fresh container starts "amnesiac" — missing the user's personal agent instructions, persistent memories, skills, slash commands, subagents, MCP servers, and plugins … Users currently have to manually `scp`/`rsync` dot-directories (`~/.copilot`, `~/.claude`, `~/.agents`, `.github/skills`, etc.)"
-    Developer of an agent IDE, GitHub issue on l0ng-ai/openidea, 2026-11-28 — https://github.com/l0ng-ai/openidea/issues/6657
+18. "practical starting point: pick one thing you do manually every week and ask 'what's the step right before this where I'm looking something up?' that lookup step is where most agents add value first."
+    - Role/source: Inferred role: practitioner advising non-technical users, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1rdm9lm
 
-16. "I use Codex across multiple Macs and want a safe native way to keep baseline configuration consistent."
-    Codex user, GitHub issue on openai/codex, 2026-06-05 — https://github.com/openai/codex/issues/26691
+19. "validation between steps works best when the check runs the thing instead of asking a model: after each subtask a command that returns pass/fail (tests, schema check, row count against the source), and the step isn't done until its output is shown. then every so often seed one known-wrong result and confirm the check actually fails. a check that has never failed isn't evidence, and the agent's own 'done' is only a pointer."
+    - Role/source: Inferred role: prompt & workflow practitioner, `r/PromptEngineering` (`date not shown`) — https://www.reddit.com/r/PromptEngineering/comments/1xmksi0
 
-17. "Users with multiple machines (e.g., Linux desktop + MacBook) must manually maintain separate configurations."
-    Claude Code user, GitHub issue on anthropics/claude-code, 2026-02-03 — https://github.com/anthropics/claude-code/issues/22648
+20. "The underrated workflow is human approval before irreversible actions, particularly when money, accounts or external communications are involved."
+    - Role/source: Inferred role: workflow practitioner, `r/PromptEngineering` (`date not shown`) — https://www.reddit.com/r/PromptEngineering/comments/1xmksi0
 
-18. "Skills are currently maintained by hand in four disconnected places — `~/.claude/skills` (13 skills), `~/.hermes/skills` (98 curator-managed), an empty `~/.codex/skills`, and OpenCode"
-    Developer running several agents, GitHub issue on djbclark/site-djbclark, 2026-08-06 — https://github.com/djbclark/site-djbclark/issues/99
+21. "For the human approval step, save the exact draft the person approved. If the agent edits the message or changes the recipient afterward, put it back in the approval queue. For example, show 'To: Sam; Subject: Delivery update' and the full body in the review screen, then have the send step use that saved version. Otherwise a perfectly good approval can apply to a different email than the one that goes out."
+    - Role/source: Inferred role: workflow practitioner, `r/PromptEngineering` (`date not shown`) — https://www.reddit.com/r/PromptEngineering/comments/1xmksi0
 
-### MCP servers behave differently per client
+22. "The one that changed things for me wasnt in the agent at all. It was writing down what done looks like as one real example of a good output and pasting that in, instead of another paragraph of instructions. Compare against the example, not against prose. agents got better the day i stopped making the prompts longer."
+    - Role/source: Inferred role: workflow practitioner, `r/PromptEngineering` (`date not shown`) — https://www.reddit.com/r/PromptEngineering/comments/1xmksi0
 
-19. "Without hints the spec defaults `destructiveHint` to true, so clients ask for confirmation even before `list_calendars`, and directories can't show which tools only read."
-    MCP server maintainer, GitHub issue on langmail/caldav-mcp, 2026-12-04 — https://github.com/langmail/caldav-mcp/issues/253
+23. "checkpoints are great until a tool times out after it already did the thing. On retry, have the agent check whether the ticket exists before creating it again. Otherwise congrats, your recovery workflow makes duplicates lol"
+    - Role/source: Inferred role: operations/workflow practitioner, `r/PromptEngineering` (`date not shown`) — https://www.reddit.com/r/PromptEngineering/comments/1xmksi0
 
-20. "MCP SDK clients check `structuredContent` against the `outputSchema` they cached from `tools/list`. So when we add an output field, a client still holding the older schema rejects every response from that tool, including writes that succeeded on the server"
-    MCP server maintainer, GitHub issue on getsentry/toolkit, 2026-11-16 — https://github.com/getsentry/toolkit/issues/2293
+24. "Our triage agent used to read a ticket, draft the reply, and file the follow-up. It was wrong often enough that nobody trusted the reply or the filing, so the whole agent died. We cut it down to just drafting and tagging, a human confirms with one click, and the filing became a dumb script. Same volume, half the errors, and suddenly people actually used it."
+    - Role/source: Inferred role: support/operations practitioner, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1wo4ips
 
----
+25. "we split 'decide what to send' from 'send'. the drafting step can research and write, but it has no send permission at all. a dumb second step sends only the exact draft a person approved. the drafter got more useful once it stopped trying to be careful, because being careful is now someone else's job."
+    - Role/source: Inferred role: operations workflow builder, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1wo4ips
 
-## 2. X (replies to the org founder's posts)
+26. "the split that actually helped was separating deciding from doing. when one agent both picked the target and clicked it, a wrong click got narrated into success, because the thing judging the outcome was the same thing that chose it. [...] same model, same tools, it just is not allowed to grade its own homework after seeing the answer."
+    - Role/source: Inferred role: agent workflow builder, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1wo4ips
 
-Context: on 2026-11-07 he asked "where do agents struggle for you?" writing Nuxt code; the replies below answer that. Post: https://x.com/i/status/2119005553775030726. Links go to each reply. Roles are inferred from the reply text only.
+27. "Post-call notes are one I'd keep narrow. Let the AI capture the issue, what was actually agreed, and the next step not decide refunds or send customer messages as well. 'I'll ask billing about a refund' should stay a pending request, not become 'refund approved.' [...] Fewer responsibilities only help if the overall workflow leaves people with less cleanup."
+    - Role/source: Inferred role: support operations practitioner, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1wo4ips
 
-### Agents guess Nuxt, Vue and Nuxt UI APIs wrong
+28. "Removing tools and autonomy didn't make it dumber; it made the failure mode obvious. Incomplete brief -> blocked. Failed check -> blocked. 'Smart' multi-step exploration mostly hid those gaps behind confident prose."
+    - Role/source: Inferred role: intake & planning workflow practitioner, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1wiqouj
 
-21. "Nuxt UI, by far. Agents write props/slots from stale memory — content in the default slot instead of #body, stray children next to named slots (whole group silently doesn't render), widths via class instead of :ui. We now force a Nuxt UI MCP lookup before any component code.(1/5)"
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119014163049861277
+29. "I had a research digest agent with search, summarization, scoring, the works. It felt clever. Then a colleague asked me to forward one of the papers it had \"summarized,\" and the paper did not exist. The agent had hallucinated a perfectly plausible citation, and I'd spent two weeks skimming its output without ever clicking a link. That was the embarrassing moment: I had built a machine for confidently lying to me and called it productivity."
+    - Role/source: Inferred role: research workflow builder, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1wiqouj
 
-22. "hydration mismatches are a big one, agents happily touch window during setup and never notice it only breaks on ssr"
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119034323361747427
+30. "The browser example in the comments gives you a concrete way to judge the approval step. Can the person see the destination, account, and exact submission before clicking, or do they have to repeat the agent's browsing to check it? I'd measure how much work that review takes alongside the errors it catches. A final approval only saves time if the result is easy to inspect."
+    - Role/source: Inferred role: workflow reviewer, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1wiqouj
 
-23. "Biggest miss I see: agents treat the file tree as the app. File routes, auto-imports, and extends layers only exist after Nuxt resolves them."
-    Nuxt dev who built an MCP server for this, X reply, 2026-11-10 — https://x.com/i/status/2120126515367362804
+31. "I used to think more autonomy was the goal, but the setups that actually earned my trust were the ones that got predictable within their lane, not the ones trying to handle everything. Predictability turned out to matter more than raw capability for actually relying on it day to day."
+    - Role/source: Inferred role: daily agent user, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1wiqouj
 
-24. "the ancestral urgency to import things that are autoimported, and the visceral urge to create composables for even the tiniest interaction (also hard to keep them up to date about i18n changes & features)"
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119083230766719436
+32. "The users of these tools are typically not technical & have better things to do than try to keep up with AI trends & models. Related, about 1/2 the lawyers I talk to actively distrust AI content so something being supported by AI is not always a positive for them. [...] Trust is everything in this domain and an unexplained wrong answer just destroys credibility"
+    - Role/source: Stated role: legal data & workflow practitioner, `r/legaltech` (`date not shown`) — https://www.reddit.com/r/legaltech/comments/1vn35qc
 
-25. "They keep on using ref instead of usestate"
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119116036058325492
+33. "Concrete example from my own tool. We had a function that turned a document into text for the AI. It switched on node type against a list, and returned an empty string for anything not on that list. Tables weren't on the list. So every table in every contract reached the model as nothing at all. Not degraded, not summarised. Absent. [...] The prompts were fine. The output was confident, fluent and blind to the pricing schedule. You cannot prompt your way out of that, and you can't see it from the outside."
+    - Role/source: Stated role: legal AI builder, `r/legaltech` (`date not shown`) — https://www.reddit.com/r/legaltech/comments/1vn35qc
 
-26. "Uses computed for things that never need to recompute. Builds functionality from scratch that is available in Nuxt, Nitro, H3, VueUse."
-    Nuxt dev, X reply, 2026-11-08 — https://x.com/i/status/2119334637205856592
+34. "It depends: if you sent client info to Claude or GPT, any of the frontier models really, there are issues with privilege and the platform essentially taking the client's (or your) data."
+    - Role/source: Inferred role: legal practitioner, `r/legaltech` (`date not shown`) — https://www.reddit.com/r/legaltech/comments/1vn35qc
 
-27. "For Nuxt UI I have to explain again global vs local override and the diff between component class names in app.config.ts vs variable override in main.css. For instance some rounded-* value change that creates inconsistencies between a button and a dropdown."
-    Nuxt UI user, X reply, 2026-11-07 — https://x.com/i/status/2119036811137699899
+35. "If my name is on it, or my billing code is attached to it, then it's my responsibility whether I read it or not."
+    - Role/source: Stated role: lawyer, `r/legaltech` (`date not shown`) — https://www.reddit.com/r/legaltech/comments/1vn2udc
 
-28. "Agents most often miss that top-level $fetch in <script setup> runs on both server and client, causing duplicate requests and hydration mismatches. The h3 utils gap comes up nearly as often."
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119038152186982448
+36. "Noone asks for cryptographic proof of everything and if you spoke to most lawyers, they'd give you a blank expression because they don't know what cryptographic proof means. Oversight simply means a lawyer has read the content and approves of it."
+    - Role/source: Stated role: lawyer, `r/legaltech` (`date not shown`) — https://www.reddit.com/r/legaltech/comments/1vn2udc
 
-29. "For me it's data fetching — agents mix up useFetch and $fetch every time. Deployment is second."
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119082271429050730
+37. "what ive seen actually stick is never a general agent, its narrow workflows with one job each. like a request comes in, gets sorted, the right data gets pulled from whatever system, a draft gets written and a person approves it in slack or email before anything goes out. boring but it runs every day without anyone babysitting it. the stuff that needed babysitting was always the tools trying to do the whole job end to end."
+    - Role/source: Inferred role: operations practitioner, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1yfzvbp
 
-30. "From my experience ai still not discover auto imports in server ,utils rest is okay so far"
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119049124775329959
+38. "The ones that sat in a tab nobody opened all had the same problem: they could chat about the work, but I couldn't tell in 30 seconds if the work actually happened. Once I could check the end state, I stopped babysitting it, because a miss was obvious. I still let it retry the small stuff. I don't let it delete, send, or spend without me."
+    - Role/source: Inferred role: operations workflow builder, `r/AI_Agents` (`date not shown`) — https://www.reddit.com/r/AI_Agents/comments/1yfzvbp
 
-31. "Tend to use relative paths instead of path helpers to import utils and so on."
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119036199574577369
+39. "where I'd get conservative is the promotion step. a wrong note in one person's rules file costs one person. promoted to company memory it becomes nine people's reality, silently. I'd want a lightweight human sign-off before anything graduates from 'this user's preference' to 'the org knows this'"
+    - Role/source: Inferred role: team agent operator, `r/aiagents` (`date not shown`) — https://www.reddit.com/r/aiagents/comments/1ygo93r
 
-### What people tried (docs, llms.txt, MCP, skills)
+40. "Corrections go into a file the moment they happen here and the agent reads it at the start of every session, so Tuesday's lesson is just there on Wednesday. The shared pool dies because nobody owns it, it fills up with stuff nobody trusts."
+    - Role/source: Inferred role: team workflow practitioner, `r/aiagents` (`date not shown`) — https://www.reddit.com/r/aiagents/comments/1ygo93r
 
-32. "I had some issues, but after adding nuxt and nuxt ui llms.txt and mcp tools, agents do much better."
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119065371173122368
+41. "the thing i've landed on for the rules i really care about (design stuff, one accent color, one radius, real error states) is to make them checkable instead of prose the model has to remember. a tiny script/gate that fails when the output breaks a rule catches the drift deterministically, and the canary tells you when to go look. the two together are way more reliable than hoping it keeps the rules in context."
+    - Role/source: Inferred role: Claude user enforcing project rules, `r/ClaudeAI` (`date not shown`) — https://www.reddit.com/r/ClaudeAI/comments/1ux9br7
 
-33. "Data Fetching. But once we provide link to the docs, the agent does not make mistakes on data fetching."
-    Nuxt dev, X reply, 2026-11-07 — https://x.com/i/status/2119090389353423243
+42. "The non-technical marketing person can't use it because they don't understand programming tools. AI is by programmers for programmers. AI agents might make perfect sense to someone who understands a posix pipe. Marketers don't."
+    - Role/source: Inferred role: technical commenter, Hacker News (`2026-09-09`) — https://news.ycombinator.com/item?id=49626901
 
-34. "This comes as a surprise to me. I find that models still tend to omit the usages of Nuxt, Nitro and H3 specific helpers if not prompted. They also still tend to write custom event busses and even add event listeners to window, which means they also break SSR some of the time."
-    Nuxt dev, X reply to a post about skill evals, 2026-11-26 — https://x.com/i/status/2126002377396306223
+43. "I am just beginning to wrap my head around AI agents running business processes much less communicating it to my nontechnical counterparts. If you have any good articles, please let me know."
+    - Role/source: Inferred role: technical lead communicating with non-technical peers, Hacker News (`2026-11-17`) — https://news.ycombinator.com/item?id=50537084
 
-35. "Detail worth underlining from the timeline: Opus barely opened the skills until the prompt said USE ALL THE SKILLS. So the $10 → $18 is the price of forced reading. Left alone, it mostly ignored them, which is kind of its own answer."
-    Developer reading skill-eval results, X reply, 2026-11-27 — https://x.com/i/status/2126235632997478663
+44. "A technical person (such as yourself, presumably) can make an informed tradeoff, but a non-technical person i.e. the general public as OP described just sees it as a black box that makes purchases and appointments, and then gets surprised when their bank details end up in Slack[0], hacks a local gym[1] or the agent sends a stranger their address[2]."
+    - Role/source: Inferred role: technical commenter, Hacker News (`2026-10-13`) — https://news.ycombinator.com/item?id=50068801
 
-### CLI output for agents
+45. "One underexplored reason: companies can't give AI agents real authority. The moment an agent needs to do anything beyond summarizing text — update a CRM, transfer funds, modify infrastructure — the security question kills it. No one wants an agent that can take irreversible actions with no approval chain. Until the trust architecture problem is solved, AI stays in read-only mode for most enterprises."
+    - Role/source: Inferred role: enterprise observer, Hacker News (`2026-02-18`) — https://news.ycombinator.com/item?id=47060977
 
-36. "nice, i've vibed a few small clis myself (firmenbuch registry, screenshots) and never thought about the agent as a second user."
-    CLI author, X reply to the readerly announcement, 2026-12-02 — https://x.com/i/status/2128138658897121358
+46. "I think the difference with Deep Research – and other hallucination and extrapolation-prone research agents – is that without assistance, that verifying synthesized information is much more of a slog than, say, doing your own research and judging the quality of sources as you go, which 'deduplicates' querying and verifying."
+    - Role/source: Inferred role: researcher / reader, Hacker News (`2025-02-26`) — https://news.ycombinator.com/item?id=43183723
 
----
+47. "My fear is that frontier LLMs are becoming the next Adobe Suites. Take Claude Artifacts for instance, where presentations, spreadsheets are now supposed to live in the Claude desktop app..."
+    - Role/source: Inferred role: technical commenter, Hacker News (`2026-12-07`) — https://news.ycombinator.com/item?id=50794477
 
-## 3. Hacker News comments
+48. "I actually thought about this while writing my comment, people are already doing it with Claude and Artifacts. Claude is trying to become that personal OS. I didn't want to be locked into one provider so I built my own, but most people will go this route."
+    - Role/source: Inferred role: technical commenter, Hacker News (`2026-11-27`) — https://news.ycombinator.com/item?id=50672224
 
-Links: `https://news.ycombinator.com/item?id=<id>`.
+49. "You can give Claude the exact same instructions and skills, get some incredible results today and absolute garbage tomorrow. Now, say you've built a workflow with seven different steps. One of those steps confidently gets something wrong and passes it down the chain. The remaining steps just carry on working with that wrong information. By the time the final output gets to you, you might have a really impressive-looking report that's wrong in ways you wouldn't even notice. And that's assuming you actually read it!"
+    - Role/source: Stated role: product marketer, `r/ProductMarketing` (`date not shown`) — https://www.reddit.com/r/ProductMarketing/comments/1y93hj7
 
-### Agents ignore CLAUDE.md / AGENTS.md; correcting every session
+50. "And when it's wrong you're the one who has to explain it in the meeting. But Claude said so isn't getting anyone out of that."
+    - Role/source: Inferred role: product marketer, `r/ProductMarketing` (`date not shown`) — https://www.reddit.com/r/ProductMarketing/comments/1y93hj7
 
-37. "I have a helper script documented in CLAUDE.md that lets Claude or me get specific build/log outputs with a few one liner commands yet Claude can't be bothered to remember running them half the time."
-    HN commenter, 2025-11-25 — https://news.ycombinator.com/item?id=46050854
+51. "Where I struggle is that it misses the context, or it's already out of date by the time I leave my next meeting. It's also hard to make sure everyone is working from the same context. My Claude knows things that my PM's Claude doesn't, and the other way around."
+    - Role/source: Stated role: product marketing manager (PMM), `r/ProductMarketing` (`date not shown`) — https://www.reddit.com/r/ProductMarketing/comments/1y93hj7
 
-38. "I have quite explicit and strong instructions (e.g. don't write massive comments, use existing functionality, etc.) in CLAUDE.md files which seem to get bypassed surprisingly quickly when doing real tasks. Yet if I tell it these things in a prompt during the task, it performs way better."
-    HN commenter, 2026-07-29 — https://news.ycombinator.com/item?id=49097308
+52. "Saving the prompt is the easy part, and most people stop there. What made ours reusable was saving the inputs with it: which account fields, call notes, and ticket history the prompt expects, plus one example of a good output. Without that, the next person runs the same prompt on half the context and decides it does not work."
+    - Role/source: Inferred role: customer success practitioner, `r/CustomerSuccess` (`date not shown`) — https://www.reddit.com/r/CustomerSuccess/comments/1xb5q76
 
-39. "Unrelated, but I frequently tell Claude to use the Edit tool instead of bash/python scripts because it regularly times out for 2 minutes because of a mangled heredoc, extra character (-, \, ...) that causes the script to hang. This instruction is in my toplevel CLAUDE.md but is somehow generally ignored."
-    HN commenter, 2026-11-08 — https://news.ycombinator.com/item?id=50411225
+53. "I used to save prompts and stopped, because the prompt was rarely the part that made it work. What made it work was the context I gave it: account notes, the last few emails, one example of a reply I actually liked. So now I save good examples instead of prompts."
+    - Role/source: Inferred role: customer success practitioner, `r/CustomerSuccess` (`date not shown`) — https://www.reddit.com/r/CustomerSuccess/comments/1xb5q76
 
-40. "IME CLAUDE.md rarely gets fully honored. I've left HN comments before about how I had to convert some CLAUDE.md instructions to pre-commit deterministic checks due to how often they were ignored. My guesstimate is that it is about 70 % reliable."
-    HN commenter, 2026-02-25 — https://news.ycombinator.com/item?id=47151804
+54. "The biggest lesson: save the context, not just the prompt. A great QBR prompt is useless without the account background, tone guidelines and an example of a good output. Once those live with the prompt, results stop being hit or miss. What I still haven't solved is sharing these across a team without everyone ending up with their own slightly different version."
+    - Role/source: Inferred role: customer success / sales ops practitioner, `r/CustomerSuccess` (`date not shown`) — https://www.reddit.com/r/CustomerSuccess/comments/1xb5q76
 
-41. "all of these pointers are in the CLAUDE.md file, so it just ignored instructions because it thought it was smarter than the world and didn't need them."
-    HN commenter, 2026-11-09 — https://news.ycombinator.com/item?id=50433375
+55. "going back to old chats usually backfires because the context gets polluted over time and the output quality slowly degrades. keeping a messy scratchpad of the raw prompts with bracketed placeholders for the account details is way faster for starting fresh"
+    - Role/source: Inferred role: customer success practitioner, `r/CustomerSuccess` (`date not shown`) — https://www.reddit.com/r/CustomerSuccess/comments/1xb5q76
 
-42. "For me, Claude Code completely ignores the instruction to read and follow AGENTS.md, and I have to remind it every time."
-    HN commenter, 2025-07-03 — https://news.ycombinator.com/item?id=44452037
+56. "I work in FP&A, I use AI to help me write emails. [...] I would use it to spellcheck draft proposals or instruct it to identify an item in a spreadsheet so we can discuss it. Then again I go check myself bcs most times AI misses things so once I locate. I then search the reference."
+    - Role/source: Stated role: FP&A finance practitioner, `r/ACCA` (`date not shown`) — https://www.reddit.com/r/ACCA/comments/1yhfjvu
 
-43. "I've noticed Opus 5 repeatedly ignored my Claude.md in several ways. Particularly when it comes to verbosity of comments in code."
-    HN commenter, 2026-08-11 — https://news.ycombinator.com/item?id=49260344
+57. "Nothing beyond rephrasing emails and layouts of excels. Cannot trust their output on anything else more complex as it will bend figures to fit the outcome."
+    - Role/source: Inferred role: finance/accounting practitioner, `r/ACCA` (`date not shown`) — https://www.reddit.com/r/ACCA/comments/1yhfjvu
 
-44. "Anthropic models ignore the shared system prompt to use the Paseo tools for sub-agents and prefer to use its own native sub-agents. It ignores the skills mentioned in the system prompt, but will use them if I explicitly tell it to in a user prompt…"
-    HN commenter running an agent orchestrator, 2026-10-31 — https://news.ycombinator.com/item?id=50312092
+58. "Finance manager here, regional role, multi-entity reporting. [...] Month end variance commentary. I give it the numbers and my notes and it drafts the commentary. I still review every line but it saves me hours. [...] What hasn't changed is judgement. It doesn't know why a number moved, what the business is doing or what the VP will ask. That part is still on you."
+    - Role/source: Stated role: finance manager, `r/ACCA` (`date not shown`) — https://www.reddit.com/r/ACCA/comments/1yhfjvu
 
-45. "I kept losing the same hour to Claude Code. It would finally work out why a test was flaky or how our staging database wanted to be connected to, and then the session ended. Next week, different file, same problem, and it started from zero. CLAUDE.md never had the fix in it, and I did not want CLAUDE.md to grow every time something broke."
-    Claude Code user who then built a tool (Show HN-style comment), 2026-11-09 — https://news.ycombinator.com/item?id=50429921
+59. "Accountants also add the trust layer and accountability. So when a fuck-up happens, client can easily point the blame. Neither claude nor chat is gonna have liability if you use these AI generated reports for an investor/due-diligence deliverable or tax prep. It's gonna be just more rework costs when you hand it off to someone more competent."
+    - Role/source: Inferred role: accountant, `r/Accounting` (`date not shown`) — https://www.reddit.com/r/Accounting/comments/1yg1qow
 
-46. "they'd make a mistake, I'd correct them, and later they'd make the exact same mistake again. The instruction files (CLAUDE.md, AGENTS.md) are supposed to solve this, but maintaining them manually is tedious and I'd always forget to update them."
-    Developer who then built a tool, HN comment, 2026-02-17 — https://news.ycombinator.com/item?id=47051518
+60. "I use it for fraud detection on resumes (but I refuse to use it for evaluating resumes as I find that highly questionable). [...] I also transcribe all of my interviews now and save those as a record while also using exact actual quotes to fill out or evaluation form. It still takes a manual review to clean it up after."
+    - Role/source: Inferred role: HR practitioner, `r/humanresources` (`date not shown`) — https://www.reddit.com/r/humanresources/comments/1tpue8x
 
-47. "I built this after watching our CLAUDE.md grow with lines like "always inject a Clock" or "log messages are lowercase", each added after an agent got something wrong, and agents still getting them wrong. A prose rule costs tokens in every session, whether the task needs it or not, and the agent can still skip it. A lint rule costs nothing until it's broken, and then it says exactly what's wrong."
-    Developer who then built a tool, HN comment, 2026-11-05 — https://news.ycombinator.com/item?id=50378684
+61. "I received an email from a HR administrator that was SO clearly written by AI, they hadn't even bothered to take out the m-dashes. I wouldn't have minded except it was quite a sensitive subject and I needed very specific advice. A bit concerning they put my email with my confidential info into copilot and it chucked out a response, and also feels quite dismissive. I guess AI is fine for automating processes and systems but for actual human responses, I don't think AI is okay."
+    - Role/source: Stated role: employee / HR community commenter, `r/humanresources` (`date not shown`) — https://www.reddit.com/r/humanresources/comments/1tpue8x
 
-48. "The first way we did this was with cursor hooks that ran checks after each turn completed so that it wasn't up to the agent whether to do the check or not."
-    Developer on a team using Cursor, HN commenter, 2026-11-19 — https://news.ycombinator.com/item?id=50566858
-
-49. "Steering/corrective instructions are now supposed to go into memories - which are non-portable? How do we manage these documents for team members without everyone repeating themselves?"
-    HN commenter, 2026-07-28 — https://news.ycombinator.com/item?id=49091272
-
-### Context bloat from MCP servers and docs
-
-50. "My main issue with MCP servers has been context bloat. Skills have progressive disclosure, and allow me to turn off auto invocation with something like this in the SKILL.md file: disable-model-invocation: true Most MCP servers still bloat up my context even when I am not using them at all. Why can't they be configured to allow me to keep them out unless I really need to use them?"
-    HN commenter, 2026-08-05 — https://news.ycombinator.com/item?id=49179362
-
-51. "mcp servers tend to inject too many tokens into the context, that might not be relevant for the task at hand."
-    HN commenter, 2026-05-15 — https://news.ycombinator.com/item?id=48145993
-
-52. "data vendors pack dozens of tools into a single MCP server, schemas alone can eat 50k+ tokens before the agent does anything useful."
-    Developer of an agent product, HN comment, 2026-04-14 — https://news.ycombinator.com/item?id=47767067
-
-53. "llms-full.txt is generally not useful to me, because they are generally too big and consume too many tokens. For example, Next.js has an llms-full.txt[0] which is, IIRC, around 800K tokens."
-    HN commenter using a copy-paste workflow, 2025-07-31 — https://news.ycombinator.com/item?id=44750996
-
-### Same setup on every agent and machine
-
-54. "I kept maintaining the same rules in three different files. CLAUDE.md, .cursor/rules/main.mdc, .github/copilot-instructions.md. Every time I updated one I forgot the others. Two weeks later Cursor was still running on old instructions."
-    Developer who then built a tool, HN comment, 2026-03-15 — https://news.ycombinator.com/item?id=47389968
-
-55. "I was mass copy-pasting skills between Claude Code, Cursor, and Codex. Every agent has its own skills directory, its own format, and no way to sync them."
-    Developer who then built a tool, HN comment, 2026-01-29 — https://news.ycombinator.com/item?id=46812424
-
-56. "I often switch between ClaudeCode for heavy coding, hit the 5hr limit, switch to Codex to finish it up."
-    HN commenter using several harnesses, 2026-10-01 — https://news.ycombinator.com/item?id=49926106
-
-### Silent config failures, agents guessing
-
-57. "I had a Claude Code skill named `Review-Code`. It never auto-triggered. No error message. I spent 20 minutes debugging prompt engineering before realizing the Agent Skills spec requires kebab-case names (`review-code`). The spec is clear about this, but Claude Code doesn't validate it - it just silently ignores the skill."
-    Developer who then built a config linter, HN comment, 2026-02-12 — https://news.ycombinator.com/item?id=46983893
-
-58. "Spending hours explaining my codebase structure to Claude/Cursor every time I started a new feature."
-    Developer of a starter template, HN comment, 2026-03-26 — https://news.ycombinator.com/item?id=47531794
-
-59. "AI coding assistants (Claude, Cursor, Copilot) don't understand existing UI projects. They generate components with wrong styling, miss existing reusable components, and break naming conventions."
-    Developer who then built a tool, HN comment, 2026-02-25 — https://news.ycombinator.com/item?id=47156533
+62. "Use Claude for this, use Claude for that, and I'll tell you what, in one sentence: it was AWFUL. It was underwhelmingly awful for me, like I still had to do it all myself in the end. I feel like sometimes Claude thinks way too hard that it ends up confusing itself. There are also a million AI tools for basically every tiny part of marketing. But then I look at the actual workflow and it's still jumping between 15 tabs and very haphazard workflow."
+    - Role/source: Inferred role: marketer, `r/MarketingandAI` (`date not shown`) — https://www.reddit.com/r/MarketingandAI/comments/1w1icf1

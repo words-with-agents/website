@@ -1,152 +1,118 @@
-# Brand story: Words With Agents (homepage)
+# Brand story: Words With Agents
 
-Based on: `product.md`, `features.md`, `pages/homepage/brief.md`, `research/icp.md`, `research/findings.md`, `research/data/*` (public quotes #1-108, usage), `competitors.md` (Doing it themselves, Doing nothing, What everyone already claims, The sentence), `proof/proof.md`, `manifesto-v24.md`. No `current.md` exists (no site yet). Gaps in the sources: no customer quotes, no testimonials, no survey, no measured result for any tool (proof.md claims 8, 9, 11 missing). Every quote below is from a person using something else or from a developer who built their own fix; none is a testimonial for us, and none may be shown as one.
+**Status: draft** *(awaiting Maxi's confirmation after Step 7 delivery)*
+
+Based on: `product.md`, `features.md`, `pages/homepage/brief.md`, `research/icp.md`, `research/findings.md`, `competitors.md`, and `proof/proof.md` (all updated 2026-12-11). Missing inputs: zero direct reader interviews, zero customer testimonials, founder bio unverified with Maxi, and starter guides/Discord/public site are launch-gated (`proof.md` Claims 2b, 5, 6, 8).
 
 ## One-liner
 
-> Your agent skips the rules that only live in a file, and the miss lands when you've stopped watching. Words With Agents builds open-source checks that come already written and fail when the agent gets it wrong, so what comes back is what you asked for, even when you weren't looking.
+Two candidate options (Option 1 provisionally selected for Step 7; both written in launch tense because starter guides are launch-gated):
 
-Alternative (not chosen), about the stance instead of the sentence:
-
-> Every correction you repeat to an agent is a rule that hasn't moved anywhere it can be checked. Words With Agents builds the open-source checks that take it there, so you correct each mistake once.
-
-Chosen: the first. It uses "The sentence" from competitors.md, speaks to the largest segment (31 of 108), and ends on the win. Limits: "fail" holds for vite-doctor only with `--max-warnings 0` (proof.md: Toned down), so copy must carry that flag or soften the verb. The name appears once, in the plan clause (the org name, not a product, so the manifesto's no-product-names rule for taglines holds).
+- **Option 1 (provisionally selected):**
+  > People in sales, finance, marketing, research, and operations who hand recurring work to an AI agent keep catching silent mistakes too late. Words With Agents will put the habits for handoffs, outside checks, and fast review into one short, open manual, so you can delegate real work and stand behind what comes back.
+- **Option 2:**
+  > Non-engineers using Claude or ChatGPT on multi-step work keep getting stuck between fragile prompts and developer docs. Words With Agents will organize the working habits for handoffs, checks, review, and shared context into short, account-free guides so recurring work runs reliably without redoing it by hand.
 
 ## Character
 
-- **Wants:** to hand work to an agent and trust what comes back without re-reading every line. (ICP: Impact, Critical Event; #66, #98, #85)
-- **Motive:** confidence that the work is right while they aren't watching; time and limits are the permission slip. (ICP: Decision puts "it enforces something, not just describes it" first, and time/limits sit under Impact: #5, #45, #100.)
-- **Who they become:** the developer whose project says no on its own, so a skipped rule never reaches production. Their team says: "I don't really have to review the code in PRs anymore." (grew from #98, #66, #72)
-- **The win:** three scenes (pictures from the research direction, to be confirmed by Maxi in review):
-  1. The agent runs for an hour with nobody watching, and the miss is caught before it matters, not "right when I had stopped watching". (#66)
-  2. The session ends or compacts, and the rule that mattered is still a rule the next morning. (#4, #45, #104)
-  3. A limit runs out, they move to another agent, and the same things still get refused. (#56, ICP: Critical Event)
+- **Wants:** Hand off recurring, multi-step work and trust the result enough to put their name on it without redoing the job by hand (ICP: Impact, What changed #24, #31, #37, #38, #58).
+- **Motive:** Status and accountability first (being the person whose work holds up in a client meeting or review without embarrassing misses — #29, #35, #50, #59); saving time is the permission slip (#10, #58) *(decision priority inferred — assumption, ICP: Decision)*.
+- **Who they become:** The colleague whose recurring work runs predictably every week and whose deliverables hold up under scrutiny (#24, #31, #37, #54, #58).
+- **The win:**
+  - Opening a morning summary or client prep, checking what happened and where every number came from in one quick scan, and signing off without rebuilding it from scratch (grew from #30, #38, #54, #58).
+  - Handing a repeatable workflow to a teammate and watching it work on their first try without context breaking or someone inventing a rival version (grew from #51, #52, #54).
+  - Walking into a meeting confident that nothing left their desk unchecked and nothing went out with their name on it unseen (grew from #10, #35, #50).
 
 ## Problem
 
-- **Villain:** a rule that only asks. It lives as words in a file and nothing fails when it's skipped. (Traced: pain is the ignored rule, 31 of 108; why it's ignored: "A rule in text is a request" #68, "Claude.md is just more context, not a rule" #61, "worked most of the time... Most of the time is not a guarantee" #66.)
-- **External:** the same mistake comes back every session, and the fix is another paragraph. "A rule gets ignored, you add a paragraph, the file grows, other rules get weaker." (#65; ICP: Pain, 31 of 108)
-- **Internal:** they can't stop watching. Weak: no quote states the feeling directly. Closest: "the misses showed up right when I had stopped watching" (#66), "It's supposed to. But it doesn't." (#60), and the relief on the other side in #98. Say "they can't look away" only as a reading of #66, not as their words. Survey question to add in lp-research: "What do you do while the agent is working, and what would let you do something else?"
-- **Philosophical:** a rule you wrote down shouldn't depend on the agent's mood or on you watching. (Draft, from the manifesto: "Moving a proven fix into your project or shared tools is how everyone agrees." Decided without Maxi, see below.)
+- **Villain:** Running multi-step agent work like an open chat box instead of building checkable habits around it (traced from ICP: Pain & What changed #2, #22, #33, #38, #41, #49, #54, #55).
+- **External:** Multi-step runs quietly return plausible, confident errors — bent numbers, missing contract tables, fabricated citations, or degraded context — and verifying the output takes almost as long as doing the job yourself (`review_and_inspectability` 20/62 quotes, 11/26 active non-tech; `silent_failures_drift` 19/62 quotes, 6/26 non-tech; `narrow_scope_handoff` 18/62 quotes, 8/26 non-tech — `findings.md`).
+- **Internal:** Embarrassment, frustration, and exposure when their own name is attached to fluent output they cannot trust: *"That was the embarrassing moment: I had built a machine for confidently lying to me and called it productivity."* (Inferred role: research workflow builder, #29); *"And when it's wrong you're the one who has to explain it in the meeting. But Claude said so isn't getting anyone out of that."* (Inferred role: product marketer, #50); *"It was underwhelmingly awful for me, like I still had to do it all myself in the end."* (Inferred role: marketer, #62).
+- **Philosophical:** You should not have to be a programmer — or burn weeks learning by trial and error — to hand work to an agent safely and know that what comes back is right (drafted from #42, #43, `brief.md`; confirm with Maxi).
 
 ## Guide
 
-- **Empathy:** "You wrote the rule down. The agent skipped it while you looked away."
-- **Authority:** found claims only.
-  - vite-doctor had 27,000+ npm downloads last week (npm, 4 Dec 2026); says "downloads", not "users", since CI and mirrors count (proof.md: claim 2, found with a limit)
-  - A set of working tools, not one: vite-doctor, glosslint, loadsheet, readerly and others (proof.md: claim 3). Do not print a repo or package count until Maxi confirms (API shows 10 public repos, npm shows 8 packages; proof.md's "8 public repos, 6 on npm" disagrees with itself).
-  - Free and open source, no account, no card (proof.md: claim 4; "MIT" only where GitHub shows it, see Gaps)
-  - Writes down a stance: the manifesto, a document, not a result (proof.md: claim 5)
-  - Not used: claims 1, 6, 7, 10 are weak, so they appear only as labelled "example project" output (see Plan). Claims 8, 9, 11 are missing and stay off the page. No testimonials, logos, or "trusted by" lines. Tools are weeks old except vite-doctor (since May 2026); do not imply a long record. The sentence is not used as authority.
+- **Empathy:** "When a seven-step draft looks polished and turns out wrong in a meeting, 'the AI wrote it' does not get anyone off the hook." (Grounded in #35, #49, #50.)
+- **Authority:** *(Strictly `found` claims from `proof.md` only.)*
+  - Backed by 11 non-placeholder MIT-licensed open-source packages live on npm (9 at `0.1.0` or later) and 12 non-placeholder public MIT tool repositories under `github.com/words-with-agents` (`proof.md`: Claim 1, Claim 2a, Numbers rows 1–2).
+
+*(Conflict & gap note: `product.md` and `brief.md` state the free, account-free manual and three starter guides as the launch offer, while `proof.md` marks Claims 2b, 5, 6, and 8 as `missing (launch-gated)`, and the founder bio at `proof.md:48-52` is pending Maxi's verification. Authority above therefore relies only on Claims 1 and 2a.)*
 
 ## Plan
 
-**Move the rule inward** (the manifesto's own phrase: "Move proven fixes inward")
-
-1. Run a check on your project. One command, no account; vite-doctor needs no config, glosslint needs one glossary file (features.md; proof.md: claim 7, weak). Covers Nuxt, Vue, Vite and product words today; say so.
-2. Read what it says. The failure names the line, the rule and the fix, and an agent-readable format hands the same to the agent (proof.md: runs 1 and 1d, on an example project, not a real one).
-3. Make it fail where the agent can't skip it: CI or a pre-commit step. For vite-doctor, `--max-warnings 0` makes a warning exit 1; the default exits 0 (proof.md: run 1b, claim 10 weak).
+1. Pick the question you are stuck on from the seven-question map — starting at launch with handoffs, checks, or review (`features.md`, `brief.md`; launch-gated).
+2. Read one short, plain-language guide and apply the boundary or check inside the tool you already use, with no account and no course sequence (`features.md`, `product.md`; launch-gated).
+3. Reach for an inspectable MIT open-source tool only when written rules stop being enough, or bring your field case to Discord to sharpen the next guide (`features.md`, `proof.md` Claim 1; Discord launch-gated).
 
 **Promises:**
 
 | Objection | Promise | Source |
 |---|---|---|
-| "yet another tool to install, yet another cognitive debt to pay" (Ruler quote 17; a quote about another tool, used only to state the objection) | Free, open source, no account, no card; one command | product.md: Offer; proof.md: claim 4 |
-| Is following a commitment? | One click, can be undone | product.md: Offer |
-
-Other top objections have no promise yet and are under Gaps.
+| "AI is by programmers for programmers." (#42) / jargon (#36) | Plain language first, indexed by everyday operational questions, with technical detail only after the core idea. | `brief.md:34`, `features.md` (planned) |
+| "Cannot trust their output on anything else more complex as it will bend figures to fit the outcome." (#57) | Every guide treats human accountability, reversibility boundaries, and external checks as the craft — never promises unattended autonomy. | `features.md`, `brief.md` |
+| "still jumping between 15 tabs and very haphazard workflow." (#62) | Free, open access with no account and no paywall; guides say plainly when staying in Claude or ChatGPT is enough, and link MIT open-source tools only where they help. | `product.md: Offer`, `proof.md: Claim 2a` (site 2b launch-gated) |
 
 ## Calls to action
 
-- **Direct:** "Follow on GitHub" → https://github.com/words-with-agents (page brief). Same text everywhere.
-- **Secondary link (page brief):** read the manifesto.
-- **Transitional:** `pnpm dlx vite-doctor .` for visitors on Nuxt, Vue or Vite who want to see a check first (features.md). Only for that group; it never sits beside the main button as an equal.
+- **Direct:** "Read the guides" → `#features` (opens a published starter guide at launch; shows working outline in pre-launch preview) (`brief.md:16`).
+- **Transitional:** "Join Discord" → community discussion per guide and field cases (`brief.md:17`; launch-gated until invite URL exists).
 
 ## Failure
 
-- Making the same correction a third time, because the last one lived in a paragraph. (#46, #45)
-- A rule that mattered skipped on something that hurt, while nobody was watching: server-only code with an API key in the client bundle, twice in a month. (#66, #85)
-- "NEVER push to main" forgotten after the session compacts. (#4)
-- Limits and tokens spent on rework. "it burns the weekly limit on rework". (#5)
-- A rules file that rots: "Six months later half the rules in it are wrong". (#63)
+- Silent errors slip into a polished report, contract read, or research digest and surface only when a colleague or client asks a question (`competitors.md: Doing it themselves`, ICP #29, #33, #49, #50).
+- Checking outputs takes as long as redoing the work by hand, so the workflow gets abandoned or restricted to trivial email rewrites (`competitors.md: Doing nothing`, ICP #24, #46, #57, #62).
+- Unbounded runs cause avoidable cash loss or data exposure — like `$133 in 21 unwanted calls` before setting a cap, or sensitive client/employee details pasted into the wrong place (`competitors.md: Doing it themselves`, ICP #16, #34, #44, #61).
+- Working setups stay trapped in old chats where context degrades over time, and teammates keep rebuilding incompatible versions (`competitors.md: Doing it themselves`, ICP #51, #54, #55).
 
 ## Success
 
-- Nothing fails loudly at 11pm, because it failed at the PR. (#66, #98)
-- The rules file gets shorter, not longer, and nothing breaks when a paragraph goes. (manifesto: "Simplify the outer levels"; picture, not a measured result, see proof.md claim 8)
-- A new session starts, and the old mistake still gets refused. (#45, #104, #107)
-- You change agents when a limit runs out, and the refusals come along. (#56)
-- When the agent gets it wrong, the message says what is wrong, and the agent fixes it without you. (#47: "it says exactly what's wrong"; #72)
-- You review the code that needs a person, not the code a check could have refused. (#98)
+- Recurring research, triage, commentary, and prep run inside narrow lanes while you stay in charge of judgment and external communication (ICP #9, #24, #37, #58).
+- You glance at a finished draft or record, confirm what changed and where every source came from, and approve it in one calm review instead of rereading a long transcript (ICP #17, #30, #38, #56).
+- Nothing leaves your desk with your name on it until you have inspected the exact draft or result that will be sent (ICP #10, #21, #25, #35).
+- A check catches drift or missing inputs early and stops the run loudly instead of passing a confident mistake down the chain (ICP #2, #19, #28, #41).
+- When you hand a recurring task to a teammate, the context, tone rules, and one concrete example of "done" travel together so it works on their first run (ICP #22, #52, #53, #54).
+- You know exactly what stays human, what can run with a hard cap, and when plain chat is already enough (ICP #9, #16, #31, #60).
 
 ## Transformation
 
 | | From | To |
 |---|---|---|
-| **Who they are** | The person who re-reads every diff and repeats the same correction | The developer whose project says no on its own |
-| **Have** | A rules file that grows and that they half trust | Rules that fail when broken |
-| **Feel** | They can't look away (reading of #66; weak) | Free to look away (#98) |
-| **Average day** | Correct, add a paragraph, correct again | Fix a message that said what was wrong, move on |
-| **How others see them** | The one who babysits agents | The one whose agent work holds up |
+| **Who they are** | Someone babysitting unpredictable runs or stuck redoing AI drafts by hand | The colleague whose delegated work runs predictably and holds up under scrutiny |
+| **Have** | Scattered old chats, fragile prompts, and plausible outputs nobody trusts | Narrow, repeatable handoffs with bundled context and fast ways to verify what happened |
+| **Feel** | Uneasy and exposed whenever a deliverable carries their name | Calm and accountable, knowing what the agent touched and what they signed off on |
+| **Average day** | Re-explaining context, re-checking every line, or shutting broken workflows off | Spending time on judgment and decisions while bounded steps handle the repetitive prep |
+| **How others see them** | Someone either fighting half-baked AI slop or avoiding agents altogether | Someone who gets real leverage from agents without ever blaming a tool for a mistake |
 
 ## Segments
 
 | Segment | Trigger | Want | Problem they feel most |
 |---|---|---|---|
-| Daily agent users whose rules don't stick (primary) | The same correction a third time (#66, #67) | Look away and trust the PR | Rules ignored, forgotten, stale (31 of 108) |
-| Builders who already moved rules into checks | A rule that held "most of the time" (#66) | Stop maintaining their own one-off fix | Hooks ignored or edited (#77, #82); noisy (#84) |
-| Nuxt and Vue developers | A hydration mismatch, a silent missing component (#21, #22, #28) | Agents that stop guessing framework APIs | Specific, repeating mistakes (14 of 108; skewed by where we looked) |
-| Several agents, clients, machines | A client on old instructions (#54), a new machine (#15) | The same refusals on every agent | Drift noticed too late (12 of 108) |
-
-The page is written for the primary segment; the Nuxt segment has the strongest proof (vite-doctor) and probably needs its own page later.
+| Solo domain practitioners (marketing, finance, sales, HR, legal, research) | `(inferred from pain)` Catching a confident wrong report, bent figure, or sloppy draft attached to their name (#49, #50, #57, #59) | Delegate recurring prep and stand behind every deliverable without redoing it by hand | Silent errors and slow line-by-line checking (#49, #56, #58, #62) |
+| Team leads sharing workflows across colleagues | Teammates running a saved prompt on half the context and getting broken results (#51, #52, #54) | Share working setups and corrections so the whole team stays consistent | Context drift, incompatible copies, and unreviewed rule changes (#39, #40, #51, #54) |
+| Technical practitioners sharing guides with non-technical peers | Being asked how to run business processes with agents and having no plain article to send (`n=1`, #43; jargon gap #36, #42) | Hand non-technical teammates a plain reference they can apply without learning code | Programmer-only agent docs that non-engineers bounce off (#36, #42, #43) |
 
 ## Messaging pillars
 
 | Pillar | Feature | Serves | Proof | Answers |
 |---|---|---|---|---|
-| Rules that hold when you look away | vite-doctor, glosslint (features.md) | The want | proof.md: claims 1, 6 (weak: example project) | "my hook was directly blatantly ignored" (#77) |
-| The failure says how to fix it | vite-doctor agent report and fix line | Internal problem; same mistake each session | proof.md: run 1d, claim 6 (weak) | "a hook can't give it that, it can only reject it afterwards" (#81; partly answered) |
-| Nothing to set up first | `pnpm dlx vite-doctor .` | Less effort than building it | proof.md: claims 4 (found), 7 (weak) | "yet another tool to install"; "I'll build it myself" (18 of 108) |
-| Checks other developers already run | vite-doctor on npm | Trust | proof.md: claim 2 (found, with a limit) | "why this and not my own script" (partial) |
-
-Dropped: a "load less context" pillar (loadsheet; claim 11 missing). Revisit after one real run.
+| Hand off the right slice of work, and keep human judgment where it counts | Starter guide 1: *Agent vs. chat: what to hand off, and what not to* + Seven-question map (`features.md`) | Want + `narrow_scope_handoff` (18/62) | **Missing / launch-gated** (`proof.md`: Claim 5; problem backed by `findings.md` 8/26 non-tech) | "Cannot trust their output on anything else more complex as it will bend figures to fit the outcome." (#57) |
+| Catch silent mistakes outside the model instead of writing longer prompts | Starter guide 2: *Checks over reminders* (`features.md`) | `silent_failures_drift` (19/62) + `checks_over_prompts` (16/62) | **Missing for guides** (`proof.md`: Claim 5 launch-gated; Claim 1 MIT tools found for developers, not proof of non-engineer outcomes) | "You cannot prompt your way out of that" (#33; echoed #22, #41) |
+| Inspect and steer outputs fast, before your name goes on them | Starter guide 3: *Review on the artifact, not in the chat* (`features.md`) | `review_and_inspectability` (20/62) + `accountability_and_authorship` (10/62) | **Missing / launch-gated** (`proof.md`: Claim 5) | "A final approval only saves time if the result is easy to inspect." (#30; echoed #38) |
+| Keep what worked — context, examples, and shared rules — outside disposable chats | Question 2 & 6 map + repeatable guide structure + open tools where they help (`features.md`) | `context_data_hygiene` (10/62, 7/26 non-tech) + `team_sharing_ownership` (5/62) + `brief.md:29` ("where you keep what worked") | **Missing for guides** (`proof.md`: Claims 5 & 6 launch-gated; Claim 1 MIT tools found for developers, not proof of non-engineer outcomes) | "save the context, not just the prompt" (#54; echoed #51, #62) |
 
 ## Voice
 
-- **Tone:** plain, specific, dry. One plain sentence beats two; no movement slogans (memory: org voice).
-- **Words to use:** "rule", "check" (#40, #47, #73); "lint rule" (#47, #73); "the same mistake" (#46); "stopped watching" (#66); "skipped" (#66); "rework" (#5); "silently" (#57); "fails" where true.
-- **Words to avoid:** "works with every agent", "one source of truth", "up to date", "always runs" (all claimed by competitors: What everyone already claims); "deterministic" as a lead (hooks' claim, though #73 and #75 say it); "everyone", "shared fix", "join the movement" (Maxi rejected, memory); "agent experience" (the tagline; it appears in none of the 108 quotes); "trusted", "loved", "catches what agents miss" (proof.md: Cut); product names in headlines (manifesto).
+- **Tone:** Calm, direct, grounded.
+- **Words to use:** hand off (`brief.md`, #59), check / checkable (#2, #17, #19, #38, #41), silent failure / quietly breaks (#1, #2, #4), plausible and wrong (#2, #29), easy to inspect (#30), permission per action (#9), my name is on it (#10, #35), save the context (#54), narrow job (#24, #37), craft (`brief.md`, locked H1).
+- **Words to avoid:** "free AI education" / "organized around the problems you face" / "practical guide" (`competitors.md: What everyone already claims`), "set and forget" / "one-shot" hype (rejected in #37, #49, #59), unexplained developer jargon in top-level copy (`evals`, `progressive disclosure`, `subagents`, `MCP`, `cryptographic proof`, `posix pipe` — #36, #42, `brief.md:34`).
 - **Headline patterns:**
-  1. [Win] when you're not watching: "Work you can leave running."
-  2. [What a rule becomes]: "A rule that fails when it's broken."
-  3. [Old fix] vs [new fix]: "Stop adding the line. Add the check."
+  1. `[Reframe the craft]`: "Working with agents is a craft." *(locked by Maxi)*
+  2. `[Challenge the default blame]`: "Most mistakes with agents have nothing to do with the model." *(locked by Maxi — editorial thesis, see `proof.md` Claim 4)*
+  3. `[Concrete shift from villain to habit]`: "Stop reminding the agent. Check the output outside it."
 
 ## Gaps
 
-- Internal problem is weak: one close quote (#66). Add the survey question in lp-research.
-- No outside voice about our tools exists. Don't fake one. Route: the two-question form in vite-doctor's output (ICP: Why they chose us).
-- Four objections have no promise or proof: "a minimal 30-line rules file" (#83), noisy lint (#84), hard blocks stall the agent (#78), docs are enough (#32, #33). Measure (proof.md: claims 8, 9) or leave them off the page.
-- The strongest claim (the check fails when the agent breaks the rule) is shown on a fixture I wrote, not a real project (proof.md: Missing).
-- Licence facts: glosslint shows no licence on GitHub, loadsheet's `product.md` line says none but GitHub shows MIT; say "open source" only.
-- Repo and package counts conflict across files; no count on the page until fixed.
-- The win scenes are pictures from the research and not Maxi's confirmed view.
-
-## Decisions taken without Maxi
-
-- Core: want "trust what comes back without watching" (over "never correct twice", #45/#46, and "same setup across agents", #54). Reason: it shows up in the largest segment (31 of 108) and in #66, #98; the others stay in Segments.
-- Villain: "a rule that only asks", not a tool category or a competitor. Reason: the hook, docs and sync tools are competitors and cannot be the villain; the cause the quotes agree on is the rule that nothing enforces.
-- One-liner: the first option, built on The sentence. Reason: it was already chosen in competitors.md and is provable.
-- Philosophical line drafted from the manifesto, not from a quote. Reason: it is a point of view; Maxi can change it.
-- Plan named "Move the rule inward", taken from the manifesto. Reason: it is the org's own phrase, not a forced name.
-- Transitional CTA: `pnpm dlx vite-doctor .` for Nuxt, Vue, Vite visitors only. Reason: the only existing small step.
-- Authority and pillars use only found claims; weak ones appear as labelled example output or are marked weak.
-- No Status line: Maxi asked to run through to the copy.
-
-## Open for Maxi
-
-- Win scenes and "who they become": do they feel right? Recommend: keep, edit the words.
-- Philosophical line: yours, not research. Recommend: keep.
-- Founder story beyond the manifesto and repo history: why you started, what changed for you. Recommend: two plain sentences; until then the page uses the manifesto only.
-- Which real project can show a rule broken by an agent and caught (proof.md claim 1)? Recommend: your own Nuxt app.
-- Repo and package counts, and licences for glosslint and loadsheet. Recommend: leave counts and "MIT" off until confirmed.
-- May the page show the fixture output labelled "example project"? Recommend: yes.
+- **All four messaging pillars depend on launch-gated Claim 5:** None of the three starter guides or Question 2/6 guides are published yet (`proof.md` Claims 5 and 6). Keep preview copy honest until launch, and never cite developer npm packages (Claim 1) as proof of non-engineer guide outcomes.
+- **Founder authority is unverified:** `proof.md:48-52` Founder story is pending Maxi's sign-off on exact bio phrasing, so it is kept out of Authority until confirmed.
+- **Motive priority is an assumption:** Ranking status/accountability ahead of time saved is inferred from #29, #35, #50, #59 rather than measured in live user interviews.
+- **One-liner and philosophical line need Maxi's sign-off:** Both stay in draft until Maxi confirms.
