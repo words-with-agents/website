@@ -167,7 +167,7 @@ Marks are rectangles with a 0.5-unit corner radius, and dots. The page follows: 
 - **Secondary button** (`button-secondary`): background fill, ink text, 1px `line` border. "Join Discord" sits here once the server opens.
 - **Cards and visuals** (`card`): `surface` fill, 1px `line` border, 12px radius, 24px padding.
 - **Badges and chips** (`badge`): `sunk` fill, Geist Mono. The "stand-in" label on a placeholder visual is one.
-- **Images:** no photos and no stock art. Visuals are real tool output (terminal text, diffs) in a `surface` card with Geist Mono, or a mark drawn on the grammar. Screenshots sit flat in a bordered card. No decorative dots, corner markers or abstract diagrams on a visual: each block or line in it must be something the tool printed or the copy names.
+- **Images:** no photos and no stock art. Visuals show the work the copy names, drawn flat in a `surface` card: a workflow card with one step marked failed, a report excerpt with a flagged figure, a permission checklist, a draft with change marks, a table or a simple diagram. Labels, statuses and numbers are in Geist Mono. Real tool output (terminal text, diffs) appears only where a guide links a tool. No decorative dots, corner markers or abstract shapes: each element in a visual must be something the copy names. The seal is the only engraving.
 - **Icons:** none by default. Use a block or a dot from the mark grammar when a bullet is needed.
 
 ### Landing page sections
