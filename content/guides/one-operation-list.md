@@ -35,43 +35,55 @@ Mark operations that handle secrets, move money, delete data or require [human a
 
 ## Check parity with a test
 
-Add a [check](/guides/checks-over-reminders) that fails whenever an operation in the list has neither an adapter nor a written exclusion on one of the tool's interfaces. This parity test is this guide's recommendation; Cloudflare takes a different route and generates its `cf` CLI from one API schema in CI, with documentation and SDKs planned from the same pipeline.
+Add a [check](/guides/checks-over-reminders) that reads what each interface serves and compares it with the operation list in both directions. It fails when an operation is neither reachable nor excluded with a reason on one of the tool's interfaces. It also fails when an interface offers a route, command, tool or button that maps to no operation. Read the served interfaces, such as the MCP server's `tools/list` response, because a capability added outside the list never appears in the definitions. This parity test is this guide's recommendation; Cloudflare takes a different route and generates its `cf` CLI from one API schema in CI, with documentation and SDKs planned from the same pipeline.
 
-The following sketch uses invented helpers (`op`, `serveHttp`, `serveCli`, `serveMcp`, `mountUi`) to show the structure; they are not a real library. Before, a link checker exposes its two actions only as HTTP routes, so a shell user writes `curl` and a chat client has no access.
+The following sketch uses invented helpers (`op`, `serveHttp`, `serveCli`, `serveMcp`, `mountUi`, `checkInterfaces`) to show the structure; they are not a real library. Before, a link checker exposes its actions only as HTTP routes, so a shell user writes `curl` and a chat client has no access.
 
 ```ts
 app.post('/links/check', async c => c.json(await checkLinks(await c.req.json())))
+app.post('/links/fetch', async c => c.json(await fetchLink(await c.req.json())))
 app.delete('/cache', async c => c.json(await clearCache()))
 ```
 
-After, one operation list drives every adapter and the test catches any interface left behind.
+After, one operation list drives every adapter. The HTTP API and the CLI get one route and one command per operation. Each operation names its own MCP tool, points to the tool that covers it, or records why MCP leaves it out, so `serveMcp` never turns the list into one tool per operation.
 
 ```ts
 export const operations = {
   'links.check': op({
     input: z.object({ path: z.string(), external: z.boolean().default(false) }),
     run: checkLinks,
+    mcp: { tool: 'check_links' },
+  }),
+  'links.fetch': op({
+    input: z.object({ url: z.string() }),
+    run: fetchLink,
+    mcp: { via: 'links.check' }, // a step of the job, never its own tool
   }),
   'cache.clear': op({
     input: z.object({}),
     destructive: true,
     run: clearCache,
+    mcp: { exclude: 'Clearing stops every running check. Run `mytool cache clear` in a terminal.' },
   }),
 }
 
-const http = serveHttp(operations) // POST /links/check, DELETE /cache
+const http = serveHttp(operations) // POST /links/check, POST /links/fetch, DELETE /cache
 const cli = serveCli(operations)   // mytool links check <path> --external --json; cache clear requires --force
-const mcp = serveMcp(operations)   // mytool mcp: links_check; cache_clear requires approval or hides in read-only mode
+const mcp = serveMcp(operations)   // mytool mcp: check_links
 const ui = mountUi(operations)     // results view and a "Clear cache" button with a confirmation dialog
 
-test('every operation is exposed or excluded by name', () => {
-  for (const name of Object.keys(operations))
-    for (const adapter of [http, cli, mcp, ui])
-      expect(adapter.has(name) || adapter.excludes(name)).toBe(true)
+test('every operation is reachable or excluded, and every interface maps to the list', async () => {
+  const report = await checkInterfaces(operations, {
+    http: http.routes(),
+    cli: cli.commands(),
+    mcp: await mcp.listTools(), // the served tools/list
+    ui: ui.actions(),           // { 'Clear cache': 'cache.clear', 'Run check': 'links.check' }
+  })
+  expect(report.problems).toEqual([])
 })
 ```
 
-To verify the test catches drift, add `links.export` to `operations` without wiring it into `cli` or listing it in `cli`'s exclusions. The test must fail until you either expose `mytool links export --json` or record the exclusion with a reason.
+To verify the test catches drift, add `links.export` to `operations` without an `mcp` entry. The test must fail until the operation names a tool, points to one with `via`, or records an exclusion with a reason. Then add a route that calls `exportLinks` directly; the test must fail until that route maps to an operation.
 
 ## Read CLI and MCP benchmarks with their scope
 
