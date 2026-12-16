@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300" font-family="Geist, system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Two inputs for ACCT-A. The full folder holds four files, including a draft and ACCT-B. The working copy holds the signed contract and one rates row.</title>
+<rect width="820" height="300" rx="12" fill="#fbfbfa"/>
+<text x="24" y="40" font-size="13" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">FULL FOLDER</text>
+<text x="476" y="40" font-size="13" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">WORKING COPY</text>
+<g opacity="0.6"><rect x="24" y="56" width="336" height="36" rx="8" fill="#fff" stroke="#e4e4e0"/><text x="38" y="79" font-size="13" fill="#1c1c1a" font-family="Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace">acct-a-draft.pdf</text><text x="346" y="79" font-size="12.5" fill="#b42318" text-anchor="end">Draft, 90 days</text></g>
+<g><rect x="24" y="104" width="336" height="36" rx="8" fill="#fff" stroke="#e4e4e0"/><text x="38" y="127" font-size="13" fill="#1c1c1a" font-family="Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace">acct-a-signed.pdf</text><text x="346" y="127" font-size="12.5" fill="#6b6b66" text-anchor="end">Signed, 30 days</text></g>
+<path d="M360 122 H467" stroke="#1853c6" stroke-width="2" fill="none"/><path d="M460 116 L469 122 L460 128" stroke="#1853c6" stroke-width="2" fill="none"/>
+<text x="414" y="114" font-size="12" fill="#1853c6" text-anchor="middle">copy</text>
+<g opacity="0.6"><rect x="24" y="152" width="336" height="36" rx="8" fill="#fff" stroke="#e4e4e0"/><text x="38" y="175" font-size="13" fill="#1c1c1a" font-family="Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace">acct-b-signed.pdf</text><text x="346" y="175" font-size="12.5" fill="#b42318" text-anchor="end">ACCT-B contract</text></g>
+<g><rect x="24" y="200" width="336" height="36" rx="8" fill="#fff" stroke="#e4e4e0"/><text x="38" y="223" font-size="13" fill="#1c1c1a" font-family="Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace">rates.csv</text><text x="346" y="223" font-size="12.5" fill="#6b6b66" text-anchor="end">Five accounts</text></g>
+<path d="M360 218 H467" stroke="#1853c6" stroke-width="2" fill="none"/><path d="M460 212 L469 218 L460 224" stroke="#1853c6" stroke-width="2" fill="none"/>
+<text x="414" y="210" font-size="12" fill="#1853c6" text-anchor="middle">copy</text>
+<g><rect x="476" y="104" width="320" height="36" rx="8" fill="#fff" stroke="#1853c6"/><text x="490" y="127" font-size="13" fill="#1c1c1a" font-family="Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace">acct-a-signed.pdf</text><text x="782" y="127" font-size="12.5" fill="#6b6b66" text-anchor="end">Signed, 30 days</text></g>
+<g><rect x="476" y="200" width="320" height="36" rx="8" fill="#fff" stroke="#1853c6"/><text x="490" y="223" font-size="13" fill="#1c1c1a" font-family="Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace">rates.csv</text><text x="782" y="223" font-size="12.5" fill="#6b6b66" text-anchor="end">ACCT-A row</text></g>
+<text x="24" y="270" font-size="12.5" fill="#6b6b66">A draft and another account sit beside the files the task needs.</text>
+<text x="476" y="270" font-size="12.5" fill="#6b6b66">The only notice period here is 30 days.</text>
+</svg>
