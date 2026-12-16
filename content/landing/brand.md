@@ -146,12 +146,12 @@ Light mode is the default. Neutrals stay in warm grey (hue 106–107), never pur
 ## Typography & Seal
 
 - **Geist** for headings and prose; **Geist Mono** for step labels, status tags, tool names, and numbers (`tabular-nums`).
-- **Seal (`brand/wwa-seal.svg`):** the Llull wheel engraving (`MENS`, `REGVLAE`, `OPVS`, `INSTRVMENTA` around the cobalt pivot) in a laurel, ringed by `VERBA · CVM · AGENTIBVS` and `MMXXVI`. Used whole at 120px or larger in the Hero.
+- **Seal (`brand/wwa-seal.svg`):** the Llull wheel engraving (`MENS`, `REGVLAE`, `OPVS`, `INSTRVMENTA` around the cobalt pivot) in a laurel, ringed by `VERBA · CVM · AGENTIBVS` and `MMXXVI`. It is an engraving, so the mark grammar's rules (blocks only, no circles, no strokes) don't apply to it. Use it whole, at 120px or larger; below that, use the wheel mark.
 - **Wheel mark (`brand/wwa-mark.svg`):** simplified wheel with cobalt pivot, used in the Nav, Footer, and favicon.
 
 ## Layout
 
-Content width 1160px, prose and the hero text 860px, the lede 640px. Sections are 96px apart (64px under 880px). The hero is centered with its visual below. Prose sections and feature rows are two columns, text and visual, flipping sides row by row; below 880px every grid is one column and the nav links hide.
+Content width 1160px, prose and the hero text 860px, the lede 640px. Sections are 88px apart (64px under 880px). The hero is split: text on one side, the seal on the other. Prose sections and feature rows are two columns, text and visual, flipping sides row by row; below 880px every grid is one column and the nav links hide.
 
 ## Elevation & Depth
 
@@ -163,8 +163,8 @@ Marks are rectangles with a 0.5-unit corner radius, and dots. The page follows: 
 
 ## Components
 
-- **Main button** (`button-main`): cobalt fill, `on-main-action` text, label type, 8px radius. One per view. Text is "Follow on GitHub".
-- **Secondary button** (`button-secondary`): background fill, ink text, 1px `line` border. The manifesto link sits here.
+- **Main button** (`button-main`): cobalt fill, `on-main-action` text, label type, 8px radius. One per view. Text is "Read the guides".
+- **Secondary button** (`button-secondary`): background fill, ink text, 1px `line` border. "Join Discord" sits here once the server opens.
 - **Cards and visuals** (`card`): `surface` fill, 1px `line` border, 12px radius, 24px padding.
 - **Badges and chips** (`badge`): `sunk` fill, Geist Mono. The "stand-in" label on a placeholder visual is one.
 - **Images:** no photos and no stock art. Visuals are real tool output (terminal text, diffs) in a `surface` card with Geist Mono, or a mark drawn on the grammar. Screenshots sit flat in a bordered card. No decorative dots, corner markers or abstract diagrams on a visual: each block or line in it must be something the tool printed or the copy names.
@@ -172,15 +172,12 @@ Marks are rectangles with a 0.5-unit corner radius, and dots. The page follows: 
 
 ### Landing page sections
 
-- **Nav:** the lockup (mark at 20px, then "Words With Agents" at 16px, Geist 600) on the left, three plain links in `muted`, `button-main` on the right. A 1px `line` bottom border on `background`.
-- **Seal:** `brand/wwa-seal.svg`, picked by Maxi on 10 December 2026: a Llull wheel (MENS, REGVLAE, OPVS, INSTRVMENTA around the cobalt pivot) in a laurel, ringed by VERBA CVM AGENTIBVS and MMXXVI. It is an engraving, so the mark grammar's rules (blocks only, no circles, no strokes) don't apply to it. Use it whole, at 120px or larger; below that, use the wheel mark.
-- **Hero:** centered. The seal above the headline, 200px (136px on phones). Display headline in `ink`, lede under it, then `button-main` beside `button-secondary`. Below, the visual: a `surface` card 640px wide with a `line` border, showing a rule struck out of AGENTS.md (a general TypeScript rule such as "no `any`", not a framework-specific one) and the check output that replaces it, in Geist Mono. The only accent is the check mark.
-- **Problem:** two columns on a `sunk` band. Headline and prose left; visual right, a rules file and a diff in Geist Mono on a `surface` card. Inline code in `sunk` chips.
-- **Solution:** centered statement in h2 weight, the lede below in `muted`, then a wide block drawing.
-- **Principles:** two columns. The six principles as a plain run of paragraphs, each with its bold lead-in in ink. A text link to the manifesto in `accent`, underlined.
-- **Features:** rows of text and visual, flipping sides. Each row starts with the library name in Geist Mono 600. Visuals are real or example tool output in `surface` cards; example output carries a "example project" badge. One `button-main` at the end.
-- **Who builds this:** two columns on a `sunk` band, prose and a visual of the public repositories. Numbers in Geist Mono with tabular figures, with their caveat in the same sentence.
-- **Final CTA:** the dark band. `dark` background, `dark-ink` headline, `button-main-on-dark`, the manifesto as an underlined text link in `dark-ink`. The visual sits in a `card-on-dark` with a `dark-line` border.
+- **Nav:** the lockup (mark at 20px, then "Words With Agents" at 16px, Geist 600) on the left, three plain links in `muted` ("The problem", "The seven questions", "Open tools"), `button-main` on the right. A 1px `line` bottom border on `background`.
+- **Hero:** split. Display headline in `ink`, the lede under it, then `button-main` with a `muted` note beside it. The visual is the seal on the paper background, 200px (136px on phones), with no card around it.
+- **Problem:** cards on a `sunk` band. The headline and subhead on top, then four `surface` cards, each with an h3, a short body and a small visual of the mistake it names.
+- **Solution:** centered statement in h2 weight, the body below in `muted`, then a wide visual of one guide showing its habit, limit and check.
+- **Features:** rows of text and visual, flipping sides, one row per question of the seven. Each row starts with the question as an h3 and a status badge in Geist Mono ("Starter guide" or what comes next). One `button-main` at the end.
+- **Final CTA:** the dark band. `dark` background, `dark-ink` headline, `button-main-on-dark` with a `dark-muted` note beside it. The visual sits in a `card-on-dark` with a `dark-line` border.
 - **Footer:** the lockup, then links in `muted` Geist 14px on a `background` with a 1px `line` top border.
 
 ### CSS starter
@@ -217,7 +214,7 @@ Marks are rectangles with a 0.5-unit corner radius, and dots. The page follows: 
   --wwa-space-md: 16px;
   --wwa-space-lg: 24px;
   --wwa-space-xl: 48px;
-  --wwa-space-section: 96px;
+  --wwa-space-section: 88px;
 }
 
 body {
