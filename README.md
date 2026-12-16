@@ -33,3 +33,4 @@ Guides and best practices live here, in [`content/guides/`](content/guides/), an
 | [Hosted instructions](content/guides/hosted-instructions.md) | How to host agent instructions at a URL behind a one-line prompt: the page, its checks, versioning and safety |
 | [How to write a design.md an agent can use](content/guides/design-md.md) | How to link each design choice to the right file and check that a logo survives an offline export |
 | [Progressive disclosure](content/guides/progressive-disclosure.md) | Give an agent the least it needs first, plus a pointer to the rest: skills, tools, CLI output, docs and APIs |
+| [One list of operations, every interface](content/guides/one-operation-list.md) | How to give a tool a CLI, an MCP server, an API and a UI from one operation list, and record what each leaves out |
