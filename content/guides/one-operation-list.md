@@ -57,7 +57,8 @@ export const operations = {
   'links.fetch': op({
     input: z.object({ url: z.string() }),
     run: fetchLink,
-    mcp: { via: 'links.check' }, // a step of the job, never its own tool
+    mcp: { via: 'links.check' }, // check_links fetches links as part of the check
+    ui: { via: 'links.check' },  // Run check covers the same step
   }),
   'cache.clear': op({
     input: z.object({}),
@@ -83,7 +84,7 @@ test('every operation is reachable or excluded, and every interface maps to the 
 })
 ```
 
-To verify the test catches drift, add `links.export` to `operations` without an `mcp` entry. The test must fail until the operation names a tool, points to one with `via`, or records an exclusion with a reason. Then add a route that calls `exportLinks` directly; the test must fail until that route maps to an operation.
+For each `via` entry, follow the reference to an action the interface actually serves. Remove the `ui` entry from `links.fetch`. The test must report that the UI leaves out `links.fetch` without a reason. Restore the entry, then add a route that calls `exportLinks` directly. The test must fail until that route maps to an operation.
 
 ## Read CLI and MCP benchmarks with their scope
 
