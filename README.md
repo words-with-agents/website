@@ -32,4 +32,5 @@ Guides and best practices live here, in [`content/guides/`](content/guides/), an
 | [Skill packs](content/guides/skill-packs.md) | How to build a skill pack: one visible router skill per area, and the files or hidden skills behind it |
 | [Hosted instructions](content/guides/hosted-instructions.md) | How to host agent instructions at a URL behind a one-line prompt: the page, its checks, versioning and safety |
 | [How to write a design.md an agent can use](content/guides/design-md.md) | How to link each design choice to the right file and check that a logo survives an offline export |
+| [Check a design file by drawing it](content/guides/design-sheet.md) | How to have an agent draw every value, logo and rule on one page, and which problems to read first |
 | [Progressive disclosure](content/guides/progressive-disclosure.md) | Give an agent the least it needs first, plus a pointer to the rest: skills, tools, CLI output, docs and APIs |

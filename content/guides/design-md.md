@@ -81,3 +81,5 @@ Check the budget rules separately.
 | Remove the planned amount | The plan reads `N/A`. The chart shows the actual amount without a warning or percentage change. |
 
 If the file choice is wrong, compare the effective instructions and template defaults with the rule. If the correct image disappears offline, check whether the editor saved a web link. Updating `design.md` does not replace images already embedded in a draft.
+
+To check every value, logo and rule in the file at once, [ask an agent to draw it as a design sheet](/guides/design-sheet).
