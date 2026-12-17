@@ -17,6 +17,8 @@ export default defineNuxtConfig({
   },
   app: { head: { htmlAttrs: { lang: 'en' }, link: [{ rel: 'icon', href: '/wwa-mark.svg' }] } },
   css: ['~/assets/styles/tokens.css', '~/assets/styles/blueprint.css'],
+  // Nuxt Link Checker looks for files in public/ only. A guide's HTML files are served from content/guides, and the docs link check still covers them.
+  linkChecker: { excludeLinks: [/^\/guides\/[^/]+\/[^/]+\.html$/] },
   hooks: {
     'nitro:build:before'(nitro) {
       // nuxt-agent-discovery 0.9 treats Nuxt's catch-all middleware as a second raw page provider.

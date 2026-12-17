@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" font-family="Geist, system-ui, -apple-system, Segoe UI, sans-serif">
+<title>In the file, every line reads fine. On the sheet, the same lines are drawn: two problems are listed first, one logo disappears on the dark background, motion is not defined, and the button rule is shown followed and broken.</title>
+<rect width="820" height="340" rx="12" fill="#fbfbfa"/>
+<text x="24" y="40" font-size="13" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">IN THE FILE</text>
+<text x="300" y="40" font-size="13" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">ON THE SHEET</text>
+<line x1="276" y1="28" x2="276" y2="316" stroke="#e4e4e0"/>
+<rect x="24" y="60" width="228" height="216" rx="10" fill="#fff" stroke="#e4e4e0"/>
+<g font-family="Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" fill="#1c1c1a">
+<text x="40" y="90">accent: "#1853C6"</text>
+<text x="40" y="112">accent-soft: "#C9D6F2"</text>
+<text x="40" y="146">logo-dark.svg</text>
+<text x="40" y="168">logo-light.svg</text>
+</g>
+<text x="40" y="204" font-size="13.5" fill="#1c1c1a">One filled button</text>
+<text x="40" y="224" font-size="13.5" fill="#1c1c1a">per view.</text>
+<text x="24" y="300" font-size="12.5" fill="#6b6b66">Every line reads fine.</text>
+<rect x="300" y="56" width="496" height="252" rx="10" fill="#fff" stroke="#e4e4e0"/>
+<rect x="316" y="70" width="464" height="34" rx="6" fill="#dbe5f8"/>
+<circle cx="336" cy="87" r="10" fill="#1853c6"/><text x="336" y="91.5" font-size="12" font-weight="600" fill="#fbfbfa" text-anchor="middle">2</text>
+<text x="354" y="91.5" font-size="13" font-weight="600" fill="#1c1c1a">Failed</text>
+<circle cx="426" cy="87" r="10" fill="#fff" stroke="#1853c6"/><text x="426" y="91.5" font-size="12" font-weight="600" fill="#1853c6" text-anchor="middle">3</text>
+<text x="444" y="91.5" font-size="13" fill="#1c1c1a">To look at</text>
+<text x="316" y="126" font-size="10.5" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">COLORS</text>
+<rect x="316" y="134" width="40" height="40" rx="6" fill="#1853c6"/>
+<rect x="362" y="134" width="40" height="40" rx="6" fill="#c9d6f2"/>
+<text x="430" y="126" font-size="10.5" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">LOGOS</text>
+<rect x="430" y="134" width="76" height="40" rx="6" fill="#fbfbfa" stroke="#e4e4e0"/>
+<circle cx="450" cy="154" r="7" fill="#1c1c1a"/><rect x="462" y="150" width="30" height="8" rx="4" fill="#1c1c1a"/>
+<rect x="512" y="134" width="76" height="40" rx="6" fill="#1c1c1a"/>
+<circle cx="532" cy="154" r="7" fill="#2c2c2a"/><rect x="544" y="150" width="30" height="8" rx="4" fill="#2c2c2a"/>
+<circle cx="588" cy="134" r="9" fill="#1853c6" stroke="#fff" stroke-width="2"/><text x="588" y="138.5" font-size="12" font-weight="600" fill="#fbfbfa" text-anchor="middle">!</text>
+<text x="612" y="126" font-size="10.5" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">MOTION</text>
+<rect x="612" y="134" width="168" height="40" rx="6" fill="none" stroke="#6b6b66" stroke-dasharray="4 3"/>
+<text x="696" y="158.5" font-size="12.5" fill="#6b6b66" text-anchor="middle">Not defined</text>
+<text x="316" y="200" font-size="10.5" font-weight="600" fill="#6b6b66" letter-spacing="0.06em">RULES</text>
+<text x="316" y="220" font-size="12.5" fill="#1c1c1a">R1 “One filled button per view.”</text>
+<rect x="316" y="232" width="224" height="60" rx="6" fill="#fbfbfa" stroke="#e4e4e0"/>
+<rect x="328" y="249" width="64" height="26" rx="6" fill="#1853c6"/>
+<rect x="400" y="249" width="64" height="26" rx="6" fill="#fff" stroke="#e4e4e0"/>
+<text x="476" y="266.5" font-size="12" fill="#6b6b66">Followed</text>
+<rect x="552" y="232" width="228" height="60" rx="6" fill="#fbfbfa" stroke="#1853c6" stroke-dasharray="4 3"/>
+<rect x="564" y="249" width="64" height="26" rx="6" fill="#1853c6"/>
+<rect x="636" y="249" width="64" height="26" rx="6" fill="#1853c6"/>
+<text x="714" y="266.5" font-size="12.5" font-weight="600" fill="#1853c6">Broken</text>
+<text x="300" y="330" font-size="12.5" fill="#6b6b66">What is missing, hidden or untested shows.</text>
+</svg>

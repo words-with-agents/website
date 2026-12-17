@@ -1,270 +1,175 @@
 # Prototype: homepage
 
-Based on: `manifesto-v24.md`, `pages/homepage/brief.md`, `product.md`, `features.md`, `story.md`, `research/icp.md`, `seo-brief.md`, `proof/proof.md`, `competitors.md`, `pages/homepage/openings/story.md`. Missing: customer quotes and testimonials, live domain and manifesto URL, real-project screenshot of an agent-broken rule caught and fixed, measured rules-file line reduction and false-positive rates, and `features.md` descriptions for `fleetrc`, `skillrc`, `is-mcp-ok` and `fleethosts`.
+**Status: draft**
 
-- **Title tag:** CLAUDE.md ignored? Move fixes to tools | Words With Agents
-- **Meta description:** CLAUDE.md ignored again? Words With Agents is an open-source GitHub org that moves repeating rules out of AGENTS.md into shared tools and project checks.
+Based on: `content/landing/pages/homepage/brief.md`, `content/landing/product.md`, `content/landing/features.md`, `content/landing/story.md`, `content/landing/research/icp.md`, `content/landing/competitors.md`, `content/landing/proof/proof.md`, and `content/landing/seo-brief.md` (missing: published starter guides, Discord invite URL, and direct reader interviews).
+
+- **Title tag:** Words With Agents: Plain principles for working with AI agents
+- **Meta description:** An open manual of plain guides and open tools for working with AI agents in any field. Preview the seven-question map and starter outlines for handoffs, checks, and review.
+<!-- TODO: launch swap Meta description once the three starter guides publish: "An open manual of plain guides and open tools for working with AI agents in any field. Learn what to hand off, how to check output, and how to review fast." -->
 - **URL:** /
 
 ## Page strategy
 
-- **For:** developers who work with coding agents every day and keep correcting the same mistakes
-- **Want:** to hand work to an agent and trust what comes back without re-reading every line
-- **Main action:** follow the organization on GitHub, button "Follow on GitHub" → https://github.com/words-with-agents
-- **Visitors know:** problem-aware
-- **Primary keyword:** claude.md ignored
+- **For:** non-engineers (product marketing, customer success, sales/CRM, finance/accounting, HR, legal, academic research, operations, UX design) who use Claude, ChatGPT, or Copilot weekly and are starting to hand off multi-step work to AI agents, plus engineers who share plain guides with non-technical teammates
+- **Want:** hand off recurring, multi-step work to an AI agent and stand behind the result without redoing the job by hand
+- **Main action:** open a published starter guide (launch is gated on the three starter guides shipping); in pre-launch preview, clicking a question opens its working outline (no analytics event is wired yet), button "Read the guides" → #features
+- **Visitors know:** problem-aware (they use Claude, ChatGPT, or an AI agent weekly and keep hitting silent errors, repeating instructions, or review friction)
+- **Primary keyword:** none
 - **Lead:** story-led
+- **Added sections:** none
 
 ## Page plan
 
-- **Headline options:**
-  - **Round 6 (Maxi: rewrite the ending):**
-    1. **Recommended:** "Open-source tools instead of another line in AGENTS.md." (Names what the org builds and replaces the "fewer rules" ending with the exact habit the manifesto pushes against, without repeating the subhead.)
-    2. "The rules your coding agent skips belong in tools." (States the org's stance as a direct sentence using the "skips" framing Maxi liked earlier, without narrowing to checks or tying the headline to one filename.)
-    3. "Open-source tools that do what agent rules can't." (Keeps the open-source tools opening in a tight, plain line that covers every tool in the org without tying the headline to a single filename.)
-  1. **Recommended:** "Open-source tools so your coding agent needs fewer rules." (What we build + the stance; plain enough for a GitHub profile, covers every tool in the org, and states the counter-intuitive idea in nine words without slogan framing.)
-  2. "Move what you keep telling your coding agent into tools." (The stance in spoken developer English, starting from the daily habit of repeating the same corrections.)
-  3. "Move proven fixes from rules files into shared tools." (Adapted from the manifesto's "Move proven fixes inward", grounded in rules files instead of an abstract direction.)
-  4. "Delete the rule once a tool catches the mistake." (Adapted from the manifesto's "Simplify the outer levels"; concrete and sharp, though it leans mostly toward checks.)
-  5. "For developers who keep correcting the same agent mistakes." (Who it's for; names the daily reader and pain straight away before introducing the tools.)
-  6. "Open-source checks and CLI tools for coding agents." (What we build, in a plain GitHub-org bio style that leaves the stance to the subhead.)
-  - **Liked earlier:** "Stop adding rules your coding agent skips. Run a check instead." (Founder's earlier pick; sharp and concrete, though it uses a pitch frame and narrows the org to checks alone.)
-- **Subhead options:**
-  1. **Recommended:** "Words With Agents is a GitHub org that moves repeating fixes from rules files into shared tools." (One plain sentence naming the org and its core work.)
-  2. "We build open-source tools for coding agents. We turn repeating fixes into project checks and shared tools, trim what loads into context, and fix mistakes in public." (Same stance without the phrase "agent experience", if the founder wants to avoid it outside GitHub.)
-  3. "Words With Agents is an open-source GitHub organization. We work on the levels around the model so teams can move repeating rules out of prose and into tools." (Names the org and the levels model directly.)
-- **Pains → features:**
-  - Rules skipped after compaction while framework and word mistakes slip through → `vite-doctor` (level 2 checks for Nuxt, Vue, Nitro and Vite with compact agent output; exits 1 on warnings with `--max-warnings 0`) and `glosslint` (shared product atoms in `.agents/glossary.md` checked through ESLint, Oxlint, x18n and a CLI; exits 1 on findings)
-  - Rules files, skills, memory and MCP schemas fill context silently → `loadsheet` (reads local session transcripts to show what each piece costs in context and whether it gets used)
-  - CLIs speak to human terminals so agents guess flags and errors → `readerly` (thin output adapters shaping one CLI for a terminal, coding agent, CI, pipe or JSON)
-  - Setups drift across agents, machines and MCP clients → repo-level checks outside any single chat, plus `fleetrc`, `skillrc`, `is-mcp-ok` and `fleethosts` on GitHub
-- **Stance:**
-  - Move proven fixes inward, from heads and rules files into project settings, checks and shared tools (`manifesto-v24.md`)
-  - Load less context; measure what rules, skills, memory and attached tools cost (`manifesto-v24.md`)
-  - Define atoms with one stable name and keep adapters thin across agents and linters (`manifesto-v24.md`)
-  - Simplify the outer levels as inner ones improve, and fix mistakes in public (`manifesto-v24.md`)
-  - Everything is open source on GitHub and npm (`product.md`, `proof/proof.md`)
-- **Left out:** Trust line (a top bar of npm downloads and star counts reads like a product sales strip, not an open-source idea page); How it works (a three-step onboarding flow sells a single tool; each repo's README covers usage); Promise strip ("no account, no card" lines belong near checkout, not on an open-source org page); Showcase (before/after fixture demos sell tool output; the example screenshots stay inside Features as quiet evidence); Numbers (a five-stat row feels promotional; one plain org total with its caveats inside Who builds this is enough); Comparison (a with/without table frames the org as a vendor competing for buyers rather than an idea); Testimonials (`proof.md` has no customer quotes, user surveys or outside reviews yet; public quotes in `icp.md` are about other tools); Pricing (everything is open source with no paid tiers, so a pricing block adds nothing); FAQ (the manifesto carries the depth and each tool's README covers flags and CI usage, so an objection accordion adds product-page copy without anything essential left to say).
-- **Added:** Principles (after Solution), Who builds this (after Features).
+- **Pains → features:** letting an agent act breaks trust when one step misses → Question 1 ('Agent vs. chat: what to hand off, and what not to') and Question 3 ('What it can touch and do'); silent, plausible mistakes slip past longer prompts → Question 4 ('Checks over reminders'); inspecting chat takes as long as redoing the work when your name is on it → Question 5 ('Review on the artifact, not in the chat'); working setups stay trapped in old chats and break for teammates → Question 2 ('What it knows, and must never see') and Question 6 ('How a team shares and owns it')
+- **Promises:** plain language first with no coding needed (`brief.md`, `features.md`); human accountability and outside checks instead of blind autonomy (`brief.md`, `features.md`); free open access with no account or paywall, plus MIT open-source tools linked only where prose habits stop (`product.md`, `proof.md` Claims 1 and 2a)
+- **Left out:** Trust line (pre-launch, `proof.md` has no ratings, dated reader numbers, or logos); How it works (cut per `brief.md` to keep the page lean, the seven-question map carries the path directly); Promise strip (cut per `brief.md`, core commitments live inside Hero and Solution); Showcase (pre-launch, no published guide screenshots or reader examples in `proof.md` yet); Numbers (fewer than 3 reader-facing authority stats in `proof.md`, and GitHub stars are too small to feature); Comparison (omitted to keep the page lean and avoid filler; contrasts sit naturally inside Problem and Solution); Testimonials (pre-launch, `proof.md` has zero reader quotes); Pricing (everything is free with no tiers, no account, and no paywall); FAQ (cut per `brief.md`, homepage questions from `seo-brief.md` are answered inside Problem, Solution, and Features)
+- **Added:** none
 
 ---
 
 ## 1. Nav
 
-**Body:** "Words With Agents | Principles | Tools | Who we are"
+**Body:** "Words With Agents · 'The problem' (#problem) · 'The seven questions' (#features) · 'Open tools' (https://github.com/words-with-agents) · 'Read the guides'"
 
-**CTA Primary:** `Follow on GitHub` → https://github.com/words-with-agents
+**CTA Primary:** `Read the guides` → #features
 
 ---
 
 ## 2. Hero
-<!-- Layout: centered -->
+<!-- Layout: split -->
 
-**Headline:** "Open-source tools so your coding agent needs fewer rules."
-**Subhead:** "Words With Agents is a GitHub org that moves repeating fixes from rules files into shared tools."
+**Headline:** "Working with agents is a craft."
+**Subhead:** "An open manual of plain guides and open tools for anyone working with AI agents, in any field."
 
-**CTA Primary:** `Follow on GitHub` → https://github.com/words-with-agents
-**CTA Secondary:** `Read the manifesto` → https://github.com/words-with-agents
-<!-- TODO: replace with the manifesto URL once the site domain is chosen -->
+**CTA Primary:** `Read the guides` → #features
+**Next to the button:** "Free to read, with no account or paywall. The starter guides are in progress, and each question opens its working outline."
+<!-- TODO: launch swap Next to the button once the three starter guides publish: "Free to read, with no account or paywall. Works in Claude or ChatGPT without code." -->
 
-> **Visual:** None. The hero is text only; the AGENTS.md file starts beside the Problem section (layout D).
+> **Visual:** Engraved Llull wheel seal on warm paper (file: brand/wwa-seal.svg)
 
 ---
 
 ## 4. Problem
-<!-- Layout: prose -->
+<!-- Layout: cards -->
 
-**Headline:** "AGENTS.md grows, and the agent still skips it."
-**Body:** "Every time an agent misses something, you add another rule or load another skill. Then the session compacts, and you open a diff to find CLAUDE.md ignored again."
+**Headline:** "Most mistakes with agents have nothing to do with the model."
+**Subhead:** "They happen in the work around it: what you hand off, how you check the output, and where you keep what worked."
 
-**File visual (sample data):**
-- **A. Starting 5-line `AGENTS.md`:**
-  - Rule 1 (pnpm): "Install packages with pnpm, not npm."
-  - Rule 2 (Nuxt fetch): "Call useFetch in Nuxt pages, not $fetch in setup."
-  - Rule 3 (bike dock term): "A bike stand is a \"dock\", never a \"rack\" or \"bay\"."
-- **B. Rules added by commits:**
-  - Week 4 (heading 1): "## Package manager"
-  - Week 4 (rule 1): "- Never run npm install. Use pnpm add instead."
-  - Week 4 (heading 2): "## After compaction"
-  - Week 4 (rule 2): "- Re-read AGENTS.md from the top before editing."
-  - Week 9 (heading): "## Skills"
-  - Week 9 (rule): "- Load the pnpm skill before touching package.json."
-  - Week 9 (IMPORTANT 1): "IMPORTANT: Use pnpm only. NEVER run npm."
-  - Week 9 (IMPORTANT 2): "IMPORTANT: NEVER commit package-lock.json."
-- **C. Commits (time order):**
-  - 9 weeks ago (`a1f3c09`, +5): "Add AGENTS.md"
-  - 6 weeks ago (`7c2e81d`, +23): "Forbid npm install in AGENTS.md"
-  - 5 weeks ago (`e94b0a2`, +35): "Remind agent to re-read after compaction"
-  - 2 weeks ago (`3d6f5b8`, +41): "Require pnpm skill before installs"
-  - 4 days ago (`b08c4e7`, +37): "Repeat pnpm rule with IMPORTANT"
-  - 2 minutes ago (`f51a9d3`, agent, +4833, mostly `package-lock.json`): "Add date formatting helper"
-- **D. Small labels:**
-  - Commit list tab: "commits on main"
-  - Agent step note: "after compaction"
-  - Skipped line tag: "skipped"
-  - Tool output badge: "example project"
+### Handing off the whole job at once
 
-> **Visual:** One sticky AGENTS.md shared by Problem and Solution (layout D, design/explore/05-solution-d.html)
+**Body:** "Asking AI to summarize a call is low risk. Having it read a record, draft the reply, and file the follow-up in one run is where things break. Once one step gets it wrong often enough, nobody trusts the rest either, and you shut the workflow off."
+
+> **Visual:** Three-step workflow card with one step marked failed
+
+### A polished report that's quietly wrong
+
+**Body:** "An early step misses a pricing table, invents a citation, or bends a figure to fit the conclusion. Every step after it keeps going on bad input. By the time the report reaches you, it reads smoothly. Adding another reminder to the prompt won't fix it."
+
+> **Visual:** Clean report excerpt with one flagged figure mismatch
+
+### You still have to explain it in the meeting
+
+**Body:** "Saying the AI wrote it won't get you off the hook when a client or manager asks where a number came from. If the agent only chats about the work, checking every line is a slog. You end up redoing the draft yourself."
+
+> **Visual:** Long chat transcript beside an unread draft document
+
+### What worked last week stays trapped in an old chat
+
+**Body:** "You get a solid result once, then the same chat stops following your rules by your next meeting. Hand that prompt to a colleague and it falls flat, because the account background, tone rules, and one example of good work stayed behind."
+
+> **Visual:** Two side-by-side chats missing the same context note
 
 ---
 
 ## 5. Solution
 <!-- Layout: statement -->
 
-**Headline:** "Move what works toward the center."
-**Body:** "Put proven fixes into your project or a shared tool so a diagnostic points to the change and you can delete the rule."
+**Headline:** "Hand off narrow work, and inspect the result before your name goes on it."
+**Body:** "You don't need to write code, create an account, or leave Claude or ChatGPT. Words With Agents is building short, free guides that will show what stays human, how to check outputs outside the model, and when your current tool is already enough. When written rules fall short, the guides will point to free, open-source tools on GitHub that anyone can inspect, instead of tying you to one AI company."
+<!-- TODO: launch swap Body to present tense once the three starter guides publish: "You don't need to write code, create an account, or leave Claude or ChatGPT. Words With Agents gives you short, free guides that show what stays human, how to check outputs outside the model, and when your current tool is already enough. When written rules fall short, the guides point to free, open-source tools on GitHub that anyone can inspect, instead of tying you to one AI company." -->
 
-**Tool steps:**
-
-### Step 1 · only-allow
-**Label:** "project check"
-**Name:** `"preinstall": "npx only-allow pnpm"`
-**Body:** "One line in `package.json` stops `npm install` before it writes a lockfile and prints the pnpm command. Delete all 102 lines of pnpm rules."
-**Commit:** "Block npm in preinstall, drop pnpm rules"
-
-### Step 2 · vite-doctor
-**Label:** "shared tool"
-**Name:** `vite-doctor`
-**Body:** "Flags `$fetch` in Nuxt setup with no config, points to the line, and prints the `useFetch` fix. You don't need that rule in `AGENTS.md`."
-**Commit:** "Add vite-doctor, remove Nuxt fetch rule"
-
-### Step 3 · glosslint
-**Label:** "shared tool"
-**Name:** `glosslint`
-**Body:** "Keep \"dock\" in `.agents/glossary.md` instead of `AGENTS.md`. If \"rack\" shows up in docs, the check fails with the reason and the fix."
-**Commit:** "Add glosslint, drop dock wording rule"
-
-> **Visual:** One sticky AGENTS.md shared by Problem and Solution (layout D, design/explore/05-solution-d.html)
-
----
-
-## 17. Principles
-<!-- Layout: problem · prose -->
-
-**Headline:** "How we build."
-**Body:** "**Move proven fixes inward.** Turn rules that work into project checks or shared tools.
-
-**Load less context.** Measure what your rules and attached tools cost every session.
-
-**Define atoms.** Give each concept one stable name, with no synonyms.
-
-**Keep adapters thin.** Share one core so you can switch agents without rebuilding.
-
-**Simplify the outer levels.** Delete the rule once a check catches the mistake.
-
-**Fix in public.** Publish checks and diagnostics so agents use them today and future models may learn from them."
-
-**CTA Secondary:** `Read the manifesto` → https://github.com/words-with-agents
-<!-- TODO: replace with the manifesto URL once the site domain is chosen -->
-
-> **Visual:** None: six rows of text, no picture
+> **Visual:** Wide single-guide layout showing habit, limit, and check
 
 ---
 
 ## 8. Features
-<!-- Layout: bento -->
-<!-- Grid of eleven equal cards, one per library, a generated cover on top of each card. Eleven cards do not fill a 3-column grid; the design round picks the grid. -->
+<!-- Layout: rows -->
 
-**Headline:** "What we've built."
+<!-- TODO: link to published starter guide URLs at launch; pre-launch preview opens under-construction outlines -->
 
-### vite-doctor
-**Body:** "Finds framework bugs in Nuxt, Vue, Nitro and Vite apps, with a compact agent report."
+**Headline:** "The seven questions the manual answers"
+**Subhead:** "Three starter guides ship at launch for handoffs, checks, and review, and four more come next. Until launch, each question opens its working outline."
+<!-- TODO: launch swap Subhead once the three starter guides publish: "Start with the three starter guides on handoffs, checks, and review, while four more guides come next." -->
 
-> **Visual:** Generated cover: stacked ink bars for framework layers, with one cobalt block marking the flagged bug
+### What to hand off, and what not to
+**Status:** Starter guide
 
-### glosslint
-**Body:** "Checks your product's words against one `.agents/glossary.md` through ESLint, Oxlint, x18n and a CLI."
+**Body:** "Chat works back and forth while you steer each turn. An agent takes a delegated multi-step job across tools and files, within clear permissions and review. 'Agent vs. chat: what to hand off, and what not to' will separate narrow prep and sorting from the judgment, sign-off, and external messages that stay with you."
 
-> **Visual:** Generated cover: uneven ink word bars aligned against one cobalt reference block for the shared glossary
+> **Visual:** Split table separating chat tasks from bounded agent work
 
-### loadsheet
-**Body:** "Reads local session transcripts to show what rules, skills, MCP servers and subagents cost in context."
+### What it knows, and must never see
+**Status:** Coming next
 
-> **Visual:** Generated cover: proportional ink bars stacked by context weight, with one cobalt block for the largest load
-<!-- TODO: run loadsheet on a real session folder (private paths removed) and add a screenshot to proof.md -->
+**Body:** "A prompt on its own forgets your company context. Paste raw files into a chat, and you risk exposing client or employee data. This guide will cover where to store reusable background files outside old chats, and how to keep private records out of reach."
 
-### readerly
-**Body:** "Shapes a CLI's output for whoever reads it: a person, coding agent, CI, pipe or JSON."
+> **Visual:** Context folder note beside a private data boundary box
 
-> **Visual:** Generated cover: one cobalt input block beside varied ink block layouts for human, agent, CI and JSON
-<!-- TODO: confirm readerly public status (GitHub is public and npm has 0.1.1 while its README says private) and add a screenshot to proof.md -->
+### What it can touch and do
+**Status:** Coming next
 
-### fleetrc
-**Body:** "Keeps the same skills across your agents and machines, synced when a session starts."
+**Body:** "Grant permission per action instead of trusting an agent all at once. Reading a call transcript shouldn't carry the same access as sending a client email, editing a record, or running up costs with no spending limit. This guide will separate read-only work from anything that changes real data or goes out under your name."
 
-> **Visual:** Generated cover: matching ink blocks repeated across a machine grid, led by one cobalt session-start block
+> **Visual:** Permission checklist separating read-only steps from approved actions
 
-### skillrc
-**Body:** "Writes agent configs and syncs skills, hooks and MCP servers from git, npm and local folders."
+### How you know it is right
+**Status:** Starter guide
 
-> **Visual:** Generated cover: three ink source blocks feeding one cobalt core above uniform ink config bars
+**Body:** "Longer rules in chat won't catch a bad input before the next step runs on it. 'Checks over reminders' will show how to verify outputs outside the model against real files and fixed rules. When written checks fall short, it will link to open-source checking tools."
 
-### is-mcp-ok
-**Body:** "Checks an MCP server's `tools/list` against what each client does with it."
+> **Visual:** Output check flagging a missing table before step four
 
-> **Visual:** Generated cover: one cobalt tool-list bar measured against staggered ink blocks for each MCP client
+### How you review, steer, and recover
+**Status:** Starter guide
 
-### fleethosts
-**Body:** "Resolves hosts and Tailscale tags, then runs a command on each machine over ssh."
+**Body:** "Scrolling through a long transcript to guess what changed takes almost as long as redoing the work yourself. 'Review on the artifact, not in the chat' will show how to inspect the finished draft, table, or record with sources visible, so you can spot mistakes fast and sign off without rebuilding it by hand."
 
-> **Visual:** Generated cover: grouped ink host dots on the grid under one wide cobalt command bar
+> **Visual:** Finished draft with inline change marks and source links
 
-### whatfrees
-**Body:** "Tells your agent what deleting frees on disk, the command to run and whether it's safe."
+### How a team shares and owns it
+**Status:** Coming next
 
-> **Visual:** Generated cover: packed ink disk blocks beside one cobalt block cleared away into open space
+**Body:** "A workflow that works for one person often breaks the first time a colleague runs it without the latest rules or examples. This guide will cover how teams package shared context and review edits to instructions. When setups need to stay portable across apps, it will point to open-source syncing tools where they help."
 
-### undroid
-**Body:** "Runs Android 16 in your browser."
+> **Visual:** Shared team playbook with versioned rules and examples
 
-> **Visual:** Generated cover: ink browser bars above and beside one tall cobalt block for the Android screen
-<!-- Link: https://undroid.run -->
-<!-- undroid is a friend's project, not an org repo; Maxi confirms with them in person before launch -->
+### How it scales
+**Status:** Coming next
 
-### Drop
-**Body:** "Lets your agent publish a plan, page or app over MCP. Comment on the exact spot and it publishes the next version."
+**Body:** "A routine built for one weekly summary starts to creak when recurring runs fire every morning across a team. This guide will map where familiar tools like Claude or ChatGPT hit their limit, and when moving to repeatable setups and open-source tools pays off."
 
-> **Visual:** Generated cover: ink page blocks on a layout grid, with one cobalt dot pinning a comment on the exact spot
-<!-- Link: https://drop.vitehub.dev · GitHub: https://github.com/vite-hub/drop -->
-<!-- Drop is Maxi's project in the vite-hub org, not in words-with-agents -->
-
----
-
-## 18. Who builds this
-<!-- Layout: problem · prose -->
-
-**Headline:** "Built in public on GitHub."
-**Person:** Maxi · author of `vite-doctor` and maintainer of Words With Agents
-**Body:** "`vite-doctor` shipped in May 2026. In November 2026, I started Words With Agents on GitHub to build the rest in the open from one manifesto. I'd rather not do this alone. If you're hitting the same agent problems I am, open an issue on any repo or send a fix."
-**Founder story:** "I got tired of writing the same prompts over and over. Rules in `AGENTS.md` didn't stop agents from making the same mistakes, and the Nuxt skills I wrote and measured across more than 100 runs didn't help either, so I started building tools instead."
-<!-- TODO: Maxi's name as he wants it on the page (GitHub shows "Max", @onmax) -->
-
-**Stats strip:**
-- {weekly_downloads} · weekly npm downloads <!-- 47,000+ as of 4 Dec 2026; includes CI and dependency installs -->
-- {github_stars} · GitHub stars <!-- 52 across the org as of 4 Dec 2026 -->
-- {org_libraries} · open-source libraries <!-- 10 in the words-with-agents org as of 4 Dec 2026 -->
-<!-- TODO: a real "tokens" number needs a loadsheet run on Maxi's sessions; none exists yet -->
-
-> **Visual:** Maxi's GitHub avatar, linked to https://github.com/onmax
-<!-- Photo: Maxi picked his GitHub avatar (Queue Q-633, 5 Dec 2026). File: images/maxi-github-avatar.jpg (460×460, from https://github.com/onmax.png) -->
+> **Visual:** Diagram comparing one weekly task to shared team runs
 
 ---
 
 ## 15. Final CTA
 <!-- Layout: banner -->
 
-**Headline:** "Move the next rule into a tool."
-**Subhead:** "We know code, so that's where we're starting. You're welcome to contribute, in software or another field."
+**Headline:** "Stand behind what comes back."
+**Body:** "The three starter guides on handoffs, checks, and review are being written now for everyday work, whatever your field. Pick a question on the map to read its working outline."
+<!-- TODO: launch swap once the three starter guides publish and Discord opens: "Start with the three starter guides on handoffs, checks, and review, whatever your field. Join Discord to talk through a guide or bring a real case from your work." and restore CTA Secondary: Join Discord -->
 
-**CTA Primary:** `Follow on GitHub` → https://github.com/words-with-agents
-**CTA Secondary:** `Read the manifesto` → https://github.com/words-with-agents
-<!-- TODO: replace with the manifesto URL once the site domain is chosen -->
+**CTA Primary:** `Read the guides` → #features
+**Next to the button:** "Free and open, with no account or paywall."
 
-> **Visual:** Open-source org repositories and manifesto page on GitHub
+> **Visual:** Checklist of a reviewed draft ready to sign off
 
 ---
 
 ## 16. Footer
 
-**Body:** "Words With Agents | Read the manifesto | GitHub (https://github.com/words-with-agents) | vite-doctor | glosslint | loadsheet | readerly | fleetrc | skillrc | is-mcp-ok | fleethosts | Open source"
-<!-- TODO: add final manifesto URL, site page links and license details once the domain is chosen and glosslint GitHub license metadata is confirmed -->
+**Body:** "Words With Agents · Plain principles for working with AI agents. Links: 'The problem' (#problem), 'The seven questions' (#features), 'Open tools on GitHub' (https://github.com/words-with-agents). Open source: 12 MIT-licensed tools on GitHub, 11 published on npm."
+
+<!-- TODO: at launch, add 'Join Discord' link to Footer once the Discord server invite URL is created -->
+<!-- TODO: add final privacy notice and site license link before launch (website repo is currently private pre-launch; 12 public tool repos on GitHub are MIT-licensed) -->

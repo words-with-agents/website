@@ -1,150 +1,146 @@
 # Ideal Customer Profile: Words With Agents
 
-Based on: 108 public quotes collected 2026-12-04 (GitHub issues 20, Hacker News 23, Reddit 35, X 22, Discord 8; `data/public-quotes.md` #1–59, `data/public-quotes-2.md` #60–108) and npm and GitHub usage (`data/usage.md`). No survey, no analytics, no words from the org's own users yet. Quotes about other tools (hooks, sync tools, linters, llms.txt) come from the people who use those tools, not from ours. The 13 Nuxt quotes all reply to one question Maxi asked on X, so that theme is over-represented.
-
-Counts are quotes out of 108; one quote can count in more than one theme. "(assumption)" marks what no quote or number shows.
+Based on: 62 verbatim public quotes in [public-quotes.md](data/public-quotes.md) (26 active first-person non-technical users — 10 stated roles, 16 inferred — plus 34 builders/vendors, 1 refuser, and 1 email recipient; 20 Reddit threads and 7 HN threads), counted by [count_themes.py](scripts/count_themes.py) in [findings.md](findings.md). Zero direct user interviews yet (pre-launch). Public quotes describe users of Claude, ChatGPT, Copilot, and custom agent setups, not existing Words With Agents readers.
 
 ## Primary ICP
 
 | | |
 |---|---|
-| **Who** | A developer who codes with Claude Code, Codex or Cursor every day and keeps a CLAUDE.md or AGENTS.md that the agent doesn't follow (31 of 108). |
-| **Situation** | Agents write most of the code. They correct the same mistakes by hand each session and grow the rules file after each miss (31 of 108). Many run more than one agent or machine (12 of 108). |
-| **Main pains** | Rules get ignored, forgotten after compaction, or go stale (31 of 108). Rules, tools and docs fill the context before work starts (13 of 108). Failures are silent: the agent reports success (7 of 108). |
-| **Trigger moments** | A rule that mattered was skipped while they weren't watching; the session ended or compacted and the fix was lost; a limit ran out and they switched agents (9 of 108). |
-| **How they decide** | They try more words first (a longer rules file, a skill, a prompt), then move the few rules that keep breaking into something that runs: a lint rule, a hook, a pre-commit check (19 of 108). Many build that check themselves (18 of 108). They pick a tool alone, from a post, a README or a dependency (assumption). |
+| **Who** | Non-engineering knowledge workers (product marketing, customer success, sales/CRM, finance/accounting, HR, legal, academic research, operations, UX design) who already use Claude, ChatGPT, or Copilot weekly `(assumption on frequency)` and are trying to hand off recurring, multi-step work safely (26 of 62 public quotes). |
+| **Situation** | They have moved beyond one-off questions into recurring work: QBR prep and customer follow-ups (#7, #52, #54), month-end variance commentary and spreadsheet checks (#56, #58), multi-step reports (#49), interview transcription/evaluation forms (#60), UI design systems (#15), and contract or literature review (#12, #33). |
+| **Main pains** | Silent, plausible errors that pass through multi-step work unnoticed (#49, #57; echoed by builders #2, #33); spending so much time manually checking or rewriting outputs that automation barely pays off (#46, #56, #62; echoed by builders #30, #38); and losing working setups because context stays trapped in old chats or drifts across teammates (#51, #54, #55). |
+| **Trigger moments** | Only 2 explicit `trigger` quotes exist in the corpus and both come from builders: catching a fabricated citation asked for by a colleague (#29), and a technical lead asking for plain articles to explain business-process agents to non-technical counterparts (`n=1`, #43). Non-technical triggers (catching a silent error before a meeting, #49/#50) are inferred from pain quotes. |
+| **How they decide** | `(assumption)` They land from a social post or a teammate's link, scan in under a minute to see if the guide is written in plain language rather than developer jargon, test whether the pattern works in Claude or ChatGPT without switching tools, and bookmark or share it if it solves one concrete failure mode. |
 
 ## Segments
 
-Four segments. The earlier list had five; MCP server maintainers are folded into the multi-agent segment, because their pain (per-client behaviour, tool schemas filling context) is the same setup problem seen from the server side.
+### 1. Solo domain practitioners delegating recurring work
+- **Who:** Individual contributors and managers in marketing, finance, sales, HR, legal, or research using Claude, ChatGPT, or Copilot on recurring tasks (23 of 26 non-tech quotes in corpus: all `non_tech_user` quotes except #51, #52, #54).
+- **Trigger:** `(inferred from pain)` A multi-step task quietly produces a confident wrong report, bent figure, or sloppy draft that their own name is attached to (#49, #50, #57, #59).
+- **Main pain:** They know they are still personally liable ("But Claude said so isn't getting anyone out of that", #50; "my name is on it", #35), so they either restrict AI to tiny edits (#57) or re-check every line by hand (#56, #58).
+- **Where they come from:** Social posts, Reddit/LinkedIn discussions, or search when hitting a specific workflow wall `(assumption)`.
 
-### Daily agent users whose rules don't stick (primary)
+### 2. Team leads trying to share working setups across colleagues
+- **Who:** Customer success leads and product marketing managers whose individual workflows work but break when handed to teammates (3 of 26 non-tech quotes: #51, #52, #54; echoed by 2 team-ops builders: #39, #40).
+- **Trigger:** `(inferred from pain)` A teammate runs the same saved prompt and gets bad results because half the context was missing (#52), or everyone ends up maintaining a slightly different version (#51, #54).
+- **Main pain:** Keeping shared context, examples, and corrections accurate without one person's bad rule becoming everyone's reality (#39, #40, #51, #54).
+- **Where they come from:** Team workflow communities and peer recommendations `(assumption)`.
 
-- **Who:** heavy Claude Code, Codex or Cursor users, solo or on a team (31 of 108, the largest group).
-- **Trigger:** the same correction for the third time, a rule skipped on something that hurt (#66, #67), or the rules file growing past what anyone trusts (#63, #64, #65).
-- **Main pain:** time and limits spent on rework (8 of 108). "it burns the weekly limit on rework" (#5).
-- **Where they come from:** Hacker News, r/ClaudeAI, r/ClaudeCode, r/codex, r/cursor and GitHub issues on the agents themselves, where the quotes are (public quotes). Whether they reach our tools: unknown (assumption).
-
-### Builders who already moved rules into checks
-
-- **Who:** developers who hit the same pain and wrote a lint rule, hook, sync tool or config linter, often posting it (18 of 108 built their own fix; 19 of 108 describe moving a rule into a check; the groups overlap).
-- **Trigger:** a rule held "most of the time", and the miss came "right when I had stopped watching" (#66).
-- **Main pain:** keeping their own fix alive; hooks that agents ignore or edit (#77, #82); deciding which rules deserve a hard block (#78).
-- **Where they come from:** Show HN posts, Reddit posts about hooks, X posts (public quotes). They agree with the org's approach before reading it, and they are also the alternative: "I'll build it myself" (assumption).
-
-### Nuxt and Vue developers
-
-- **Who:** developers whose agents guess framework APIs from stale memory: useFetch vs $fetch, SSR, auto-imports, Nuxt UI slots (13 of 108, plus one Next.js team, #85).
-- **Trigger:** a hydration mismatch or a component group that silently doesn't render (#21, #22, #28).
-- **Main pain:** mistakes that are specific and repeat, so docs lookups help some of them and not others (#32, #33 vs #34).
-- **Where they come from:** Maxi's X audience and the Nuxt Discord (public quotes); vite-doctor's 27,757 npm downloads a week (`usage.md`), though most of those likely run it without meeting the org (assumption).
-
-### People running several agents, clients and machines
-
-- **Who:** developers who use more than one harness or machine, and MCP server maintainers whose tools behave differently per client (config drift 12 of 108, MCP per client 7 of 108, context bloat from tools 13 of 108; they overlap).
-- **Trigger:** a client still on old instructions or an old schema (#54, #20, #86), a new machine that starts "amnesiac" (#15), a tool that silently drops out of one client (#88).
-- **Main pain:** copying the same setup by hand and not noticing drift until something breaks (#86).
-- **Where they come from:** r/mcp, GitHub issues on agent and MCP tools, HN (public quotes). fleetrc, skillrc, fleethosts, is-mcp-ok and loadsheet serve them; their downloads are small (`usage.md`: 261 to 933 a week).
+### 3. Technical practitioners and leads sharing guides with non-technical peers
+- **Who:** Engineers, workflow builders, and technical leads who already know deterministic checks and scoped agents (34 of 62 corpus quotes) and work alongside non-technical teams.
+- **Trigger:** Trying to explain agent workflows and boundaries to non-technical counterparts without writing an explainer from scratch (`n=1` explicit trigger, #43; jargon gap echoed in #32, #36, #42, #44).
+- **Main pain:** Existing agent writing assumes code, CLIs, and developer concepts ("AI is by programmers for programmers", #42), making it unusable as a handout for marketing, sales, or legal teammates.
+- **Where they come from:** Hacker News, GitHub, X/social, and engineering newsletters `(assumption)`.
 
 ## SPICED
 
 ### Situation
-- Agents write most new code; one team says "most new features come from agents" on a 200-route app (#85).
-- They keep instructions in CLAUDE.md, AGENTS.md, memories and skills, often in several places (#18, #54, #64).
-- Many switch agents when a limit runs out (#56, #97).
+- Knowledge workers across product marketing, customer success, finance, HR, sales, legal, and research already use Claude, ChatGPT, or Copilot on recurring tasks rather than one-off chat (#7, #12, #49, #52, #58, #60).
+- Many organize recurring tasks into saved projects, skills, or multi-step pipelines connected to real business records (#8, #37, #49, #52, #54).
+- Builders in the same threads rely on separating deterministic scripts from model reasoning (14/34 builder quotes on `checks_over_prompts`, e.g., #6, #24, #25), whereas non-technical users mostly rely on prompts, examples, and manual review (only 2/26 non-tech quotes on `checks_over_prompts`: #15, #53; manual review in #56, #58, #60).
 
 ### Pain
-- Rules are requests, not guarantees: "Claude.md is just more context, not a rule" (#61). (31 of 108)
-- Rules files rot: "Six months later half the rules in it are wrong" (#63).
-- Context fills before work starts: "schemas alone can eat 50k+ tokens before the agent does anything useful" (#52). (13 of 108)
-- Agents guess framework APIs: "Agents write props/slots from stale memory" (#21). (14 of 108)
-- Setups drift across agents and machines: "Two weeks later Cursor was still running on old instructions." (#54) (12 of 108)
-- Failures are silent: "it just silently ignores the skill" (#57). (7 of 108)
-- CLIs and tools are written for people, and agents guess from help text (#93, #94). (5 of 108)
+- **Silent, compounding errors:** "One of those steps confidently gets something wrong and passes it down the chain. [...] you might have a really impressive-looking report that's wrong in ways you wouldn't even notice." (#49; echoed in #1, #2, #33, #57).
+- **Hard-to-inspect outputs and slow review:** "they could chat about the work, but I couldn't tell in 30 seconds if the work actually happened." (#38; echoed in #30, #46, #56).
+- **Unclear boundaries for what to hand off vs. keep human:** "Using AI to summarize calls or suggest what to do next is one thing, but letting it actually take action is a different story." (#7; echoed in #9, #58, #60, #61).
+- **Context loss and team drift:** "My Claude knows things that my PM's Claude doesn't, and the other way around." (#51; echoed in #52, #54, #55).
+- **Programmer-only advice:** "AI is by programmers for programmers. AI agents might make perfect sense to someone who understands a posix pipe. Marketers don't." (#42; echoed in #32, #36, #43).
 
 ### Impact
-- Lost hours: "I kept losing the same hour to Claude Code" (#45); "Spending hours explaining my codebase structure" (#58).
-- Spent limits and tokens: "it burns the weekly limit on rework" (#5); "an insanely high initial context of 50-60k" (#100).
-- Risk: server-only code with an API key in the client bundle, twice in a month (#85); "NEVER push to main branch" forgotten after compaction (#4).
-- No numbers for our own users' impact yet (assumption).
+- Workflows get abandoned when error rates destroy team trust ("so the whole agent died", #24) or enterprises keep AI stuck in read-only mode (#45).
+- People fall back to doing the work themselves ("like I still had to do it all myself in the end", #62; "verifying synthesized information is much more of a slog", #46; "just more rework costs", #59).
+- Unchecked runs cause real cost, embarrassment, or data exposure: "$133 in 21 unwanted calls" (#16), a colleague asking to forward a non-existent paper after two weeks of skimming (#29), or leaking confidential/client data (#34, #44, #61).
 
 ### Critical Event
-- A skipped rule causes real damage while they weren't watching (#66, #67, #85).
-- The session ends or compacts and the fix is lost (#4, #45, #104).
-- A limit runs out and they move to another agent that doesn't have the setup (#56).
-- A new machine, client or container (#15, #90).
+- Catching a silent failure after relying on the output: a fabricated citation asked for by a colleague (#29 — explicit builder trigger), an unseen contract table omission (#33), or a multi-step report that breaks in a meeting (#49, #50 — inferred from pain).
+- Realizing longer prompts or reusing old chats stop working and degrade output quality (#22, #55 — inferred from `what_changed`/`pain`).
+- Needing a plain explanation of agent workflows to share with non-technical colleagues (`n=1` explicit builder trigger, #43).
 
 ### Decision
-- **How they decide:** first more words (longer rules, a skill, a prompt), then a check for the few rules that keep breaking (19 of 108), often self-built (18 of 108). Discovery through HN, Reddit, X and READMEs; dependencies bring tools in without a choice (assumption, from `usage.md`: readerly's downloads mostly come as a dependency).
-- **What they decide on**, in order (assumption, from the quotes' emphasis):
-  1. It enforces something, not just describes it (#73, #75, #103).
-  2. It doesn't stall the agent with blocks (#78).
-  3. It costs nothing in context until it fires (#47).
-  4. It works across Claude Code, Codex and Cursor (#86, #87).
-  5. Less setup than building it themselves (#83).
+- **How they decide:** `(assumption)` Discover a guide through a social post or a colleague's link, open one starter guide for the exact problem they hit, read it with zero signup, and either apply one pattern in their current tool or join Discord to ask about their field case.
+- **What they decide on:** `(assumption)`
+  1. Written in plain language for their kind of work, with zero unexplained developer jargon (supported as an objection by #36, #42).
+  2. Honest about failure modes and when NOT to use an agent (supported by #9, #57, #58, #61).
+  3. Concrete enough to use inside the tools they already have (Claude, ChatGPT, Copilot) before installing anything new `(assumption)`.
+  4. Fast to scan and apply without adding heavy governance ceremony (supported by #30, #36).
 
 ## Objections
 
 | Objection | What answers it |
 |---|---|
-| "after adding nuxt and nuxt ui llms.txt and mcp tools, agents do much better" (#32, also #33) | Docs help the agent look things up; the same audience reports mistakes docs don't stop (#34). Needs proof in step 4: a before/after with vite-doctor on a real Nuxt app. |
-| "a minimal 30-line rules file and direct, iterative prompting" (#83, also #80, #101) | Small rules files still get skipped (#62). Needs proof: how many lines our tools take out of a rules file. |
-| "my hook was directly blatantly ignored" (#77), "agents can edit git hook definitions to slip through" (#82) | A failing check outside the agent, in CI, is not the agent's to skip (#75). Needs proof: which tools run in CI. |
-| "make every rule a hard block, and your agents spend the day stuck" (#78) | Open: we have no answer yet. Step 4 should show which checks warn and which block. |
-| "Our local environments had Git hooks long before agents" (#79) | Fits the org's approach; the tools are checks you put in hooks or CI, not a new place (assumption). |
-| "a hook can't give it that, it can only reject it afterwards" (#81) | Open: tools that give the agent context before it writes (readerly, vite-doctor's report) may answer it; needs proof. |
-| "13 of the 26 default to off" (#84): agent lint rules are too noisy | Open: needs our false-positive numbers for glosslint and vite-doctor. |
-| "I'll build it myself" (18 of 108 did) | Open: what a maintained, shared tool gives over a one-off (assumption). |
+| "AI is by programmers for programmers." (#42) / "they'd give you a blank expression because they don't know what cryptographic proof means." (#36) | Every homepage headline, seven-question entry, and starter-guide opening is written in plain language with cross-field examples before any technical detail. |
+| "Cannot trust their output on anything else more complex as it will bend figures to fit the outcome." (#57) / "But Claude said so isn't getting anyone out of that." (#50) | The manual never promises full autonomy; it treats human accountability, reversibility boundaries, and external checks as the core of the craft. |
+| "There are also a million AI tools for basically every tiny part of marketing. But then I look at the actual workflow and it's still jumping between 15 tabs and very haphazard workflow." (#62) | Every guide teaches a tool-neutral pattern first that works in Claude or ChatGPT, and links MIT open-source tools only where they help. |
+| "A final approval only saves time if the result is easy to inspect." (#30) | Guides focus on narrow jobs, concrete output examples, and checks that make verification faster than redoing the work. |
 
 ## Fit signals
 
 | Good fit | Poor fit |
 |---|---|
-| Uses an agent daily and has a rules file the agent skips | Uses an agent now and then, with no rules file (assumption) |
-| Has already turned a rule into a lint rule, hook or CI check | Wants only better prompts or a bigger rules file (#83) |
-| Runs Nuxt or Vue with Vite | Framework the tools don't cover (assumption) |
-| Runs two or more agents or machines, or maintains an MCP server | One agent on one machine, no MCP servers (assumption) |
-| Treats CI as the place where rules hold (#75) | Expects the agent to follow every rule on its own (#74) |
+| Uses Claude, ChatGPT, Copilot, or an agent on real recurring work (#7, #49, #52, #58). | Refuses AI outright on moral or practical grounds (#13). |
+| Wants predictable boundaries, faster review, and reusable context across runs or teammates (#9, #31, #54). | Wants "set and forget" full autonomy with no human review `(assumption — derived from complaints about blind delegation in #49, #59)`. |
+| Technical lead looking for plain-language references to share with non-technical peers (#43). | Looking to buy a turnkey vertical SaaS app or managed agency instead of learning the craft `(assumption)`. |
 
 ## In their words
 
-Verbatim, attributed by role.
+Verbatim public quotes only (zero founder statements; attributed by role, never username), cited from [public-quotes.md](data/public-quotes.md):
 
 ### Pain
-> "It's supposed to. But it doesn't. If you have very clear instructions to do something it will still ignore it. No matter how good and clear your Claude.md file." (r/ClaudeAI commenter, #60)
+> "One of those steps confidently gets something wrong and passes it down the chain. The remaining steps just carry on working with that wrong information. By the time the final output gets to you, you might have a really impressive-looking report that's wrong in ways you wouldn't even notice." (Stated role: product marketer, `r/ProductMarketing`, #49 — non-tech)
 
-> "they'd make a mistake, I'd correct them, and later they'd make the exact same mistake again. The instruction files (CLAUDE.md, AGENTS.md) are supposed to solve this, but maintaining them manually is tedious and I'd always forget to update them." (developer who then built a tool, #46)
+> "And when it's wrong you're the one who has to explain it in the meeting. But Claude said so isn't getting anyone out of that." (Inferred role: product marketer, `r/ProductMarketing`, #50 — non-tech)
 
-> "A rule gets ignored, you add a paragraph, the file grows, other rules get weaker." (r/ClaudeCode poster, #65)
+> "Using AI to summarize calls or suggest what to do next is one thing, but letting it actually take action is a different story." (Inferred role: sales workflow owner, `r/CRM`, #7 — non-tech)
 
-> "Agents write props/slots from stale memory" (Nuxt dev, #21)
+> "Where I struggle is that it misses the context, or it's already out of date by the time I leave my next meeting. It's also hard to make sure everyone is working from the same context. My Claude knows things that my PM's Claude doesn't, and the other way around." (Stated role: product marketing manager, `r/ProductMarketing`, #51 — non-tech)
 
-> "Every time I updated one I forgot the others. Two weeks later Cursor was still running on old instructions." (developer who then built a tool, #54)
+> "Cannot trust their output on anything else more complex as it will bend figures to fit the outcome." (Inferred role: finance/accounting practitioner, `r/ACCA`, #57 — non-tech)
 
-> "Every time I start a new session, my agent has to re-learn what everything in my project it from scratch." (developer using coding agents, #107)
+> "Use Claude for this, use Claude for that, and I'll tell you what, in one sentence: it was AWFUL. It was underwhelmingly awful for me, like I still had to do it all myself in the end." (Inferred role: marketer, `r/MarketingandAI`, #62 — non-tech)
+
+> "A final approval only saves time if the result is easy to inspect." (Inferred role: workflow reviewer, `r/AI_Agents`, #30 — builder-coded)
+
+> "The prompts were fine. The output was confident, fluent and blind to the pricing schedule. You cannot prompt your way out of that, and you can't see it from the outside." (Stated role: legal AI builder, `r/legaltech`, #33 — builder-coded)
+
+> "AI is by programmers for programmers. AI agents might make perfect sense to someone who understands a posix pipe. Marketers don't." (Inferred role: technical commenter, Hacker News, #42 — builder-coded)
 
 ### Trigger moments
-> "They worked most of the time, which is the problem. Most of the time is not a guarantee, and the misses showed up right when I had stopped watching." (developer who moved rules into hooks, #66)
+*(Both explicit trigger quotes in the corpus come from builders.)*
 
-> "Claude Code works great for the first hour. Then it forgets the rules I gave it at the start." (Claude Code user, #104)
+> "I had a research digest agent with search, summarization, scoring, the works. It felt clever. Then a colleague asked me to forward one of the papers it had \"summarized,\" and the paper did not exist." (Inferred role: research workflow builder, `r/AI_Agents`, #29 — builder-coded)
 
-> "It would finally work out why a test was flaky or how our staging database wanted to be connected to, and then the session ended. Next week, different file, same problem, and it started from zero." (Claude Code user, #45)
+> "I am just beginning to wrap my head around AI agents running business processes much less communicating it to my nontechnical counterparts. If you have any good articles, please let me know." (Inferred role: technical lead, Hacker News, #43 — builder-coded)
 
 ### What changed
-> "A prose rule costs tokens in every session, whether the task needs it or not, and the agent can still skip it. A lint rule costs nothing until it's broken, and then it says exactly what's wrong." (developer who then built a tool, #47)
+> "The key is granting permission per action, not trusting or distrusting the agent as a whole." (Inferred role: sales operations practitioner, `r/CRM`, #9 — non-tech)
 
-> "A rule in text is a request. A hook is a door" (r/ClaudeAI commenter, #68)
+> "The biggest lesson: save the context, not just the prompt. A great QBR prompt is useless without the account background, tone guidelines and an example of a good output. Once those live with the prompt, results stop being hit or miss." (Inferred role: customer success / sales ops practitioner, `r/CustomerSuccess`, #54 — non-tech)
 
-> "If you have strict guidelines, make them machine-executable so that the agents can run it and figure what has gone wrong." (r/codex commenter, #72)
+> "Saving the prompt is the easy part, and most people stop there. What made ours reusable was saving the inputs with it: which account fields, call notes, and ticket history the prompt expects, plus one example of a good output." (Inferred role: customer success practitioner, `r/CustomerSuccess`, #52 — non-tech)
 
-> "at this point in the codebase and with claude there's so many eslint rules, tests, agent rules, agent reviews, etc, that I don't really have to review the code in PRs anymore." (solo developer, #98)
+> "what ive seen actually stick is never a general agent, its narrow workflows with one job each. [...] boring but it runs every day without anyone babysitting it." (Inferred role: operations practitioner, `r/AI_Agents`, #37 — non-tech)
+
+> "the silent part is the real problem, more than the failure rate. a step that errors is cheap, a step that returns something plausible and wrong poisons every step after it. checking each output against something that isn't the model fixed most of mine." (Inferred role: agent workflow practitioner, `r/AI_Agents`, #2 — builder-coded)
+
+> "Trust comes from constraints you can prove, not personality you write into the prompt." (Inferred role: production agent operator, `r/AI_Agents`, #16 — builder-coded)
+
+> "make them checkable instead of prose the model has to remember." (Inferred role: Claude user enforcing project rules, `r/ClaudeAI`, #41 — builder-coded)
 
 ### Why they chose us
-No customer quotes yet. No one in the 108 quotes names vite-doctor, glosslint, loadsheet, readerly, is-mcp-ok, fleetrc, skillrc or fleethosts, and the org's repos have no outside issues. To get them: a two-question form linked from vite-doctor's CLI output and README ("what made you add it?", "what did it catch?"), or read replies when a tool is posted (assumption about what will work).
+No customer quotes yet (Words With Agents is pre-launch). Collect first reader quotes via Discord and guide feedback links once the three starter guides are published.
 
 ## Sources
 
-- `research/data/public-quotes.md` (#1–59: GitHub, X replies to Maxi, Hacker News)
-- `research/data/public-quotes-2.md` (#60–108: Reddit via Executor, Discord read only, X)
-- `research/data/usage.md` (stars and npm downloads, 2026-12-04)
-- `research/findings.md`
+- [public-quotes.md](data/public-quotes.md) — 62 verbatim public quotes from 20 Reddit threads and 7 Hacker News threads
+- [tags.csv](data/tags.csv) — per-quote source, domain, audience role, role basis, thread ID, quote type, and theme tags
+- [count_themes.py](scripts/count_themes.py) — reproducible script computing all counts in [findings.md](findings.md)
+- [findings.md](findings.md) — ranked theme frequency table and cross-field analysis
+
+## Evidence gaps
+
+- **Zero live interviews:** All 62 quotes come from public Reddit and Hacker News threads; no 1-on-1 interviews or surveys with prospective readers have been run yet.
+- **Unrepresented fields:** Healthcare/clinical, K-12/higher-ed teaching, and manufacturing/supply chain have no first-person quotes in this corpus yet, even though the subhead says "in any field."
+- **Sparse explicit triggers:** Only 2 of 62 quotes directly describe a trigger event (#29, #43, both from builders); non-tech triggers and Decision criteria remain inferred or `(assumption)` until readers visit the launched guides.
+- **Builder-coded voices inside the ICP:** In `In their words` above, 10 of 18 quotes come from `non_tech_user` voices and 8 come from `builder_or_vendor` voices (labeled per quote), and `Main pains` cites builders `#2`, `#30`, `#33`, and `#38` alongside non-tech users. Treat builder quotes as corroboration and mechanism explanations, not substitutes for non-technical phrasing.
+- **Role inference and thread concentration:** 16 of the 26 `non_tech_user` roles are inferred from thread context rather than stated explicitly, and 6 of 27 threads supply 27 of 62 quotes (`count_themes.py`).
+- **Redlib metadata limits:** All 55 Reddit quotes link to thread URLs with `date not shown` because Redlib exposes no comment permalinks or timestamps and direct Reddit JSON returned HTTP 403.

@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Words With Agents brand
-description: "Plain, dry and calm: warm neutrals, Geist, flat blocks and one cobalt accent."
+description: "Plain, dry and calm: warm paper neutrals, Geist, flat blocks, the Llull wheel seal, and one cobalt accent."
 colors:
   primary: "#1853c6"
   main-action: "#1853c6"
@@ -23,15 +23,15 @@ colors:
 typography:
   display:
     fontFamily: Geist
-    fontSize: 60px
+    fontSize: 56px
     fontWeight: 600
-    lineHeight: 1.05
+    lineHeight: 1.06
     letterSpacing: -0.02em
   h2:
     fontFamily: Geist
-    fontSize: 40px
+    fontSize: 36px
     fontWeight: 600
-    lineHeight: 1.1
+    lineHeight: 1.12
     letterSpacing: -0.02em
   h3:
     fontFamily: Geist
@@ -48,7 +48,7 @@ typography:
     fontFamily: Geist
     fontSize: 16px
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.55
   small:
     fontFamily: Geist
     fontSize: 14px
@@ -61,7 +61,7 @@ typography:
     lineHeight: 1.4
   mono:
     fontFamily: Geist Mono
-    fontSize: 14px
+    fontSize: 13px
     fontWeight: 500
     lineHeight: 1.5
 rounded:
@@ -75,7 +75,7 @@ spacing:
   md: 16px
   lg: 24px
   xl: 48px
-  section: 96px
+  section: 88px
 components:
   button-main:
     backgroundColor: "{colors.main-action}"
@@ -125,47 +125,33 @@ components:
 
 # Words With Agents brand
 
-Source: `DESIGN.md` and `brand/marks.mjs` in the `wwa-brand` worktree (a draft, converted without an extraction; no live site exists yet), the Voice and Who they become of `content/landing/story.md`, and `content/landing/pages/homepage/prototype.md`. Confirmed on the hero of `content/landing/pages/homepage/wireframe.html`, rendered in `content/landing/brand/hero.html`.
-
-Decided by Maxi on 5 December 2026: one cobalt for the org and every library; libraries are told apart by their mark, not by color. The org mark was "levels"; on 10 December 2026 Maxi replaced it with the wheel (`brand/wwa-mark.svg`), drawn from the seal's Llull wheel, and picked it for the nav, the favicon and the avatar. The social card (`brand/wwa-social.png`) carries the seal.
+Source: Llull wheel seal and warm-paper token system decided by Maxi on 5–10 December 2026 (`design/hero-academic`), updated on 10 December 2026 to match the cross-industry open reference positioning in `content/landing/product.md`, `story.md`, and `pages/homepage/prototype.md`.
 
 ## Overview
 
-The page talks to a developer who hands work to a coding agent and wants to stop re-reading every diff. The brand should feel like their project after the checks are in place: quiet, dry and sure, with nothing to prove and nothing shouting. It is spacious and warm-neutral, set in plain type, with flat blocks and a single cobalt block where the eye should go. When no token applies, say less: ink first, one accent at most, no decoration.
+The page talks to anyone working seriously with AI agents — in software, sales, research, legal, or operations — who wants plain-language, durable guides without hype or vendor lock-in. The brand feels like a quiet, well-edited reference work: warm paper neutrals, flat 1px borders, plain Geist typography, the engraved Llull wheel seal (`VERBA · CVM · AGENTIBVS`), and one cobalt accent where the eye should go.
 
 ## Colors
 
-Light mode is the default. Every value below is the sRGB hex of the OKLCH token in the CSS starter, which is the source of truth.
+Light mode is the default. Neutrals stay in warm grey (hue 106–107), never pure `#000` or `#fff` for text:
 
-- **background** `#fbfbfa` (`--wwa-bg`): the page, under a paper texture (`--wwa-paper`): fractal noise in warm grey at 5% alpha, tiled at 240px. Only the page background carries it; cards, bands and buttons stay plain. Raise it above 5% and it reads as dirt, not paper.
-- **surface** `#ffffff` (`--wwa-surface`): cards, code panels, the stand-in visuals. A surface fill, never a text color.
-- **sunk** `#f3f3f1` (`--wwa-sunk`): wells, chips, badges, the logo tile, alternate bands.
-- **ink** `#1c1c1a` (`--wwa-ink`): all text and every ink block of a mark.
-- **muted** `#6b6b66` (`--wwa-muted`): secondary text and captions.
-- **line** `#e4e4e0` (`--wwa-line`): 1px borders and dividers.
-- **accent / primary / main-action** `#1853c6` (`--wwa-accent`): cobalt, hue 262. One accent block in a mark, links, the focus ring and the main button. These three tokens share one value on purpose.
-- **on-main-action** `#fbfbfa`: text on the main button. It is the page background, not `#fff`.
-- **dark** `#121211`, **dark-surface** `#1a1a19`, **dark-sunk** `#222220`, **dark-ink** `#ececea`, **dark-muted** `#a3a39d`, **dark-line** `#2c2c2a`, **dark-accent** `#84aefa`: the dark tokens. The final CTA band and any dark theme use them. Light mode stays the default.
+- **background** `#fbfbfa` (`--wwa-bg`) with subtle 5% warm paper grain (`--wwa-paper`) on `body` only.
+- **surface** `#ffffff` (`--wwa-surface`) for cards, guide rows, and modals.
+- **sunk** `#f3f3f1` (`--wwa-sunk`) for alternating bands, tags, and quiet panels.
+- **ink** `#1c1c1a` (`--wwa-ink`) and **muted** `#6b6b66` (`--wwa-muted`).
+- **line** `#e4e4e0` (`--wwa-line`) for 1px borders and hairlines.
+- **accent / main-action** `#1853c6` (`--wwa-accent`), **on-main-action** `#fbfbfa`.
+- **dark band** `#121211`, **dark-surface** `#1a1a19`, **dark-ink** `#ececea`, **dark-muted** `#a3a39d`, **dark-line** `#2c2c2a`, **dark-accent** `#84aefa`.
 
-Neutrals carry hue 106 to 107, a slight warm grey. Status colors (ok, warn, error) are separate tokens and never color a mark; the page has none yet.
+## Typography & Seal
 
-## Typography
-
-Geist for text and Geist Mono for wordmarks, code, commands and numbers. Both are variable fonts under SIL OFL 1.1. This page loads them from Google Fonts; the docs sites self-host them from `public/fonts`.
-
-- **display** (60px, 600, -0.02em, `text-wrap: balance`): the hero headline only.
-- **h2** (40px, 600): section headlines.
-- **h3** (20px, 600): feature names, principle names. A library name in a heading is Geist Mono 600, in lowercase as on npm.
-- **lede** (19px, muted-ink): the line under a headline.
-- **body** (16px/1.5), **small** (14px): paragraphs and captions. Never below 12px.
-- **label** (14px, 600): buttons and nav links.
-- **mono** (14px, 500): commands, package names and numbers, with `font-variant-numeric: tabular-nums`.
-
-The org name is "Words With Agents" in Geist 600, title case, never drawn as outlines in another face.
+- **Geist** for headings and prose; **Geist Mono** for step labels, status tags, tool names, and numbers (`tabular-nums`).
+- **Seal (`brand/wwa-seal.svg`):** the Llull wheel engraving (`MENS`, `REGVLAE`, `OPVS`, `INSTRVMENTA` around the cobalt pivot) in a laurel, ringed by `VERBA · CVM · AGENTIBVS` and `MMXXVI`. It is an engraving, so the mark grammar's rules (blocks only, no circles, no strokes) don't apply to it. Use it whole, at 120px or larger; below that, use the wheel mark.
+- **Wheel mark (`brand/wwa-mark.svg`):** simplified wheel with cobalt pivot, used in the Nav, Footer, and favicon.
 
 ## Layout
 
-Content width 1160px, prose and the hero text 860px, the lede 640px. Sections are 96px apart (64px under 880px). The hero is centered with its visual below. Prose sections and feature rows are two columns, text and visual, flipping sides row by row; below 880px every grid is one column and the nav links hide.
+Content width 1160px, prose and the hero text 860px, the lede 640px. Sections are 88px apart (64px under 880px). The hero is split: text on one side, the seal on the other. Prose sections and feature rows are two columns, text and visual, flipping sides row by row; below 880px every grid is one column and the nav links hide.
 
 ## Elevation & Depth
 
@@ -177,24 +163,21 @@ Marks are rectangles with a 0.5-unit corner radius, and dots. The page follows: 
 
 ## Components
 
-- **Main button** (`button-main`): cobalt fill, `on-main-action` text, label type, 8px radius. One per view. Text is "Follow on GitHub".
-- **Secondary button** (`button-secondary`): background fill, ink text, 1px `line` border. The manifesto link sits here.
+- **Main button** (`button-main`): cobalt fill, `on-main-action` text, label type, 8px radius. One per view. Text is "Read the guides".
+- **Secondary button** (`button-secondary`): background fill, ink text, 1px `line` border. "Join Discord" sits here once the server opens.
 - **Cards and visuals** (`card`): `surface` fill, 1px `line` border, 12px radius, 24px padding.
-- **Badges and chips** (`badge`): `sunk` fill, Geist Mono. The "stand-in" label on a placeholder visual is one.
-- **Images:** no photos and no stock art. Visuals are real tool output (terminal text, diffs) in a `surface` card with Geist Mono, or a mark drawn on the grammar. Screenshots sit flat in a bordered card. No decorative dots, corner markers or abstract diagrams on a visual: each block or line in it must be something the tool printed or the copy names.
-- **Icons:** none by default. Use a block or a dot from the mark grammar when a bullet is needed.
+- **Badges and chips** (`badge`): `sunk` fill, Geist Mono. The status of a guide ("Starter guide", "Coming next") and the "stand-in" label on a placeholder visual are badges.
+- **Images:** no photos and no stock art. Visuals show the work the copy names, drawn flat in a `surface` card: a workflow card with one step marked failed, a report excerpt with a flagged figure, a permission checklist, a draft with change marks, a table or a simple diagram. Labels, statuses and numbers are in Geist Mono. Real tool output (terminal text, diffs) appears only where a guide links a tool. No decorative dots, corner markers or abstract shapes: each element in a visual must be something the copy names. The seal is the only engraving.
+- **Icons:** none, and no emoji. A status is a word in a `badge` ("Starter guide", "Coming next"), never an icon. Inside a visual, a passed, failed or flagged step is a word or a plain mark in Geist Mono, with the accent on at most one of them. Lists use plain bullets or numbers.
 
 ### Landing page sections
 
-- **Nav:** the lockup (mark at 20px, then "Words With Agents" at 16px, Geist 600) on the left, three plain links in `muted`, `button-main` on the right. A 1px `line` bottom border on `background`.
-- **Seal:** `brand/wwa-seal.svg`, picked by Maxi on 10 December 2026: a Llull wheel (MENS, REGVLAE, OPVS, INSTRVMENTA around the cobalt pivot) in a laurel, ringed by VERBA CVM AGENTIBVS and MMXXVI. It is an engraving, so the mark grammar's rules (blocks only, no circles, no strokes) don't apply to it. Use it whole, at 120px or larger; below that, use the wheel mark.
-- **Hero:** centered. The seal above the headline, 200px (136px on phones). Display headline in `ink`, lede under it, then `button-main` beside `button-secondary`. Below, the visual: a `surface` card 640px wide with a `line` border, showing a rule struck out of AGENTS.md (a general TypeScript rule such as "no `any`", not a framework-specific one) and the check output that replaces it, in Geist Mono. The only accent is the check mark.
-- **Problem:** two columns on a `sunk` band. Headline and prose left; visual right, a rules file and a diff in Geist Mono on a `surface` card. Inline code in `sunk` chips.
-- **Solution:** centered statement in h2 weight, the lede below in `muted`, then a wide block drawing.
-- **Principles:** two columns. The six principles as a plain run of paragraphs, each with its bold lead-in in ink. A text link to the manifesto in `accent`, underlined.
-- **Features:** rows of text and visual, flipping sides. Each row starts with the library name in Geist Mono 600. Visuals are real or example tool output in `surface` cards; example output carries a "example project" badge. One `button-main` at the end.
-- **Who builds this:** two columns on a `sunk` band, prose and a visual of the public repositories. Numbers in Geist Mono with tabular figures, with their caveat in the same sentence.
-- **Final CTA:** the dark band. `dark` background, `dark-ink` headline, `button-main-on-dark`, the manifesto as an underlined text link in `dark-ink`. The visual sits in a `card-on-dark` with a `dark-line` border.
+- **Nav:** the lockup (mark at 20px, then "Words With Agents" at 16px, Geist 600) on the left, three plain links in `muted` ("The problem", "The seven questions", "Open tools"), `button-main` on the right. A 1px `line` bottom border on `background`.
+- **Hero:** split. Display headline in `ink`, the lede under it, then `button-main` with a `muted` note beside it. The visual is the seal on the paper background, 200px (136px on phones), with no card around it.
+- **Problem:** cards on a `sunk` band. The headline and subhead on top, then four `surface` cards, each with an h3, a short body and a small visual of the mistake it names.
+- **Solution:** centered statement in h2 weight, the body below in `muted`, then a wide visual of one guide showing its habit, limit and check.
+- **Features:** rows of text and visual, flipping sides, one row per question of the seven. Each row starts with the question as an h3 and a status badge in Geist Mono ("Starter guide" or what comes next). One `button-main` at the end.
+- **Final CTA:** the dark band. `dark` background, `dark-ink` headline, `button-main-on-dark` with a `dark-muted` note beside it. The visual sits in a `card-on-dark` with a `dark-line` border.
 - **Footer:** the lockup, then links in `muted` Geist 14px on a `background` with a 1px `line` top border.
 
 ### CSS starter
@@ -231,7 +214,7 @@ Marks are rectangles with a 0.5-unit corner radius, and dots. The page follows: 
   --wwa-space-md: 16px;
   --wwa-space-lg: 24px;
   --wwa-space-xl: 48px;
-  --wwa-space-section: 96px;
+  --wwa-space-section: 88px;
 }
 
 body {
@@ -257,18 +240,7 @@ a { color: var(--wwa-accent); }
 
 ## Do's and Don'ts
 
-- Do build every library mark on the grammar: 16 x 16 units; flat rectangles (0.5-unit radius) or dots on even units; blocks never touch, with at least 2 units between any two; at most 9 blocks; at most one block in the accent and the rest ink; ink covers 30 to 65% of the box. Run `node brand/marks.mjs` in the `wwa-brand` worktree to check.
-- Do use the org mark as the logo: the wheel mark (a rim, the MENS ring, four diagonal dividers, four diamonds and a cobalt pivot, `brand/wwa-mark.svg`) with "Words With Agents" in Geist 600. It is the one mark drawn from the seal rather than on the block grammar; library marks stay on the grammar. Mark height is the wordmark cap height x 1.6, and the gap is half the mark height.
-- Do use one accent per view, and use it for the one thing the eye should find.
-- Do write library names in Geist Mono 600, lowercase, exactly as on npm.
-- Do keep the copy plain, specific and dry. One plain sentence beats two.
-- Don't use pure grey, `#000` or `#fff` for text. Neutrals stay at hue 106 to 107; text is `ink`, `muted` or `on-main-action`.
-- Don't put `muted` text on `sunk` at sizes under 14px, and don't use `accent` text on `dark` (use `dark-accent`) or `dark-accent` on a light surface.
-- Don't draw a library mark with strokes, outlines, gradients, shadows, diagonals or letterforms, and don't put it in a circle, a gradient or a tile with a shadow. The only tile is `sunk`.
-- Don't use a second accent, status colors on a mark, gradients, glassmorphism, shadows, emoji or stock photos.
-- Don't print a "trusted by" strip, testimonials or stat rows; the story has none to show.
-- Don't use movement slogans or the words in the Voice avoid list of `story.md`.
-
-### Prompt for any agent
-
-> Design for Words With Agents, an open-source org for developers who work with coding agents, so the feel is calm, dry and plain, like a project that says no on its own. Light mode is the default on warm neutrals (page `#fbfbfa`, cards white, wells `#f3f3f1`, text `#1c1c1a`, secondary `#6b6b66`, borders `#e4e4e0`, never pure grey, `#000` or `#fff` for text), with one cobalt accent `#1853c6` for the main button, links and focus, and `#84aefa` on the dark band. Type is Geist (headings 600, -0.02em, balanced) and Geist Mono for commands, numbers and library names in lowercase. Everything is flat: 1px borders, 8px buttons, 12px cards, no shadows, gradients or photos. Visuals are blocks on a 16-unit grid with 2-unit gaps and at most one accent block; the logo is the wheel mark (an ink ring with diagonal dividers, diamonds and a cobalt pivot, from the seal) next to "Words With Agents" in Geist 600. Use the CSS starter in `content/landing/brand.md` and the copy from the page's `prototype.md` word for word.
+- Do keep surfaces flat: 1px borders, no drop shadows, no gradients, no stock photos, no emoji.
+- Do use one cobalt accent per view to draw the eye to the primary action and the three starter guides.
+- Don't print "trusted by" strips, fake testimonials, or GitHub star banners.
+- Don't lead with developer jargon (`evals`, `progressive disclosure`, `subagents`, `MCP`) in top-level headings.

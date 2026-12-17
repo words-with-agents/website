@@ -27,3 +27,17 @@ State how to verify the result, including a failure or exception when it changes
 - On a rewrite, preserve the decisions, exceptions, sources, attribution and working examples. Remove unsupported claims. Keep the slug, title and phase unless the assignment changes them.
 - Use the frontmatter title as the page heading. Match examples to the labels and values in diagrams. For interactive illustrations, preserve the step IDs in `app/scenes.ts`.
 - Check the rendered guide and its raw Markdown. Verify headings, links, images and copyable blocks in both. The README gives the site checks.
+
+## Start from the template
+
+For a new guide, copy [assets/template.md](assets/template.md) to `content/guides/<slug>.md` and replace all of its text. Its topic, files and numbers are samples. Its diagram is [assets/template/folder-vs-copy.svg](assets/template/folder-vs-copy.svg). Draw the guide's own in that style, save it as `content/guides/<slug>/<figure>.svg` and replace `[slug]` in the image path.
+
+Keep its order when the subject allows it.
+
+1. Open with the rule and when it applies.
+2. Give each decision its own section: the claim, labelled sample data and one closing line that starts with `**Rule.**`. Use a blockquote only for a prompt the reader copies.
+3. Say when the rule is not worth applying.
+4. Work one sample case with counts before and after.
+5. End with numbered steps, a short checklist and links to two neighbouring guides.
+
+Leave out a part the subject has no use for.

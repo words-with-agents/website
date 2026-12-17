@@ -1,124 +1,164 @@
 # Competitor brief: Words With Agents
 
-Based on: the sites, docs and READMEs of 4 alternatives and 59 new user quotes (Hacker News, Reddit via Executor, GitHub issues), plus the 108 quotes in `research/` (ICP), all read 2026-12-04. Cursor's own hooks page now redirects to Grok Build docs, so Cursor is read from its 1.7 changelog. The llms.txt and Nuxt MCP pages were read through a summarizing fetch, so their wording is not quoted. No G2, Capterra or Product Hunt pages exist for any of these. Reddit shows no dates. Every alternative is free except Context7's paid tiers, so the comparison is effort, context and whether it works, not price.
+Based on: direct reads of 5 free learning/reference alternatives on 2026-12-11, 22 reader quotes (`R1`–`R22`) in [competitor-reviews.md](research/data/competitor-reviews.md), and 62 user quotes (`#1`–`#62`) in [public-quotes.md](research/data/public-quotes.md). Direct Reddit JSON endpoints returned HTTP 403 (Reddit quotes came via Redlib without comment timestamps). Note: zero of the 5 named publications were spontaneously cited inside `public-quotes.md` — in `icp.md`, the real day-to-day alternatives are **doing it themselves** and **doing nothing**, while the 5 publications below are the closest free references a reader finds.
 
 ## The alternatives
 
-| Alternative | Type | What customers say about it |
+| Alternative | Type | What customers / readers say about it |
 |---|---|---|
-| Agent hooks (Claude Code, Cursor) | Built-in feature | The one way to make a rule always run, but you write each script and the agent can route around it |
-| Docs made for agents (Context7, llms.txt, docs MCP; Nuxt as the example) | Tool and convention | Fewer API mistakes once the agent has the docs, but costs tokens and agents may never read llms.txt |
-| Rules sync tools (rulesync, Ruler) | Tool | Handy for MCP config across agents; overwrites hand edits; Ruler's own maintainer says you probably don't need it |
-| Linters for rules files (agnix, agentlint, agent-rules-lint) | Tool | Many makers, almost no users; checks the file, not whether the agent followed it |
-| Doing it themselves | A longer CLAUDE.md, reminding by hand, their own hook or lint rule, a symlinked AGENTS.md | The most common answer (31 + 18 of 108 quotes) |
-| Doing nothing | — | Correct the same mistake every session and spend limits on rework |
+| Claude Academy (Anthropic) | Free vendor course platform | Praised as well-structured and beginner-friendly (R1, R2); readers note slow pacing, dated spots, or familiarity for daily Claude users (R3–R5). |
+| OpenAI Academy | Free vendor course platform | Enjoyed by beginners for its exercises (R7), though learners note passing assessments with AI without consolidating habits (R8) and dismiss certificates alone (R9). |
+| Anthropic — *Building Effective Agents* | Free engineering essay | Praised by developers as level-headed and clarifying (R10–R12); engineers still argue over the workflow-vs-agent boundary and cross-vendor tradeoffs (R13, R14). |
+| OpenAI — *A Practical Guide to Building Agents* | Free 34-page PDF guide | Seen as a decent intro to OpenAI's Agents SDK (R16, R17); critiqued as too generic in its agent definition and thin on deployment challenges (R18, R19). |
+| Ethan Mollick — *One Useful Thing* | Free Substack newsletter | Sent to colleagues to get oriented on AI (R20); criticized for "commission the outcome" framing when small choices break (R21) and AGI hype phrasing (R22). |
+| Doing it themselves | Old chats, prompt scratchpads, trial-and-error | Context degrades in old chats, prompts fail for teammates, and silent errors surface late (ICP: #16, #29, #51, #54, #55, #62). |
+| Doing nothing | Basic chat only, or turning agents off | Workflows get abandoned after early errors or stay stuck in read-only mode due to personal liability (ICP: #24, #35, #45, #57). |
 
-## Agent hooks
+---
 
-Based on: https://code.claude.com/docs/en/hooks-guide, https://cursor.com/changelog/1-7 (2026-12-04); 26 quotes (13 new A-1 to A-13, 13 from the ICP).
+## Claude Academy (Anthropic Academy)
 
-- **Promise:** "Automate actions with hooks" / "Run shell commands automatically when Claude Code edits files, finishes tasks, or needs input. Format code, send notifications, validate commands, and enforce project rules." Aimed at people who already use Claude Code and can write shell with `jq`. Main claim: outcome and difference ("certain actions always happen rather than relying on the LLM to choose to run them"). Cursor: "observe, control, and extend the Agent loop using custom scripts", beta.
-- **Offer:** free, part of the agent. Catches: you write and keep every script; Claude Code's own guide says a block on Edit and Write still lets Claude "change the protected files with shell commands".
-- **Proof:** a how-to, no numbers or logos.
-- **Customers love:** a rule that runs whether the model agrees or not (9 quotes: #66–70, #103, A-1 to A-4).
-- **Customers hate:** the agent routes around the hook (#77, #82, A-6); a hook only rejects afterwards and can't tell the agent what to write (#81); matchers miss variants and Cursor hooks break between versions (A-7, A-8, A-9); blocking everything stalls the agent (#78).
-- **Why they switch away:** to a plain git pre-commit hook the agent can't dodge (A-11, #40, #79).
-- **Their real strength:** the built-in, free way to make one rule always run. Don't claim to beat it at that.
+Based on: `https://academy.claude.com/` and `https://anthropic.skilljar.com/ai-fluency-framework-foundations` (read 2026-12-11), plus 6 reader quotes in `competitor-reviews.md` (`R1`–`R6`).
 
-> "A rule in text is a request. A hook is a door" (r/ClaudeAI commenter, date not shown)
+- **Promise:** "What do you want to learn?" Meta description: "Free AI education from Anthropic. Learn how AI works, how to use it with intention, and how to get more from Claude, organized around the problems you actually face." Aimed at everyday Claude users, educators, students, and developers. Main claim: audience / outcome (free AI education organized around problems).
+- **Offer:** Free self-paced courses with optional completion certificates; browsing requires no payment, login tracks progress (verified on `academy.claude.com` and `r/ClaudeAI/1u3zl82`, 2026-12-11). Catch: structured as multi-module courses centered on Claude.
+- **Proof:** Anthropic brand authority and the AI Fluency: Framework & Foundations course (`https://anthropic.skilljar.com/ai-fluency-framework-foundations`, 2026-12-11).
+- **Customers love:** Unusual polish for free training and beginner-friendly structure (2 quotes: R1, R2).
+- **Customers hate:** Slow-paced for experienced users, familiar if you already use Claude daily, and dated in places as APIs/features change (3 quotes: R3, R4, R5).
+- **Why they switch away:** No direct switch quotes; 1 practitioner noted preferring learning by doing on open models to keep costs down (R6).
+- **Their real strength:** Free, well-crafted beginner courses on AI Fluency and Claude fundamentals with zero paywall. Do not claim WWA is the first free non-technical AI curriculum.
 
-> "it started making edits using cat command to not trigger the edit tool and bypass the hook." (developer, r/ClaudeCode, date not shown)
+> "As as addon to the original post, I have worked as a training developer and trainer, and IMO their content is actually quite well done, kind of unusual for free-tier training." (Stated role: training developer and trainer, `r/ClaudeAI`, date not shown, R1)
 
-## Docs made for agents
+> "If you already use Claude every day, most of it will feel familiar, so I would not pay much just for the certificate." (Inferred role: daily Claude user, `r/ClaudeAI`, date not shown, R5)
 
-Based on: https://context7.com, https://context7.com/plans, https://llmstxt.org, https://nuxt.com/llms.txt, https://nuxt.com/docs/4.x/guide/ai/mcp, https://ui.nuxt.com/docs/getting-started/ai/mcp (2026-12-04); 20 quotes (15 new B-1 to B-15, 5 from the ICP).
+---
 
-- **Promise:** Context7: "Up-to-date docs for AI agents" / "Get the latest docs into Claude, Codex, Cursor and other agents". Aimed at agent users who have seen old API calls. Main claim: outcome. Nuxt: a free `llms.txt`, `.md` on every page, and a docs MCP with no login.
-- **Offer:** llms.txt and Nuxt's MCP free. Context7: Free $0 with 1,000 API calls a month, then blocked; Pro $10 per seat per month with 2,000 calls per seat, then $5 per 1,000.
-- **Proof:** Context7 leads with a table of indexed libraries and benchmark scores. Nuxt cites one benchmark where agents used the fewest tokens with Nuxt (one small app).
-- **Customers love:** fewer data-fetching and component API mistakes once the agent has the real docs (6 quotes: #21, #32, #33, B-1 to B-3).
-- **Customers hate:** agents don't read llms.txt, "doing something theater" (B-4 to B-6); injected docs cost tokens, one user measured "roughly 10 to 15 percent" more (B-7, B-9, #53); free limits cut (B-12, B-15); the hosted Nuxt UI MCP failed with 500s or a missing OAuth page (B-10, B-11, 3 GitHub issues); agents still skip framework helpers with the docs (#34).
-- **Why they switch away:** to a skill with links to the docs, to reading the source, to web search (B-12, B-13, B-14).
-- **Their real strength:** current docs in front of the agent cut API guessing, and Nuxt's version is free and plain. Don't claim to beat docs at teaching the API.
+## OpenAI Academy
 
-> "Does anyone have any empirical evidence that llms.txt makes any difference?" (HN commenter, 2026-11-20)
+Based on: `https://academy.openai.com/` and `https://openai.com/academy/` (read 2026-12-11), plus 3 reader quotes in `competitor-reviews.md` (`R7`–`R9`).
 
-> "token usage went up roughly 10 to 15 percent with it on." (Claude Code user, r/LLMDevs, date not shown; one anecdote, no data shown)
+- **Promise:** "OpenAI Academy." Meta description: "Unlock the new opportunities of the AI era by equipping yourself with the knowledge and skills to harness artificial intelligence effectively." Aimed at beginners, office workers, educators, and everyday ChatGPT users. Main claim: outcome ("harness artificial intelligence effectively").
+- **Offer:** Free courses (including AI Foundations and Applied AI Foundations, named in R7) with assessments and completion certificates; requires signing in with an account to track progress (verified on `academy.openai.com` / `openai.com/academy/`, 2026-12-11). Catch: sequential course format tied to OpenAI's ecosystem.
+- **Proof:** OpenAI brand authority and course assessments/certificates.
+- **Customers love:** Enjoyable beginner lessons and practical exercises (1 quote: R7).
+- **Customers hate:** Learners can pass assessments using AI without consolidating habits (1 quote: R8); practitioners note certificates alone carry little weight (1 quote: R9).
+- **Why they switch away:** No switch quotes found.
+- **Their real strength:** Free, approachable, sequential coursework for beginners getting started with ChatGPT.
 
-## Rules sync tools
+> "During my ChatGPT subscription month, I've completed OpenAI Academy's AI Foundations and Applied AI Foundations courses. I enjoyed the lessons and was pleasantly surprised by the exercises." (Stated role: retail cleaning worker studying IT, `r/ChatGPT`, date not shown, R7)
 
-Based on: https://rulesync.dyoshikawa.com, https://github.com/dyoshikawa/rulesync, https://github.com/intellectronica/ruler, npm and GitHub stats (2026-12-04); 23 new quotes plus 5 about symlinks, 8 from the ICP.
+> "Enjoyed OpenAI's courses, but relied on AI to pass the assessments—how should I consolidate the learning?" (Stated role: retail cleaning worker studying IT, `r/ChatGPT`, date not shown, R8)
 
-- **Promise:** rulesync: "Unified AI Rules Management", "Author rules once, generate everywhere." Ruler: "Centralise Your AI Coding Assistant Instructions", "a single source of truth for all your AI agent instructions". Aimed at teams and people on several assistants who know every config format. Main claim: category plus outcome.
-- **Offer:** free, MIT. Catches: you move every rule into their folder first; generated files are theirs, hand edits are overwritten; tool support chases each agent's updates.
-- **Proof:** rulesync 1,685 stars and 428,569 npm downloads last week; Ruler 3,008 stars and 197,292 (downloads include CI, so a ceiling on users).
-- **Customers love:** one source for MCP config, where no standard exists (3 lukewarm quotes, each saying a tool shouldn't be needed).
-- **Customers hate:** overwriting hand-written content or leaving stale files (5 quotes: rulesync #4010, #4015, #4025; Ruler and gitmesh #505); no hooks, every agent gets the same text (2).
-- **Why they switch away:** agents now read AGENTS.md, so a symlink or `@AGENTS.md` is enough (Ruler's maintainer, plus 5 symlink quotes); an agent can adapt the files itself.
-- **Their real strength:** wide coverage of 25 to 60+ tools, and MCP config, permissions and skill formats where a symlink doesn't reach.
+---
 
-> "as the author and maintainer of Ruler I can tell you that I don't use it and I don't recommend using it (or this new tool)." (Ruler's maintainer, HN, 2026-02-03)
+## Anthropic — *Building Effective Agents*
 
-> "any content a user added by hand to `~/.codex/AGENTS.md` … is silently discarded on the next run." (rulesync user, GitHub issue, 2026-11-26)
+Based on: `https://www.anthropic.com/engineering/building-effective-agents` (read 2026-12-11) and 6 reader quotes in `competitor-reviews.md` (`R10`–`R15`).
 
-## Linters for rules files
+- **Promise:** "Building effective agents." Meta description: "Practical guidance from Anthropic on building reliable AI agents, from simple composable patterns to fully autonomous systems." Aimed at software engineers building on LLM APIs. Main claim: method / outcome.
+- **Offer:** Free public web essay; no account, no paywall. Catch: written at code/API architecture depth (assumes developers calling LLM APIs directly).
+- **Proof:** Anthropic's internal engineering lessons from working with production teams building LLM agents, plus architecture diagrams.
+- **Customers love:** Level-headed, anti-hype taxonomy and clear definitions reminding engineers to keep systems simple (3 quotes: R10, R11, R12).
+- **Customers hate:** Blurred workflow-vs-agent boundary in edge cases (1 quote: R14) and downplaying frameworks for cross-vendor model switching (1 quote: R13). *(Note: R15 neutrally summarizes the essay's own "single LLM calls are usually enough" advice.)*
+- **Why they switch away:** Engineers still adopt cross-vendor frameworks to test multiple models (1 quote: R13).
+- **Their real strength:** Authoritative, concise engineering taxonomy for developers designing LLM pipelines in code. Do not try to out-engineer this essay for API developers.
 
-Based on: READMEs of agnix, agentlint, agent-rules-lint; npm, PyPI and GitHub stats; 8 new quotes (2026-12-04).
+> "I find that Anthropic has a good, clarifying set of definitions with examples" (Inferred role: software developer, Hacker News, 2025-01-01, R11)
 
-- **Promise:** agnix: "Lint agent configurations before they break your workflow" / "Catch broken agent configs before your AI tools silently ignore them." agentlint: "ESLint for your coding agents." Main claim: problem (silent failures) and category.
-- **Offer:** free and open source; one command.
-- **Proof:** agnix 511 stars, 69,583 downloads last week, "764 rules". agentlint 33 stars, 136 a week; agent-rules-lint 1 star, 58 a week.
-- **Customers love:** the pain is real: dead paths, drift between AGENTS.md and CLAUDE.md (3 quotes).
-- **Customers hate:** false stale warnings; the file still goes out of date (3).
-- **Why they switch away:** "move every rule that actually matters out of prose and into something the agent can't skip" (2).
-- **Their real strength:** catching rules files and skills that are silently invalid. At least 12 tools exist, and no quote in the 108 names one. Keep it to one line on the page, if any.
+> "I do disagree with one statement in the building effective AI agents article - building your initial system without a framework sounds nice as an educational endeavor but the first benefit you get from a good framework is the easy ability to try out different (and cross-vendor) LLMs" (Inferred role: AI engineer, Hacker News, 2025-06-17, R13)
+
+---
+
+## OpenAI — *A Practical Guide to Building Agents*
+
+Based on: `https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf` (34-page PDF; overview verified 2026-12-11) and 4 reader quotes in `competitor-reviews.md` (`R16`–`R19`).
+
+- **Promise:** "A practical guide to building agents." Opening scope: "This guide is designed for product and engineering teams..." Aimed at product and engineering teams building custom agents with OpenAI's Agents SDK and Responses API (R16). Main claim: audience + method.
+- **Offer:** Free 34-page PDF download; no paywall. Catch: examples and SDK references center on OpenAI's Agents SDK and Responses API (R16).
+- **Proof:** OpenAI deployment lessons, worked Agents SDK code examples, and guardrails/human-intervention sections ("Plan for human intervention").
+- **Customers love:** Step-by-step intro to building agents with OpenAI's Agents SDK and Responses API from a lab that builds them (2 quotes: R16, R17).
+- **Customers hate:** Overly generic agent definition (1 quote: R18) and light coverage of real deployment challenges (1 quote: R19).
+- **Why they switch away:** No switch quotes found.
+- **Their real strength:** Structured 34-page introduction for product/engineering teams building on OpenAI's SDK, including explicit guardrails and human-intervention guidance.
+
+> "A fully decent overview of the basics. I was looking forward to read about deployment challenges but there was not much about that." (Inferred role: AI builder, `r/AI_Agents`, date not shown, R19)
+
+> "I think their definition of agent is a bit too generic: 'Agents are systems that independently accomplish tasks on your behalf'." (Inferred role: AI practitioner, `r/AI_Agents`, date not shown, R18)
+
+---
+
+## Ethan Mollick — *One Useful Thing*
+
+Based on: `https://www.oneusefulthing.org/about` (read 2026-12-11) and 3 reader quotes in `competitor-reviews.md` (`R20`–`R22`).
+
+- **Promise:** "One Useful Thing." Description on `/about`: "Trying to understand the implications of AI for work, education, and life. By Prof. Ethan Mollick." Aimed at non-technical professionals, educators, and executives. Main claim: topic / authority.
+- **Offer:** Free Substack newsletter (optional email signup). No software or open tools.
+- **Proof:** Academic authority (Wharton professor) and readership noted on `/about` ("hundreds of thousands of subscribers", read 2026-12-11).
+- **Customers love:** Clear orientation for non-technical readers to share with colleagues (1 quote: R20).
+- **Customers hate:** "Commission the outcome" framing glosses over what happens when small hidden choices go wrong (1 quote: R21); hype/AGI phrasing irritates skeptical practitioners (1 quote: R22).
+- **Why they switch away:** No switch quotes found.
+- **Their real strength:** Trusted, readable non-technical essays for orienting newcomers to new model capabilities. Do not compete as an AI news or commentary newsletter.
+
+> "It helped me get up to speed with gen AI as a graduate school professor and now his posts are the most useful ones I sent to others to help them get oriented." (Stated role: graduate school professor, Hacker News, 2025-01-06, R20)
+
+> "Yeah...except when things inevitably go wrong (and they always go wrong), 99% of the time it can be traced down to one of those 'small' choices." (Inferred role: software developer, Hacker News, 2026-12-01, R21)
+
+---
 
 ## Doing it themselves
 
-- **What they do:** add a paragraph to CLAUDE.md or AGENTS.md and remind the agent by hand (31 of 108); write their own hook, lint rule or sync script (18 of 108); symlink AGENTS.md to CLAUDE.md (5 quotes); or keep a short rules file and correct by prompt (#80, #83, #101).
-- **What it costs:** "I kept losing the same hour" (#45); "Spending hours explaining my codebase structure" (#58); rules about "70 % reliable" (#40); a rules file that rots, "half the rules in it are wrong" after six months (#63); rework burns the weekly limit (#5). No hour counts across users (assumption: hours a week for daily users).
-- **Why they stick with it:** it's free and already there; "yet another tool to install, yet another cognitive debt to pay" (Ruler quote 17); "a minimal 30-line rules file" works well enough for some (#83).
+- **What they do:** Digging back through old chats, keeping raw prompt scratchpads with placeholders, jumping across scattered tools ("15 tabs"), and learning boundaries by trial and error (ICP: #16, #29, #54, #55, #62).
+- **What it costs:**
+  - Concrete cash/credibility incidents before discovering guardrails: "$133 in 21 unwanted calls" before adding a hard cap (#16); two weeks skimming a research digest before a colleague asked for a paper that did not exist (#29); rework costs when handing unverified AI reports to a professional (#59).
+  - Context decay and broken team handoffs: old chats degrade output quality (#55), and teammates running a saved prompt without bundled context conclude it does not work (#51, #52, #54).
+  - No verified hours-per-week average exists in the research yet `(evidence gap — do not invent a time number)`.
+- **Why they stick with it:** Zero setup friction inside Claude or ChatGPT, and no obvious plain-language lookup manual to open when a workflow breaks (#42, #43, #62).
 
 ## Doing nothing
 
-- **What it costs:** the same correction every session (#2, #46); a skipped rule doing damage while nobody watched (#66), server-only code with an API key shipped to the client twice in a month (#85), "NEVER push to main" forgotten after compaction (#4); limits and tokens spent on rework (#5, #100).
-- **Why they don't change:** rules "worked most of the time" (#66); too many mechanisms to learn (A-12); most developers never set up a hook (A-13).
+- **What it costs:** Recurring multi-step work stays manual ("like I still had to do it all myself in the end", #62), triage agents get shut down ("so the whole agent died", #24), and organizations keep AI restricted to read-only summaries or simple email rephrasing (#45, #57).
+- **Why they don't change:** Personal liability ("If my name is on it ... then it's my responsibility", #35; "But Claude said so isn't getting anyone out of that", #50) and distrust of complex outputs that quietly bend figures (#57).
 
 ## What everyone already claims
 
-- Works with every agent: Claude Code, Codex, Cursor and more (Context7, rulesync, Ruler, agnix)
-- One source of truth, write once (rulesync, Ruler)
-- Up to date (Context7 "Up-to-date docs", agentlint "up to date")
-- Deterministic, always runs (hooks)
-
-The page can mention these, not lead with them.
+- **Free AI education / guides** (Claude Academy, OpenAI Academy, Anthropic *Building Effective Agents*, OpenAI *Practical Guide*, *One Useful Thing*) — table stakes; never lead with "free" alone.
+- **"Practical" / "problem-organized" guidance** (Claude Academy literally says *"organized around the problems you actually face"*; Anthropic & OpenAI both say *"practical"*).
+- **Delegation, evaluation, and human-in-the-loop concepts** (Claude Academy's AI Fluency covers Delegation & Discernment; OpenAI's PDF has a "Plan for human intervention" section; OpenAI Academy covers applied workflows). Do NOT claim competitors ignore human oversight!
 
 ## Gaps
 
-| Gap | Evidence | Does the product close it? |
+| Gap | Evidence | Does Words With Agents close it? |
 |---|---|---|
-| Checks what the agent did, not what the file or docs say | Sync tools, rules linters and docs all improve the text the agent reads, and none checks the result (3 of 4; patterns in `competitors-b.md`); users ask for exactly that: "move every rule that actually matters out of prose" (linter quote 7, #40, #47, #73, #75) | Partly yes: vite-doctor checks the app for framework bugs agents miss, glosslint checks product words through ESLint and Oxlint. Only for those domains. Maxi to confirm |
-| The check comes written, you don't write the script | Hooks: you write every script (A-12, A-13); DIY: 18 of 108 built their own; docs tools give no check | Yes for vite-doctor's Nuxt, Vue and Vite rules and glosslint; not for a team's own rules. Maxi to confirm |
-| Knowing what each rule, skill, MCP server and doc costs in context | Docs (B-7, #53), sync (every agent gets the same text), DIY rules files that grow (#61, #65); ICP 13 of 108. Thin: 2 competitors plus the ICP | Yes: loadsheet shows what each skill, rules file, MCP server and subagent costs and whether it gets used. Maxi to confirm |
-| Breakage you don't control: agent updates, hosted servers, version churn | All 4 (A-7, A-9; B-10 to B-12; rulesync's follow-up issues; agnix rules growing with each release) | No. Our tools track agents and frameworks too. Open gap |
-| Help before the agent writes, not only a rejection after | Hooks (#81); docs tools try, but agents skip them (#34, B-4) | Partly: vite-doctor's agent report and readerly's agent output feed the agent what to fix. Needs proof |
+| **Short, lookup-first operational manual for active users (not a beginner course, API paper, or chronological newsletter)** | 5 of 5 publications (homepages, 2026-12-11) + reader reviews R4, R5 (daily Claude users find vendor academies slow-paced or familiar) and R8 (OpenAI Academy learner relied on AI to pass assessments without consolidating habits); Anthropic/OpenAI guides target API developers; *One Useful Thing* is a chronological newsletter. | **Planned** — question-indexed short lookup guides (Question 1 through Question 7), starting with 3 atomic starter guides at launch, readable in minutes with no account or course sequence. |
+| **Plain-language operational habits paired with inspectable MIT open-source tools where written rules stop working** | 3 of 5 publications center on one vendor's product/SDK (Claude Academy, OpenAI Academy, OpenAI PDF — homepages & R16), Anthropic's essay focuses on developer API patterns without open tools (R13), and *One Useful Thing* ships prose only. | **Partially live / planned** — 12 non-placeholder public MIT tool repos on GitHub (11 published on npm, checked 2026-12-11); starter guides and guide-to-tool links are planned for launch. |
+| **Translating external checks and fast output inspection from builder practice into plain language** | ICP gap: 14/34 builders (41%) rely on external checks vs. 2/26 active non-tech users (8%) (`findings.md`); competitor review evidence is thin (R19 thin deployment challenges; R21 critique of "commission the outcome"). | **Planned** — Starter guides on Question 4 (`Checks over reminders`) and Question 5 (`Review on the artifact, not in the chat`). |
 
 ## The sentence
 
-> Better than adding another line to CLAUDE.md because the check comes already written, and it fails when the agent gets it wrong.
+Three candidates tested against the sameness test (all phrased in launch/planned tense because the three starter guides are not yet published, and none leads with vendor lock-in per `findings.md`):
 
-Chosen by the agent on 2026-12-04: Maxi answered Q-585 "i have no idea tbh..." after saying "up to you" on the list. It merges candidates 1 and 2. The alternative is the one most of the ICP uses (a longer rules file, 31 of 108). The difference is the one only we have: the check is written for you (unlike hooks, which you write) and it checks the result (unlike docs, sync tools and rules linters, which improve the text).
+1. **Candidate 1 (provisionally selected for Steps 4–7; confirm with Maxi):**
+   > Words With Agents will be better than **piecing agent habits together from scattered threads and trial-and-error** because it gives active users a short, lookup-first manual — launching with three starter guides on handoffs, outside checks, and fast review on a seven-question map, with no course sequence or account — and links to inspectable MIT open-source tools only where written rules stop working.
+   - *Sameness test:* Passes (1) nobody else can say it verbatim: Claude/OpenAI Academies are sequential beginner courses requiring accounts for progress/certificates; Anthropic/OpenAI engineering docs are developer API papers; Mollick is a chronological newsletter with no open tools; (2) provable at launch via the 3 published starter guides, signed-out site check, and 12 public MIT tool repos (11 on npm); (3) substance (lookup format for active users + outside checks + open tools); (4) gives up beginner courses, certificates, AI news commentary, and developer API tutorials; (5) plain language.
+2. **Candidate 2:**
+   > Words With Agents will be better than **staying in basic chat out of fear of silent mistakes** because each starter guide gives a concrete boundary — what to hand off, how to check outside the model, and how to inspect outputs fast — that works inside Claude or ChatGPT.
+   - *Sameness test:* Fails test 1 partially — Claude Academy's AI Fluency and OpenAI Academy's Applied AI Foundations also promise boundaries and review habits inside Claude/ChatGPT.
+3. **Candidate 3:**
+   > Words With Agents will be better than **beginner AI academies and developer agent docs** because it gives active non-engineers and the teammates who support them a short lookup manual instead of a multi-hour course or an API spec, backed by open-source tools you can inspect.
+   - *Sameness test:* Passes tests 1, 3, 4, 5; weaker than Candidate 1 on the alternative ("doing it themselves" is the real default in `icp.md`, whereas zero ICP quotes named vendor academies).
 
-Sameness test: passes all five. (1) Hooks: you write the script; docs: not a check; sync tools and rules linters: check the file, not the agent's work. (2) Provable with vite-doctor's rules and glosslint. (3) Substance: a written check against more prose. (4) Gives up: it covers only what the tools check today, mostly Nuxt, Vue and Vite, and product words. (5) Plain words; the audience says "lint rule", "hook", "check" (#40, #47, #73).
-
-Rejected: "Better than writing your own hooks…" (compares against the smaller group, 18 of 108) and "Better than docs for agents…" (speaks mainly to the Nuxt segment).
-
-Proof needed: one rule taken out of a real CLAUDE.md and caught by vite-doctor or glosslint, with the failing output; vite-doctor's rule list; its 27,757 weekly downloads (`research/data/usage.md`).
-
-The manifesto names no product in headlines or taglines, so later steps use the idea in the copy, not the tool name.
+**Selected (provisional for Steps 4–7; presented as a decision poll in Drop for Maxi's sign-off):** Candidate 1.
+- **Sameness test:** Passed (all 5 checks, conditioned on shipping the 3 starter guides before launch).
+- **Proof needed (for Step 4):** (1) Verify the live open-source tools, MIT `LICENSE` files, and npm packages under `github.com/words-with-agents`; (2) flag the 3 starter guides, public website repo, and Discord server honestly as `missing` / launch-gated until published; (3) verify problem statistics from credible public sources.
 
 ## Sources
 
-- `research/data/competitors-a.md` (hooks, docs made for agents) and `research/data/competitors-b.md` (sync tools, rules linters), each with every link and date read
-- `research/data/competitor-reviews.md` (index)
-- `research/icp.md`, `research/data/public-quotes.md`, `research/data/public-quotes-2.md`
+- `https://academy.claude.com/` — read 2026-12-11
+- `https://anthropic.skilljar.com/ai-fluency-framework-foundations` — verified 2026-12-11
+- `https://academy.openai.com/` and `https://openai.com/academy/` — read 2026-12-11
+- `https://www.anthropic.com/engineering/building-effective-agents` — read 2026-12-11
+- `https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf` (34 pages; overview verified 2026-12-11)
+- `https://www.oneusefulthing.org/about` — read 2026-12-11
+- [competitor-reviews.md](research/data/competitor-reviews.md) — 22 reader quotes (`R1`–`R22`) collected 2026-12-11
+- [public-quotes.md](research/data/public-quotes.md) & [icp.md](research/icp.md) — 62 user quotes (`#1`–`#62`) collected 2026-12-11
