@@ -25,13 +25,23 @@ Use the [local guide-writing skill](.agents/skills/wwa-guide/SKILL.md) to write 
 
 ## Guides
 
-Guides and best practices live here, in [`content/guides/`](content/guides/), and not in the tool repositories: `words-with-agents/skills` holds only installable skills.
+Guides and best practices live here, in [`content/guides/`](content/guides/), and not in the tool repositories: `words-with-agents/skills` holds only installable skills. The index matches the [guide library](https://wordswithagents.com/guides), grouped by phase and sorted alphabetically by title within each phase. Each guide holds its own summary in frontmatter.
 
-| Guide | What it covers |
-| --- | --- |
-| [Skill packs](content/guides/skill-packs.md) | How to build a skill pack: one visible router skill per area, and the files or hidden skills behind it |
-| [Hosted instructions](content/guides/hosted-instructions.md) | How to host agent instructions at a URL behind a one-line prompt: the page, its checks, versioning and safety |
-| [How to write a design.md an agent can use](content/guides/design-md.md) | How to link each design choice to the right file and check that a logo survives an offline export |
-| [Check a design file by drawing it](content/guides/design-sheet.md) | How to have an agent draw every value, logo and rule on one page, and which problems to read first |
-| [Progressive disclosure](content/guides/progressive-disclosure.md) | Give an agent the least it needs first, plus a pointer to the rest: skills, tools, CLI output, docs and APIs |
-| [One list of operations, every interface](content/guides/one-operation-list.md) | How to give a tool a CLI, an MCP server, an API and a UI from one operation list, and record what each leaves out |
+- **I. What to hand off, and what not to**
+  - [Agent vs. chat](content/guides/agent-vs-chat.md)
+- **II. What it knows, and must never see**
+  - [Progressive disclosure](content/guides/progressive-disclosure.md)
+- **III. What it can touch and do**
+  - [How to make a good MCP server](content/guides/good-mcp-server.md)
+  - [One list of operations, every interface](content/guides/one-operation-list.md)
+- **IV. How you know it is right**
+  - [Check a design file by drawing it](content/guides/design-sheet.md)
+  - [Checks over reminders](content/guides/checks-over-reminders.md)
+- **V. How you review, steer, and recover**
+  - [Review on the artifact](content/guides/review-on-the-artifact.md)
+  - [Seven ways to say a prompt](content/guides/seven-ways-to-say-a-prompt.md)
+- **VI. How a team shares and owns it**
+  - [Hosted instructions](content/guides/hosted-instructions.md)
+  - [How to write a design.md an agent can use](content/guides/design-md.md)
+- **VII. How it scales**
+  - [Skill packs](content/guides/skill-packs.md)
