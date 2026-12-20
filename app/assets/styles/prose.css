@@ -107,12 +107,17 @@
 }
 @media (max-width: 860px) and (min-height: 500px), (max-width: 519px) {
   .lesson { display: flex; flex-direction: column; max-width: 580px; margin-top: 1rem; }
+  /* Fragment navigation can run before GuideScene measures the sticky panel. */
+  .lesson:has(.scene) {
+    --drawing-height: max(200px, 29svh);
+    --covered: calc(var(--drawing-height) + 1rem + 44px);
+  }
   .lesson > * { width: 100%; }
   .lesson h1 { font-size: clamp(2.5rem, 10.8vw, 3.5rem); margin-block: .625rem; }
   .lesson header p { margin-bottom: .75rem; }
   .scene { top: 0; z-index: 1; padding-top: .75rem; margin: 0 0 .75rem; background: var(--paper), var(--wove); }
   .stage { max-width: 400px; margin-inline: auto; }
-  .stage svg { max-height: max(200px, 29svh); transform: none; }
+  .stage svg { max-height: var(--drawing-height); transform: none; }
   .scene ol { margin-top: .25rem; }
 }
 @media (max-height: 499px) and (min-width: 520px) {
@@ -122,7 +127,7 @@
   .scene a { font-size: 17px; }
 }
 @media (max-width: 519px) and (max-height: 499px) {
-  .stage svg { max-height: 32svh; }
+  .lesson:has(.scene) { --drawing-height: 32svh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stage * { transition: none !important; }
