@@ -12,7 +12,7 @@ const phase = Object.entries(copy.guides.phases).find(([id]) => id === page.grou
 <template>
   <main id="start" class="lesson">
     <header>
-      <NuxtLink v-if="phase" class="phase" :to="`/guides#phase-${page.group}`">
+      <NuxtLink v-if="phase" class="phase" :to="`/guides#titles-${page.group}`">
         <span>{{ page.group }}</span> {{ phase[1] }}
       </NuxtLink>
       <h1>{{ page.sourceTitle }}</h1>
