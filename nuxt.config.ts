@@ -5,6 +5,8 @@ const appRoutes = ['/', '/guides']
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   modules: ['@vite-hub/docs/nuxt'],
+  // ViteHub Docs loads the search dialog outside the app directory Nuxt UI scans.
+  ui: { experimental: { componentDetection: ['ContentSearch'] } },
   // Keep the export names distinct when Nitro bundles the server chunks again.
   vite: { build: { rolldownOptions: { output: { minifyInternalExports: false } } } },
   docs: {
