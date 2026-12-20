@@ -13,6 +13,13 @@ const page = path => parseHTML(read(path === 'index' ? 'index.html' : `${path}/i
 const guides = readdirSync('content/guides').filter(file => file.endsWith('.md'))
   .map(file => `/guides/${file.slice(0, -3)}`)
 
+test('the sitemap lists the homepage, guide index and every guide once', () => {
+  const paths = ['index', 'guides', ...guides.map(path => path.slice(1))]
+  const canonical = paths.map(path => page(path).querySelector('link[rel="canonical"]').getAttribute('href'))
+  const locations = parseHTML(read('sitemap.xml')).document.querySelectorAll('loc')
+  assert.deepEqual([...locations].map(loc => loc.textContent).sort(), canonical.sort())
+})
+
 test('the homepage shows the Academy headline, subhead and seal', () => {
   const home = page('index')
   assert.equal(home.querySelector('h1').textContent, 'Working with agents is a craft.')

@@ -1,5 +1,7 @@
 import { fileURLToPath } from 'node:url'
 
+const appRoutes = ['/', '/guides']
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   modules: ['@vite-hub/docs/nuxt'],
@@ -7,6 +9,7 @@ export default defineNuxtConfig({
   vite: { build: { rolldownOptions: { output: { minifyInternalExports: false } } } },
   docs: {
     base: '/',
+    sitemap: appRoutes,
     sources: [{ source: 'content/guides', mount: '/guides' }],
     site: {
       name: 'Words With Agents',
@@ -38,6 +41,6 @@ export default defineNuxtConfig({
       fallthrough: true,
       ignore: ['**/*.md'],
     }],
-    prerender: { autoSubfolderIndex: true, routes: ['/', '/guides'] },
+    prerender: { autoSubfolderIndex: true, routes: appRoutes },
   },
 })
