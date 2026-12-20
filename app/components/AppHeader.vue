@@ -10,7 +10,7 @@ const colorMode = useColorMode()
     <SiteBrand />
     <NuxtLink to="/guides">{{ copy.nav.guides }}</NuxtLink>
     <a :href="copy.links.chat">{{ copy.nav.chat }}</a>
-    <a href="/guides#tools">{{ copy.nav.tools }}</a>
+    <NuxtLink :to="$route.name === 'guides' ? '#tools' : '/guides#tools'">{{ copy.nav.tools }}</NuxtLink>
     <button class="search" aria-label="Search guides" @click="open = true">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <circle cx="8" cy="8" r="6" />

@@ -12,7 +12,7 @@ import copy from './home.json'
         <SiteBrand />
         <p>{{ copy.footer.line }}</p>
         <NuxtLink to="/guides">{{ copy.nav.guides }}</NuxtLink>
-        <a href="/guides#tools">{{ copy.nav.tools }}</a>
+        <NuxtLink :to="$route.name === 'guides' ? '#tools' : '/guides#tools'">{{ copy.nav.tools }}</NuxtLink>
       </footer>
     </DocsAppShell>
   </UApp>
