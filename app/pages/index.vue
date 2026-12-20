@@ -27,7 +27,14 @@ useDocsSeo(copy.meta)
     </section>
     <GuideShelf />
     <section class="spread colophon" aria-labelledby="colophon-title">
-      <img src="/workshop.webp" width="1100" height="733" alt="A writer at a desk with two automata. Below them, a notebook, a ruler, a stamp and a letter." />
+      <img
+        src="/workshop.webp"
+        srcset="/workshop-small.webp 1x, /workshop.webp 2x"
+        loading="lazy"
+        width="1100"
+        height="733"
+        alt="A writer at a desk with two automata. Below them, a notebook, a ruler, a stamp and a letter."
+      />
       <div>
         <h2 id="colophon-title">{{ copy.colophon.heading }}</h2>
         <p>{{ copy.colophon.note }}</p>
