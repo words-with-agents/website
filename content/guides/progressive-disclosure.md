@@ -48,7 +48,7 @@ Test the output in the intended client. The first line must identify the failure
 
 Record which file the agent opens, then check whether the result meets the task requirements. Opening a reference establishes that the agent reached it. The quality of the result requires a separate check.
 
-In the December 2026 [Words With Agents router test](/guides/skill-packs), a one-line description led to the right file in 5 of 10 cases. Including the trigger words raised that to 8 of 10. The [November 2026 Nuxt evaluations](https://nuxt-evals.onmax.me) found that explicitly directing Opus 5.5 to read the skills increased use without improving the resulting apps.
+In the [December 2026 Words With Agents router test in Skill packs](/guides/skill-packs#results-from-one-router-test), adding trigger words to a one-line router description raised how often the agent opened the right file. That section gives the full counts and test setup. Opening the file still does not guarantee a better result. The [November 2026 Nuxt evaluations](https://nuxt-evals.onmax.me) found that explicitly directing Opus 5.5 to read the skills increased use without improving the resulting apps.
 
 In January 2026, [Vercel tested Next.js 16 tasks](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) involving APIs outside the models' training data. The agent skipped the skill in 56% of cases when it had to choose on its own.
 

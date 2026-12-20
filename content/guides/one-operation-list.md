@@ -94,17 +94,7 @@ Published comparisons of CLI and MCP for agents disagree, so choose interfaces f
 - **Arize (May 2026).** Across 25 GitHub tasks (500 trials with Claude Opus 4.6), the official GitHub MCP server and `gh` CLI landed in a narrow correctness band (0.826 to 0.845). On the hardest analysis tier, MCP cost over six times as much and took five times longer than CLI skills, while MCP beat the skills on a write task matching `create_branch` and `create_pull_request`.
 - **Scale Labs (July 2026).** Across 50 long-horizon enterprise tasks where CLI commands were generated 1-to-1 from the same MCP schemas, frontier models (Opus 4.8 and GPT-5.5) converged on task success across both interfaces. CLI runs took more turns and 20% to 40% longer wall-clock time, while cost per solved task flipped by harness: Opus 4.8 on Claude Code was cheaper on MCP, and GPT-5.5 on the OpenAI Agents SDK was cheaper on CLI.
 
-Measure token cost and latency on your own tasks and harness before tuning an interface.
-
-<aside class="ours">
-
-[is-mcp-ok](https://ismcpok.dev), a Words With Agents tool, measures the size of an MCP server's tool list and checks its names, titles and hints. Replace the sample endpoint with a server you control.
-
-```sh
-npx is-mcp-ok https://mcp.example.com/mcp
-```
-
-</aside>
+Measure token cost and latency on your own tasks and harness before tuning an interface. To check an MCP server's tool list and estimate its size, see [Test through the client in How to make a good MCP server](/guides/good-mcp-server#test-through-the-client).
 
 <details>
 <summary>Sources</summary>
