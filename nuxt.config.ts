@@ -20,7 +20,15 @@ export default defineNuxtConfig({
     },
     github: { repo: 'words-with-agents/website', dir: 'content' },
   },
-  app: { head: { htmlAttrs: { lang: 'en' }, link: [{ rel: 'icon', href: '/wwa-mark.svg' }] } },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'en' },
+      link: [
+        { rel: 'icon', href: '/wwa-mark.svg' },
+        { rel: 'preload', href: '/fonts/eb-garamond.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous' },
+      ],
+    },
+  },
   css: ['~/assets/styles/tokens.css', '~/assets/styles/blueprint.css'],
   // Nuxt Link Checker looks for files in public/ only. A guide's HTML files are served from content/guides, and the docs link check still covers them.
   linkChecker: { excludeLinks: [/^\/guides\/[^/]+\/[^/]+\.html$/] },
