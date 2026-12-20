@@ -50,6 +50,17 @@ test('each phase link returns to the list containing the current guide', () => {
     const href = page(path.slice(1)).querySelector('a.phase').getAttribute('href')
     const section = index.querySelector(`.entries a[href="${path}"]`).closest('section')
     assert.equal(href, `/guides#${section.id}`, path)
+    assert.equal(section.getAttribute('tabindex'), '-1')
+  }
+})
+
+test('tools links lead to the focusable section with or without the router', () => {
+  assert.equal(page('guides').getElementById('tools').getAttribute('tabindex'), '-1')
+  for (const path of ['index', 'guides', ...guides.map(guide => guide.slice(1))]) {
+    const href = path === 'guides' ? '#tools' : '/guides#tools'
+    const document = page(path)
+    for (const parent of ['nav', 'footer'])
+      assert.ok(document.querySelector(`${parent} a[href="${href}"]`), path)
   }
 })
 
