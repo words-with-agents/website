@@ -99,7 +99,7 @@ A sheet costs time. An agent took 4 to 15 minutes to draw one in the eight runs 
 
 ## Count what a sheet found
 
-The prompt below ran in December 2026 on the design of [Drop](https://github.com/vite-hub/drop), an open-source tool for sharing what an agent made. The folder held Drop's stylesheet, its three logo files and a `DESIGN.md` written for this test. [Open the sheet the agent drew](/guides/design-sheet/drop-design-sheet.html).
+The prompt below ran in December 2026 on the design of [Drop](https://github.com/vite-hub/drop), an open-source tool for sharing what an agent made. The folder held Drop's stylesheet, its three logo files and a `DESIGN.md` written for this test. [Open the sheet the agent drew](/guides/design-sheet/drop-design-sheet.html){external}.
 
 ![Part of Drop's design sheet. Two logo files are each drawn on five backgrounds in light and dark mode, with the contrast of the wordmark under each tile. On half of the tiles the wordmark disappears.](/guides/design-sheet/drop-logos.png)
 
