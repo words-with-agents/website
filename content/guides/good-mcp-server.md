@@ -19,6 +19,8 @@ The server can look up the environment ID, resolve a flag by name, check permiss
 
 Accept an explicit state such as `off`. A request to toggle the flag can reverse a successful change if the caller retries it.
 
+When the same product also serves a CLI, an HTTP API or a UI, define the shared capabilities once and expose MCP as an adapter. [One list of operations, every interface](/guides/one-operation-list) covers that shared list and when to switch large APIs to discovery tools.
+
 ## Write descriptions for tool selection
 
 Use the same term in the tool name, fields and results. Put the condition for using the tool first. Describe side effects and any case where the tool will decline to act. Document individual inputs in the input schema.
