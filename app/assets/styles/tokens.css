@@ -24,7 +24,7 @@
   --leaf: #f1d99e;
   --cyanotype: #184a75;
   --quiet: color-mix(in srgb, var(--carbon) 80%, var(--wove));
-  --paper: url("/grain.svg");
+  --paper: url("../grain.svg?inline");
   --face: 'EB Garamond', 'Times New Roman', serif;
   --display: clamp(44px, 6vw, 76px);
   --heading: clamp(33px, 4vw, 40px);
