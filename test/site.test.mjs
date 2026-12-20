@@ -44,6 +44,15 @@ for (const path of ['index', 'guides']) {
   })
 }
 
+test('each phase link returns to the list containing the current guide', () => {
+  const index = page('guides')
+  for (const path of guides) {
+    const href = page(path.slice(1)).querySelector('a.phase').getAttribute('href')
+    const section = index.querySelector(`.entries a[href="${path}"]`).closest('section')
+    assert.equal(href, `/guides#${section.id}`, path)
+  }
+})
+
 const illustrated = ['/guides/agent-vs-chat', '/guides/checks-over-reminders', '/guides/review-on-the-artifact', '/guides/seven-ways-to-say-a-prompt']
 for (const path of guides) {
   test(`${path} renders for readers and agents`, () => {
