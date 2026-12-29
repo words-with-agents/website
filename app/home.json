@@ -4,6 +4,7 @@
     "description": "An open manual of plain guides and open tools for working with AI agents in any field. Start with handoffs, checks, and review. Free, no account."
   },
   "links": {
+    "tools": "https://github.com/words-with-agents",
     "chat": "https://chat.wordswithagents.com"
   },
   "nav": {

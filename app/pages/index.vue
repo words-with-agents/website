@@ -39,7 +39,7 @@ useDocsSeo(copy.meta)
         <h2 id="colophon-title">{{ copy.colophon.heading }}</h2>
         <p>{{ copy.colophon.note }}</p>
         <p class="signature"><a href="https://github.com/onmax">{{ copy.colophon.signature }}</a></p>
-        <ToolsNote />
+        <p class="source">The tools mentioned in the guides are open source on <a :href="copy.links.tools">GitHub</a>.</p>
       </div>
     </section>
   </main>

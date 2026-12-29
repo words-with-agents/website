@@ -3,6 +3,7 @@
 #guides > p { margin: 12px auto 0; }
 #tools { width: min(726px, 98%); margin-top: 36px; }
 #tools p { margin: 6px auto 0; }
+#tools .source a { display: inline-flex; align-items: center; min-height: 44px; }
 .library #guides { margin-top: 6px; }
 .library #guides .shelf { margin-top: 30px; }
 .library .entries { margin-top: 36px; }

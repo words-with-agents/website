@@ -100,7 +100,6 @@ footer p { font-style: italic; }
 footer .brand { font-size: 20px; }
 footer img { width: 20px; }
 .source { color: var(--quiet); font-size: var(--note); }
-.source a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (max-width: 720px) {
   :root { --reading: 19px; }

@@ -23,10 +23,10 @@ const tools = [
     <GuideShelf library />
     <section id="tools" aria-labelledby="tools-title" tabindex="-1">
       <h2 id="tools-title">Open-source tools</h2>
-      <ToolsNote />
+      <p class="source"><a :href="copy.links.tools">Browse all tools on GitHub</a></p>
       <ul class="shelf">
         <li v-for="{ name, stamp, task } in tools" :key="name">
-          <a class="volume tool" :href="`https://github.com/words-with-agents/${name}`">
+          <a class="volume tool" :href="`${copy.links.tools}/${name}`">
             <span class="title">
               {{ name }}
               <span class="task">{{ task }}</span>
