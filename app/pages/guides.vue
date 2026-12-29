@@ -11,10 +11,10 @@ onMounted(() => {
 })
 
 const tools = [
-  { name: 'glosslint', stamp: 'stamp' },
-  { name: 'loadsheet', stamp: 'ruler' },
-  { name: 'readerly', stamp: 'book' },
-  { name: 'vite-doctor', stamp: 'envelope' },
+  { name: 'glosslint', stamp: 'stamp', task: 'Check terms against a glossary' },
+  { name: 'loadsheet', stamp: 'ruler', task: 'Find unused agent skills' },
+  { name: 'readerly', stamp: 'book', task: 'Format CLI output for people and agents' },
+  { name: 'vite-doctor', stamp: 'envelope', task: 'Find bugs in Nuxt, Vue and Vite' },
 ]
 </script>
 
@@ -22,12 +22,15 @@ const tools = [
   <main class="library">
     <GuideShelf library />
     <section id="tools" aria-labelledby="tools-title" tabindex="-1">
-      <h2 id="tools-title">{{ copy.nav.tools }}</h2>
-      <ToolsNote />
+      <h2 id="tools-title">Open-source tools</h2>
+      <p class="source"><a :href="copy.links.tools">Browse all tools on GitHub</a></p>
       <ul class="shelf">
-        <li v-for="{ name, stamp } in tools" :key="name">
-          <a class="volume tool" :href="`https://github.com/words-with-agents/${name}`">
-            <span class="title">{{ name }}</span>
+        <li v-for="{ name, stamp, task } in tools" :key="name">
+          <a class="volume tool" :href="`${copy.links.tools}/${name}`">
+            <span class="title">
+              {{ name }}
+              <span class="task">{{ task }}</span>
+            </span>
             <img :src="`/${stamp}.webp`" alt="" />
           </a>
         </li>

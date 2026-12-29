@@ -3,10 +3,11 @@
 #guides > p { margin: 12px auto 0; }
 #tools { width: min(726px, 98%); margin-top: 36px; }
 #tools p { margin: 6px auto 0; }
+#tools .source a { display: inline-flex; align-items: center; min-height: 44px; }
 .library #guides { margin-top: 6px; }
 .library #guides .shelf { margin-top: 30px; }
 .library .entries { margin-top: 36px; }
-#tools .shelf { margin-top: 22px; gap: 26px; }
+#tools .shelf { margin-top: 14px; gap: 26px; }
 
 .shelf {
   display: flex;
@@ -74,9 +75,17 @@ a.volume:active { transform: translateY(-2px); }
   letter-spacing: -.012em;
   text-wrap: balance;
 }
-.tool { --dye: var(--oxblood); min-height: 188px; }
-.tool .title { font-size: 26px; letter-spacing: -.025em; }
-.tool img { width: 100%; height: 60px; object-fit: contain; }
+.tool { --dye: var(--oxblood); min-height: 218px; gap: 12px; }
+.tool .title { margin: 0; font-size: 26px; letter-spacing: -.025em; }
+.tool .task {
+  display: block;
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: normal;
+}
+.tool img { margin-top: auto; width: 100%; height: 48px; object-fit: contain; }
 .entries {
   max-width: 760px;
   margin: 42px auto 0;
@@ -117,11 +126,17 @@ a.volume:active { transform: translateY(-2px); }
   .title { margin: 0; text-align: left; text-wrap: pretty; }
   .count { margin-left: auto; font-size: 15px; }
   #guides .volume { padding-block: 9px; }
-  .tool { padding-left: 20px; }
+  .tool { padding: 12px 16px; }
   .tool .title { font-size: 22px; }
-  .tool img { margin-left: auto; width: 80px; height: 40px; }
+  .tool .task { margin-top: 3px; }
+  .tool img { margin: 0 0 0 auto; flex: none; width: 60px; height: 40px; }
   a.volume:is(:hover, :focus-visible) { transform: none; text-decoration: underline; }
+  a.volume:focus-visible { outline-color: currentColor; outline-offset: -4px; }
   .entries { margin: 36px 12px 0; font-size: 18px; }
   .entries section { grid-template-columns: 1fr; padding-inline: 8px; }
   .entries ul { padding-left: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.volume:is(:hover, :focus-visible, :active) { transform: none; text-decoration: underline; }
 }
