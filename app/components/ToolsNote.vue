@@ -1,3 +1,3 @@
 <template>
-  <p class="source">The tools mentioned in the guides are open source on <a href="https://github.com/words-with-agents">GitHub</a>.</p>
+  <p class="source"><a href="https://github.com/words-with-agents">Browse all our tools on GitHub</a></p>
 </template>

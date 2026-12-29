@@ -64,6 +64,17 @@ test('tools links lead to the focusable section with or without the router', () 
   }
 })
 
+test('each tool names its task and links to its repository', () => {
+  const links = page('guides').querySelectorAll('#tools .shelf a')
+  assert.ok(links.length)
+  for (const link of links) {
+    const name = link.getAttribute('href').split('/').at(-1)
+    assert.ok(link.textContent.trim().startsWith(name), name)
+    assert.ok(link.querySelector('.task').textContent.trim(), name)
+    assert.equal(link.getAttribute('href'), `https://github.com/words-with-agents/${name}`)
+  }
+})
+
 const illustrated = ['/guides/agent-vs-chat', '/guides/checks-over-reminders', '/guides/review-on-the-artifact', '/guides/seven-ways-to-say-a-prompt']
 for (const path of guides) {
   test(`${path} renders for readers and agents`, () => {
